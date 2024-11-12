@@ -10,7 +10,14 @@ export default defineNuxtConfig({
     "@nuxtjs/mdc",
     "shadcn-nuxt",
     "@nuxtjs/color-mode",
+    "@nuxtjs/i18n",
   ],
+  compatibilityDate: "2024-11-02",
+
+  runtimeConfig: {
+    apiBaseUrl: "",
+    public: {},
+  },
 
   typescript: {
     typeCheck: true,
@@ -49,10 +56,27 @@ export default defineNuxtConfig({
      */
     componentDir: "./components/ui",
   },
-  compatibilityDate: "2024-11-02",
-
-  runtimeConfig: {
-    apiBaseUrl: "",
-    public: {},
+  i18n: {
+    lazy: true,
+    defaultLocale: "zh",
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: "lang",
+      redirectOn: "root",
+      alwaysRedirect: true,
+    },
+    langDir: "../locales",
+    locales: [
+      {
+        code: "zh",
+        name: "简体中文",
+        file: "zh-CN.json",
+      },
+      // {
+      //   code: "en",
+      //   name: "English",
+      //   file: "en-US.json",
+      // },
+    ],
   },
 });

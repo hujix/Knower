@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import {
   AudioWaveform,
-  BadgeCheck,
-  Bell,
   ChevronRight,
   ChevronsUpDown,
   CreditCard,
@@ -71,8 +69,8 @@ const chatHistory = ref([
                 <AudioWaveform class="size-4" />
               </div>
               <div class="grid flex-1 text-left text-sm leading-tight">
-                <span class="font-semibold">Knower</span>
-                <span class="truncate text-xs">Know more, be more.</span>
+                <span class="font-semibold">{{ $t("layout.header.title") }}</span>
+                <span class="truncate text-xs">{{ $t("layout.header.subtitle") }}</span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -86,7 +84,7 @@ const chatHistory = ref([
                 <CollapsibleTrigger as-child>
                   <SidebarMenuButton tooltip="搜索记录">
                     <History />
-                    <span>搜索记录</span>
+                    <span>{{ $t("layout.siderbar.history") }}</span>
                     <ChevronRight
                       class="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90"
                     />
@@ -156,28 +154,20 @@ const chatHistory = ref([
                 <DropdownMenuGroup>
                   <DropdownMenuItem>
                     <Sparkles />
-                    Upgrade to Pro
+                    {{ $t("layout.profile.subscribe") }}
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
                   <DropdownMenuItem>
-                    <BadgeCheck />
-                    Account
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
                     <CreditCard />
-                    Billing
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <Bell />
-                    Notifications
+                    {{ $t("layout.profile.billing") }}
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem class="text-red-500 hover:bg-red-200">
                   <LogOut />
-                  退出登录
+                  {{ $t("layout.profile.logout") }}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

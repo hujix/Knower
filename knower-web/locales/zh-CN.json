@@ -1,0 +1,52 @@
+{
+  "layout": {
+    "header": {
+      "title": "知客",
+      "subtitle": "知更多，成就更多。"
+    },
+    "siderbar": {
+      "history": "历史记录"
+    },
+    "profile": {
+      "subscribe": "订阅知客",
+      "billing": "账单",
+      "logout": "退出登录"
+    }
+  },
+  "home": {
+    "hello": "你好~",
+    "description": "在这里输入您想要了解的内容",
+    "search": {
+      "placeholder": "请输入您想要了解的内容"
+    }
+  },
+  "toast": {
+    "loading": {
+      "title": "正在处理您的搜索..."
+    },
+    "success": {
+      "title": "搜索成功",
+      "description": "正在跳转到结果页面..."
+    },
+    "error": {
+      "base": {
+        "title": "搜索失败",
+        "description": "{action}失败，请稍后重试"
+      },
+      "empty": {
+        "title": "请输入搜索内容",
+        "description": "搜索内容不能为空"
+      },
+      "network": {
+        "title": "网络错误",
+        "description": "网络错误，请检查网络后重试！",
+        "action": "重试"
+      },
+      "unknown": {
+        "title": "未知错误",
+        "description": "发生了未知错误，请稍后重试或向我们反馈。",
+        "action": "反馈"
+      }
+    }
+  }
+}
