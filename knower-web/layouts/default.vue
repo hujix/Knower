@@ -6,10 +6,17 @@ import {
   CreditCard,
   History,
   LogOut,
+  Moon,
   Sparkles,
   Sun,
 } from "lucide-vue-next";
 import { ref } from "vue";
+
+const colorMode = useColorMode();
+
+function toggleColorMode() {
+  colorMode.preference = colorMode.value === "dark" ? "light" : "dark";
+}
 
 const user = ref({
   name: "shadcn",
@@ -84,7 +91,7 @@ const chatHistory = ref([
                 <CollapsibleTrigger as-child>
                   <SidebarMenuButton tooltip="搜索记录">
                     <History />
-                    <span>{{ $t("layout.siderbar.history") }}</span>
+                    <span>{{ $t("layout.sidebar.history") }}</span>
                     <ChevronRight
                       class="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90"
                     />
@@ -181,8 +188,9 @@ const chatHistory = ref([
         class="flex h-12 shrink-0 items-center justify-between gap-2 px-4 transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12"
       >
         <SidebarTrigger class="-ml-1" />
-        <Button size="icon" variant="ghost" class="h-7 w-7">
-          <Sun class="h-4 w-4" />
+        <Button size="icon" variant="ghost" class="size-7" @click="toggleColorMode">
+          <Sun v-if="colorMode.value === 'light'" class="size-4" />
+          <Moon v-else class="size-4" />
         </Button>
       </header>
       <main class="flex-1 overflow-auto p-4 sm:px-6">

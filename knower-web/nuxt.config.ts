@@ -46,6 +46,17 @@ export default defineNuxtConfig({
       prose: true,
     },
   },
+  colorMode: {
+    preference: "system", // default value of $colorMode.preference
+    fallback: "light", // fallback value if not system preference found
+    hid: "color-mode-script",
+    globalName: "__NUXT_COLOR_MODE__",
+    componentName: "ColorScheme",
+    classPrefix: "",
+    classSuffix: "",
+    storage: "localStorage", // or 'sessionStorage' or 'cookie'
+    storageKey: "color-mode",
+  },
   shadcn: {
     /** Prefix for all the imported component */
     prefix: "",
