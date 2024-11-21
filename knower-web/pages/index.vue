@@ -106,20 +106,21 @@ async function handleSuggestionClick(query: string) {
       </div>
 
       <div class="mx-auto mb-16">
-        <div class="flex w-full flex-row rounded-lg border-2 border-gray-200 p-2 shadow-md">
+        <div class="flex w-full flex-row rounded-3xl border-2 border-gray-200 p-2 py-3 shadow-md">
           <Textarea
             v-model="searchQuery"
             :placeholder="$t('home.search.placeholder')"
-            class="no-scrollbar h-fit max-h-32 min-h-24 resize-none border-none font-mono focus-visible:ring-transparent focus-visible:ring-offset-0"
+            class="max-h-32 resize-none border-none text-base focus-visible:ring-transparent focus-visible:ring-offset-0"
             @keyup.enter="handleSearch"
           />
           <Button
             v-show="searchQuery.trim()"
             size="icon"
+            class="rounded-xl"
             :disabled="searchLoading"
             @click="handleSearch"
           >
-            <ArrowRight v-if="!searchLoading" class="h-5 w-5" />
+            <ArrowRight v-if="!searchLoading" class="size-5" />
             <Loader2 v-else class="h-5 w-5 animate-spin" />
           </Button>
         </div>
