@@ -11,6 +11,8 @@ export default defineNuxtConfig({
     "shadcn-nuxt",
     "@nuxtjs/color-mode",
     "@nuxtjs/i18n",
+    "nuxt-security",
+    "nuxt-csurf",
   ],
   compatibilityDate: "2024-11-02",
 
@@ -89,5 +91,25 @@ export default defineNuxtConfig({
       //   file: "en-US.json",
       // },
     ],
+  },
+  security: {
+    headers: {
+      referrerPolicy: "strict-origin-when-cross-origin",
+      crossOriginResourcePolicy: "cross-origin",
+      xXSSProtection: "1",
+    },
+  },
+  csurf: {
+    https: false,
+    cookieKey: "csrf-token",
+    cookie: {
+      path: "/",
+      httpOnly: true,
+      sameSite: "strict",
+    },
+    methodsToProtect: ["POST", "PUT", "PATCH"],
+    encryptSecret: "12345678901234567890123456789012",
+    addCsrfTokenToEventCtx: true,
+    headerName: "x-csrf-token",
   },
 });

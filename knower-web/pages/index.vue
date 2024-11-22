@@ -9,13 +9,6 @@ const router = useRouter();
 
 const searchLoading = ref(false);
 const searchQuery = ref("");
-const suggestedQueries = [
-  "什么是大语言模型？",
-  "RAG技术是什么？",
-  "向量数据库的应用场景",
-  "如何提高LLM的性能？",
-  "Embedding的原理是什么？",
-];
 
 async function handleSearch() {
   searchLoading.value = true;
@@ -29,12 +22,8 @@ async function handleSearch() {
       return;
     }
 
-    toast.loading(t("toast.loading.title"), {
-      id: "search-loading",
-    });
-
     // 创建搜索记录
-    const { error, data } = await useFetch("/api/search/create", {
+    const { error, data } = await useCsrfFetch("/api/search/create", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -43,14 +32,12 @@ async function handleSearch() {
     });
 
     if (!error.value || data.value === null) {
-      toast.dismiss("search-loading");
       toast.error(t("toast.error.base.title"), {
         description: t("toast.error.base.description", { action: "创建搜索记录" }),
       });
       throw new Error("创建搜索记录失败");
     }
 
-    toast.dismiss("search-loading");
     toast.success(t("toast.success.title"), {
       description: t("toast.success.description"),
     });
@@ -83,11 +70,6 @@ async function handleSearch() {
     searchLoading.value = false;
   }
 }
-
-async function handleSuggestionClick(query: string) {
-  searchQuery.value = query;
-  await handleSearch();
-}
 </script>
 
 <template>
@@ -105,38 +87,23 @@ async function handleSuggestionClick(query: string) {
         </p>
       </div>
 
-      <div class="mx-auto mb-16">
-        <div class="flex w-full flex-row rounded-3xl border-2 border-gray-200 p-2 py-3 shadow-md">
-          <Textarea
-            v-model="searchQuery"
-            :placeholder="$t('home.search.placeholder')"
-            class="max-h-32 resize-none border-none text-base focus-visible:ring-transparent focus-visible:ring-offset-0"
-            @keyup.enter="handleSearch"
-          />
-          <Button
-            v-show="searchQuery.trim()"
-            size="icon"
-            class="rounded-xl"
-            :disabled="searchLoading"
-            @click="handleSearch"
-          >
-            <ArrowRight v-if="!searchLoading" class="size-5" />
-            <Loader2 v-else class="h-5 w-5 animate-spin" />
-          </Button>
-        </div>
-
-        <div class="mt-8">
-          <div class="flex flex-wrap gap-3">
-            <button
-              v-for="query in suggestedQueries"
-              :key="query"
-              class="rounded-full border border-gray-200 bg-white px-4 py-2 text-gray-600 transition-all hover:border-gray-300 hover:bg-gray-50"
-              @click="handleSuggestionClick(query)"
-            >
-              {{ query }}
-            </button>
-          </div>
-        </div>
+      <div class="flex w-full flex-row rounded-3xl border-2 border-gray-200 bg-muted p-2 py-3">
+        <Textarea
+          v-model="searchQuery"
+          :placeholder="$t('home.search.placeholder')"
+          class="max-h-32 resize-none border-none bg-muted text-base focus-visible:ring-transparent focus-visible:ring-offset-0"
+          @keyup.enter="handleSearch"
+        />
+        <Button
+          v-show="searchQuery.trim()"
+          size="icon"
+          class="rounded-xl"
+          :disabled="searchLoading"
+          @click="handleSearch"
+        >
+          <ArrowRight v-if="!searchLoading" class="size-5" />
+          <Loader2 v-else class="h-5 w-5 animate-spin" />
+        </Button>
       </div>
     </div>
   </div>

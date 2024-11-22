@@ -22,6 +22,8 @@
     "clsx": "^2.1.1",
     "lucide-vue-next": "^0.460.0",
     "nuxt": "^3.14.1592",
+    "nuxt-csurf": "^1.6.5",
+    "nuxt-security": "^2.1.2",
     "pinia": "^2.2.6",
     "radix-vue": "^1.9.10",
     "shadcn-nuxt": "^0.11.3",
