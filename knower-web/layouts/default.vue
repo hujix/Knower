@@ -185,15 +185,15 @@ const chatHistory = ref([
     </Sidebar>
     <SidebarInset class="flex h-screen flex-col">
       <header
-        class="flex h-12 shrink-0 items-center justify-between gap-2 px-4 transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12"
+        class="sticky top-0 flex h-12 shrink-0 items-center justify-between gap-2 bg-background/95 px-4 backdrop-blur transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12 supports-[backdrop-filter]:bg-background/60"
       >
-        <SidebarTrigger class="-ml-1" />
+        <SidebarTrigger class="-ml-1 size-4" />
         <Button size="icon" variant="ghost" class="size-7" @click="toggleColorMode">
           <Sun v-if="colorMode.value === 'light'" class="size-4" />
           <Moon v-else class="size-4" />
         </Button>
       </header>
-      <main class="flex-1 overflow-auto p-4 sm:px-6">
+      <main class="flex-1 p-4">
         <slot />
       </main>
     </SidebarInset>
