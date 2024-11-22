@@ -21,9 +21,6 @@
     }
   },
   "toast": {
-    "loading": {
-      "title": "正在处理您的搜索..."
-    },
     "success": {
       "title": "搜索成功",
       "description": "正在跳转到结果页面..."

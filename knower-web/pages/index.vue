@@ -31,16 +31,12 @@ async function handleSearch() {
       body: JSON.stringify({ query }),
     });
 
-    if (!error.value || data.value === null) {
+    if (error.value != null || data.value === null) {
       toast.error(t("toast.error.base.title"), {
         description: t("toast.error.base.description", { action: "创建搜索记录" }),
       });
       throw new Error("创建搜索记录失败");
     }
-
-    toast.success(t("toast.success.title"), {
-      description: t("toast.success.description"),
-    });
 
     // 跳转到搜索详情页
     router.push({
@@ -48,7 +44,6 @@ async function handleSearch() {
       query: { query },
     });
   } catch (error) {
-    toast.dismiss("search-loading");
     if (error instanceof TypeError) {
       toast.error(t("toast.error.network.title"), {
         description: t("toast.error.network.description"),

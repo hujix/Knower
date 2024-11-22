@@ -29,8 +29,8 @@ importers:
         specifier: ^1.6.5
         version: 1.6.5(magicast@0.3.5)(rollup@4.24.4)
       nuxt-security:
-        specifier: ^2.1.2
-        version: 2.1.2(magicast@0.3.5)(rollup@4.24.4)
+        specifier: ^2.1.4
+        version: 2.1.4(magicast@0.3.5)(rollup@4.24.4)
       pinia:
         specifier: ^2.2.6
         version: 2.2.6(typescript@5.6.3)(vue@3.5.13(typescript@5.6.3))
@@ -7173,11 +7173,11 @@ packages:
         tarball: https://registry.npmmirror.com/nuxt-csurf/-/nuxt-csurf-1.6.5.tgz,
       }
 
-  nuxt-security@2.1.2:
+  nuxt-security@2.1.4:
     resolution:
       {
-        integrity: sha512-iwn5mzejKj0ARd3M66fBT0A2wiF1+0rxV3K5cVkMh8/JiUvqBWD78hRoOIaqd0tU2HsV2N+HC8jb+RpoX+wURA==,
-        tarball: https://registry.npmmirror.com/nuxt-security/-/nuxt-security-2.1.2.tgz,
+        integrity: sha512-OWIC9JiguvXb3jC5QD+8mMBOKSoGBdNzOafrh14GxxirW1Psi+jYSFtR1/sTNAGEmHtNCxLaCqC6OwWY7vvg2Q==,
+        tarball: https://registry.npmmirror.com/nuxt-security/-/nuxt-security-2.1.4.tgz,
       }
     engines: { node: ">=18.0.0" }
 
@@ -14716,7 +14716,7 @@ snapshots:
       - supports-color
       - webpack-sources
 
-  nuxt-security@2.1.2(magicast@0.3.5)(rollup@4.24.4):
+  nuxt-security@2.1.4(magicast@0.3.5)(rollup@4.24.4):
     dependencies:
       "@nuxt/kit": 3.14.1592(magicast@0.3.5)(rollup@4.24.4)
       basic-auth: 2.0.1
