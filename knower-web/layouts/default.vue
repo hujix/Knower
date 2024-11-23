@@ -193,7 +193,7 @@ const chatHistory = ref([
           <Moon v-else class="size-4" />
         </Button>
       </header>
-      <main class="flex-1 p-4">
+      <main class="flex-1 py-2">
         <slot />
       </main>
     </SidebarInset>

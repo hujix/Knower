@@ -1,20 +1,22 @@
 <script setup lang="ts">
 import { ArrowRight, Loader2 } from "lucide-vue-next";
-import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { toast } from "vue-sonner";
+
+import { useChatStore } from "~/stores/chat";
 
 const { t } = useI18n();
 const router = useRouter();
 
-const searchLoading = ref(false);
-const searchQuery = ref("");
+const chatStore = useChatStore();
+
+const { chatLoading, chatQuestion } = storeToRefs(chatStore);
 
 async function handleSearch() {
-  searchLoading.value = true;
+  chatLoading.value = true;
 
   try {
-    const query = searchQuery.value.trim();
+    const query = chatQuestion.value.trim();
     if (!query) {
       toast.error(t("toast.error.empty.title"), {
         description: t("toast.error.empty.description"),
@@ -23,7 +25,7 @@ async function handleSearch() {
     }
 
     // 创建搜索记录
-    const { error, data } = await useCsrfFetch("/api/search/create", {
+    const { error, data } = await useCsrfFetch("/api/chat/create", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -40,7 +42,7 @@ async function handleSearch() {
 
     // 跳转到搜索详情页
     router.push({
-      path: `/search/${data.value.search_id}`,
+      path: `/search/1234578`,
       query: { query },
     });
   } catch (error) {
@@ -61,8 +63,6 @@ async function handleSearch() {
         },
       });
     }
-  } finally {
-    searchLoading.value = false;
   }
 }
 </script>
@@ -82,21 +82,21 @@ async function handleSearch() {
         </p>
       </div>
 
-      <div class="flex w-full flex-row rounded-3xl border-2 border-gray-200 bg-muted p-2 py-3">
+      <div class="flex w-full flex-row items-center rounded-3xl border-2 border-gray-200 bg-muted">
         <Textarea
-          v-model="searchQuery"
+          v-model="chatQuestion"
           :placeholder="$t('home.search.placeholder')"
-          class="max-h-32 resize-none border-none bg-muted text-base focus-visible:ring-transparent focus-visible:ring-offset-0"
+          class="min-h-12 resize-none rounded-3xl border-none bg-muted text-base focus-visible:ring-transparent focus-visible:ring-offset-0"
           @keyup.enter="handleSearch"
         />
         <Button
-          v-show="searchQuery.trim()"
           size="icon"
-          class="rounded-xl"
-          :disabled="searchLoading"
+          class="mr-3 rounded-xl opacity-0 transition-opacity duration-300 ease-in-out"
+          :class="{ 'opacity-100': chatQuestion.trim().length > 0 }"
+          :disabled="chatLoading"
           @click="handleSearch"
         >
-          <ArrowRight v-if="!searchLoading" class="size-5" />
+          <ArrowRight v-if="!chatLoading" class="size-5" />
           <Loader2 v-else class="h-5 w-5 animate-spin" />
         </Button>
       </div>
