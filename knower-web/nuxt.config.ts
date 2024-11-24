@@ -7,17 +7,19 @@ export default defineNuxtConfig({
     "@pinia/nuxt",
     "@nuxtjs/tailwindcss",
     "@nuxt/eslint",
-    "@nuxtjs/mdc",
     "shadcn-nuxt",
     "@nuxtjs/color-mode",
     "@nuxtjs/i18n",
     "nuxt-security",
     "nuxt-csurf",
   ],
+  css: ["highlight.js/styles/atom-one-dark.min.css"],
   compatibilityDate: "2024-11-02",
 
   runtimeConfig: {
     apiBaseUrl: "",
+    ollamaHost: "",
+    defaultModel: "",
     public: {},
   },
 
@@ -37,15 +39,6 @@ export default defineNuxtConfig({
     plugins: {
       tailwindcss: {},
       autoprefixer: {},
-    },
-  },
-  mdc: {
-    // highlight: {
-    //   theme: "github-dark",
-    //   // highlighter: "prism",
-    // },
-    components: {
-      prose: true,
     },
   },
   colorMode: {
@@ -96,6 +89,7 @@ export default defineNuxtConfig({
     headers: {
       referrerPolicy: "strict-origin-when-cross-origin",
       crossOriginResourcePolicy: "cross-origin",
+      contentSecurityPolicy: false,
       xXSSProtection: "1",
     },
   },
@@ -107,7 +101,7 @@ export default defineNuxtConfig({
       httpOnly: true,
       sameSite: "strict",
     },
-    methodsToProtect: ["POST", "PUT", "PATCH"],
+    methodsToProtect: ["PUT", "PATCH"],
     encryptSecret: "12345678901234567890123456789012",
     addCsrfTokenToEventCtx: true,
     headerName: "x-csrf-token",

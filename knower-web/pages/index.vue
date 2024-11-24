@@ -63,6 +63,7 @@ async function handleSearch() {
         },
       });
     }
+    chatLoading.value = false;
   }
 }
 </script>

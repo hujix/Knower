@@ -1,0 +1,22 @@
+import hljs from "highlight.js";
+
+import markdownit from "markdown-it";
+
+const md = markdownit({
+  highlight: (str, lang) => {
+    if (lang && hljs.getLanguage(lang)) {
+      return `<pre class="hljs"><code>${hljs.highlight(str, { language: lang }).value}</code></pre>`;
+    }
+    return "";
+  },
+});
+
+export function useMarkdown() {
+  function render(content: string) {
+    return md.render(content);
+  }
+
+  return {
+    render,
+  };
+}
