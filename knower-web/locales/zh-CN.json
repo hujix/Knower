@@ -14,10 +14,10 @@
     }
   },
   "home": {
-    "hello": "你好~",
-    "description": "在这里输入您想要了解的内容",
+    "hello": "你好！知客",
+    "description": "知更多，成就更多。",
     "search": {
-      "placeholder": "请输入您想要了解的内容"
+      "placeholder": "请输入您想要了解的内容（回车发送，Shift+回车换行）"
     }
   },
   "toast": {

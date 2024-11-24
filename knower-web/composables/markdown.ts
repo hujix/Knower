@@ -7,7 +7,7 @@ const md = markdownit({
     if (lang && hljs.getLanguage(lang)) {
       return `<pre class="hljs"><code>${hljs.highlight(str, { language: lang }).value}</code></pre>`;
     }
-    return "";
+    return `<pre class="hljs"><code class="language-${lang}">${str}</code></pre>`;
   },
 });
 
