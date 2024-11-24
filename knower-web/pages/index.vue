@@ -12,8 +12,11 @@ const chatStore = useChatStore();
 
 const { chatLoading, chatQuestion } = storeToRefs(chatStore);
 
-async function handleSearch(event: KeyboardEvent) {
-  if (!event.shiftKey && event.key === "Enter") {
+async function handleSearch(event: KeyboardEvent | PointerEvent) {
+  if (
+    (event instanceof KeyboardEvent && !event.shiftKey && event.key === "Enter")
+    || (event instanceof PointerEvent && event.type === "click")
+  ) {
     chatLoading.value = true;
     try {
       const query = chatQuestion.value.trim();
@@ -21,6 +24,8 @@ async function handleSearch(event: KeyboardEvent) {
         toast.error(t("toast.error.empty.title"), {
           description: t("toast.error.empty.description"),
         });
+
+        chatLoading.value = false;
         return;
       }
 
