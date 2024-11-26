@@ -32,7 +32,7 @@ function toggleColorMode() {
 <template>
   <div class="flex h-screen flex-col">
     <header
-      class="fixed left-0 right-0 top-0 flex h-12 shrink-0 items-center justify-between gap-2 bg-background/95 px-2 backdrop-blur transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12 supports-[backdrop-filter]:bg-background/60 md:mx-12 lg:mx-60"
+      class="fixed left-0 right-0 top-0 z-50 flex h-12 shrink-0 items-center justify-between gap-2 bg-background/95 px-2 backdrop-blur transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12 supports-[backdrop-filter]:bg-background/60 md:px-12 lg:px-60"
     >
       <div class="flex items-center gap-2 text-nowrap">
         <NuxtLink :to="localePath('/')" class="flex flex-nowrap items-center gap-2">

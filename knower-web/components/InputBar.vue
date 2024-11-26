@@ -18,6 +18,33 @@ const chatStore = useChatStore();
 
 const { chatLoading, chatQuestion } = storeToRefs(chatStore);
 
+const route = useRoute();
+
+const searchId = ref(route.params.id as string);
+
+async function createSearchRecord() {
+  // 创建搜索记录
+  const { error, data } = await useCsrfFetch("/api/chat/create", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ query: chatQuestion.value }),
+  });
+
+  if (error.value != null || data.value === null) {
+    toast.error(t("toast.error.base.title"), {
+      description: t("toast.error.base.description", { action: "创建搜索记录" }),
+    });
+    throw new Error("创建搜索记录失败");
+  }
+  // 跳转到搜索详情页
+  router.push({
+    path: `/search/${data.value.search_id}`,
+    query: { query: chatQuestion.value },
+  });
+}
+
 async function handleSearch(event: KeyboardEvent | PointerEvent) {
   if (
     (event instanceof KeyboardEvent && !event.shiftKey && event.key === "Enter")
@@ -25,7 +52,6 @@ async function handleSearch(event: KeyboardEvent | PointerEvent) {
   ) {
     chatLoading.value = true;
     try {
-      chatQuestion.value = chatQuestion.value.slice(0, -1);
       if (!chatQuestion.value) {
         toast.error(t("toast.error.empty.title"), {
           description: t("toast.error.empty.description"),
@@ -35,27 +61,11 @@ async function handleSearch(event: KeyboardEvent | PointerEvent) {
         return;
       }
 
-      // 创建搜索记录
-      const { error, data } = await useCsrfFetch("/api/chat/create", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ query: chatQuestion.value }),
-      });
-
-      if (error.value != null || data.value === null) {
-        toast.error(t("toast.error.base.title"), {
-          description: t("toast.error.base.description", { action: "创建搜索记录" }),
-        });
-        throw new Error("创建搜索记录失败");
+      if (!searchId.value) {
+        await createSearchRecord();
+      } else if (chatQuestion.value.trim().length > 0) {
+        await chatStore.chat();
       }
-
-      // 跳转到搜索详情页
-      router.push({
-        path: `/search/${data.value.search_id}`,
-        query: { query: chatQuestion.value },
-      });
     } catch (error) {
       if (error instanceof TypeError) {
         toast.error(t("toast.error.network.title"), {

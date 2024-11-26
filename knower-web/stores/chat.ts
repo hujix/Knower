@@ -20,12 +20,14 @@ export const useChatStore = defineStore("chat", () => {
         role: "user",
         content: chatQuestion.value.trim(),
       });
-      const reader = await sendChatMessage(messages.value.slice(0, -1));
+      chatQuestion.value = "";
+      const reader = await sendChatMessage(messages.value);
 
       messages.value.push({
         role: "assistant",
         content: "",
       });
+
       await processStreamResponse(reader, (content: string) => {
         if (messages.value.length > 0) {
           messages.value[messages.value.length - 1].content += content;
@@ -39,13 +41,20 @@ export const useChatStore = defineStore("chat", () => {
   }
 
   function getChatContents() {
-    const contents: { question: string; answer: string }[] = [];
+    const contents: {
+      question: string;
+      answer: string;
+      reference: { title: string; url: string }[];
+    }[] = [];
     for (let i = 0; i < messages.value.length; i += 2) {
       if (messages.value[i].role === "user") {
-        contents.push({
+        const data = {
           question: messages.value[i].content,
           answer: messages.value[i + 1]?.content || "",
-        });
+          reference: [],
+        };
+
+        contents.push(data);
       }
     }
     return contents;

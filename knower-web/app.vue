@@ -1,13 +1,9 @@
 <template>
-  <NuxtRouteAnnouncer />
-  <NuxtLayout>
-    <NuxtPage />
-  </NuxtLayout>
-  <Toaster class="pointer-events-auto" position="bottom-center" />
+  <div class="font-['OPlusSans3']">
+    <NuxtRouteAnnouncer />
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+    <Toaster class="pointer-events-auto" position="bottom-center" /> <NuxtRouteAnnouncer />
+  </div>
 </template>
-
-<style>
-pre {
-  @apply my-2 overflow-x-auto rounded-lg p-3;
-}
-</style>
