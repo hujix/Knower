@@ -20,6 +20,16 @@
       "placeholder": "请输入您想要了解的内容（回车发送，Shift+回车换行）"
     }
   },
+  "login": {
+    "title": "登录",
+    "description": "请输入您的电子邮件地址以登录您的账户",
+    "forgotPassword": "忘记密码？",
+    "email": "邮箱",
+    "password": "密码",
+    "button": "登录/注册",
+    "loginWithGoogle": "使用 Google 登录",
+    "loginWithGithub": "使用 Github 登录"
+  },
   "toast": {
     "success": {
       "title": "搜索成功",

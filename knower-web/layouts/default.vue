@@ -20,9 +20,23 @@ import {
   Users,
 } from "lucide-vue-next";
 
+import { toast } from "vue-sonner";
+
 const colorMode = useColorMode();
 
 const localePath = useLocalePath();
+
+const userStore = useUserStore();
+
+const { user } = storeToRefs(userStore);
+
+onMounted(async () => {
+  try {
+    await userStore.fetchUser();
+  } catch (error: any) {
+    toast.error(error.message);
+  }
+});
 
 function toggleColorMode() {
   colorMode.preference = colorMode.value === "dark" ? "light" : "dark";
@@ -56,12 +70,16 @@ function toggleColorMode() {
         <DropdownMenu>
           <DropdownMenuTrigger as-child>
             <Avatar class="size-8 cursor-pointer">
-              <AvatarImage src="https://github.com/radix-vue.png" alt="@radix-vue" />
-              <AvatarFallback>CN</AvatarFallback>
+              <AvatarImage :src="user?.avatar || ''" :alt="user?.email || ''" />
+              <AvatarFallback>
+                {{ user?.name?.slice(0, 2) || user?.email?.slice(0, 2) }}
+              </AvatarFallback>
             </Avatar>
           </DropdownMenuTrigger>
           <DropdownMenuContent class="w-56">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuLabel>
+              {{ user?.name || user?.email }}
+            </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem>

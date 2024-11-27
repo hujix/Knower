@@ -5,6 +5,7 @@ export default defineNuxtConfig({
   ssr: true,
   modules: [
     "@pinia/nuxt",
+    "pinia-plugin-persistedstate/nuxt",
     "@nuxtjs/tailwindcss",
     "@nuxt/eslint",
     "shadcn-nuxt",
@@ -12,6 +13,7 @@ export default defineNuxtConfig({
     "@nuxtjs/i18n",
     "nuxt-security",
     "nuxt-csurf",
+    "@nuxtjs/supabase",
   ],
   css: ["highlight.js/styles/atom-one-dark.min.css"],
   compatibilityDate: "2024-11-02",
@@ -20,6 +22,8 @@ export default defineNuxtConfig({
     apiBaseUrl: "",
     ollamaHost: "",
     defaultModel: "",
+    supabaseUrl: "",
+    supabaseKey: "",
     public: {},
   },
 
@@ -105,5 +109,16 @@ export default defineNuxtConfig({
     encryptSecret: "12345678901234567890123456789012",
     addCsrfTokenToEventCtx: true,
     headerName: "x-csrf-token",
+  },
+  supabase: {
+    redirectOptions: {
+      login: "/login",
+      callback: "/",
+    },
+    cookieOptions: {
+      maxAge: 60 * 60 * 8,
+      sameSite: "lax",
+      secure: true,
+    },
   },
 });
