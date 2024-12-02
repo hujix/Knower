@@ -1,17 +1,27 @@
+import type { ChatMessage, Conversation, Message } from "~/types/chat.type";
 import { defineStore } from "pinia";
 import { useChat } from "~/composables/useChat";
 
 const { sendChatMessage, processStreamResponse } = useChat();
 
-interface Message {
-  role: "user" | "assistant" | "system";
-  content: string;
-}
-
 export const useChatStore = defineStore("chat", () => {
   const chatLoading = ref(false);
   const chatQuestion = ref("");
-  const messages = ref<Message[]>([]);
+  const messages = ref<ChatMessage[]>([]);
+  const chatHistory = ref<ChatMessage[]>([]);
+  const conversation = ref<Conversation | null>(null);
+
+  function setConversationData(conv: Conversation | null, msgs: Message[]) {
+    conversation.value = conv;
+    messages.value = msgs.flatMap(msg => [
+      { role: "user", content: msg.question },
+      { role: "assistant", content: msg.answer },
+    ]);
+    messages.value.push({
+      role: "user",
+      content: chatQuestion.value.trim(),
+    });
+  }
 
   async function chat() {
     try {
@@ -64,7 +74,10 @@ export const useChatStore = defineStore("chat", () => {
     chatLoading,
     chatQuestion,
     messages,
+    chatHistory,
+    conversation,
     chat,
     getChatContents,
+    setConversationData,
   };
 });

@@ -64,7 +64,7 @@
     "vite-plugin-eslint2": "^5.0.3",
     "vue-tsc": "^2.1.10"
   },
-    "simple-git-hooks": {
+  "simple-git-hooks": {
     "pre-commit": "pnpm lint-staged"
   },
   "lint-staged": {
