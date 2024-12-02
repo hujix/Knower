@@ -14,8 +14,6 @@ export default withNuxt(
     typescript: true,
     vue: true,
     ignores: ["**/node_modules/**", "**/dist/**", "**/public/**", "components/ui/**/*"],
-  }),
-  {
     rules: {
       "vue/comma-dangle": ["error", "only-multiline"],
       "style/comma-dangle": ["error", "only-multiline"],
@@ -33,5 +31,5 @@ export default withNuxt(
         },
       ],
     },
-  }
+  })
 );

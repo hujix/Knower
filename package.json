@@ -2,8 +2,7 @@
   "name": "knower-web",
   "type": "module",
   "private": true,
-  "packageManager": "pnpm@9.9.0+sha512.60c18acd138bff695d339be6ad13f7e936eea6745660d4cc4a776d5247c540d0edee1a563695c183a66eb917ef88f2b4feb1fc25f32a7adcadc7aaf3438e99c1",
-  "description": "A foundational project for front-end development",
+  "description": "Know more, be more.",
   "license": "MIT",
   "homepage": "https://github.com/hujix/Knower/",
   "repository": "https://github.com/hujix/Knower/",
@@ -13,9 +12,10 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "lint": "prettier --write . && npx eslint . --fix"
+    "lint": "eslint . --fix"
   },
   "dependencies": {
+    "@intlify/shared": "^10.0.5",
     "@nuxtjs/color-mode": "^3.5.2",
     "@nuxtjs/supabase": "^1.4.3",
     "@types/markdown-it": "^14.1.2",
@@ -27,32 +27,32 @@
     "markdown-it": "^14.1.0",
     "nuxt": "^3.14.1592",
     "nuxt-csurf": "^1.6.5",
-    "nuxt-security": "^2.1.4",
+    "nuxt-security": "^2.1.5",
     "openai": "^4.73.1",
-    "pinia": "^2.2.6",
+    "pinia": "^2.2.8",
     "pinia-plugin-persistedstate": "^4.1.3",
     "radix-vue": "^1.9.10",
     "shadcn-nuxt": "^0.11.3",
     "tailwind-merge": "^2.5.5",
     "tailwindcss-animate": "^1.0.7",
     "vue": "^3.5.13",
-    "vue-i18n": "^10.0.4",
+    "vue-i18n": "^10.0.5",
     "vue-router": "^4.5.0",
     "vue-sonner": "^1.3.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^3.11.0",
+    "@antfu/eslint-config": "^3.11.2",
     "@nuxt/devtools": "^1.6.1",
     "@nuxt/eslint": "^0.7.2",
     "@nuxtjs/i18n": "^9.1.0",
     "@nuxtjs/tailwindcss": "^6.12.2",
-    "@pinia/nuxt": "^0.7.0",
-    "@types/node": "^22.10.0",
+    "@pinia/nuxt": "^0.8.0",
+    "@types/node": "^22.10.1",
     "autoprefixer": "^10.4.20",
-    "eslint": "^9.15.0",
+    "eslint": "^9.16.0",
     "eslint-config-prettier": "^9.1.0",
-    "eslint-plugin-format": "^0.1.2",
+    "eslint-plugin-format": "^0.1.3",
     "lint-staged": "^15.2.10",
     "postcss": "^8.4.49",
     "prettier": "^3.4.1",
@@ -63,11 +63,5 @@
     "typescript": "^5.7.0",
     "vite-plugin-eslint2": "^5.0.3",
     "vue-tsc": "^2.1.10"
-  },
-  "simple-git-hooks": {
-    "pre-commit": "pnpm lint-staged"
-  },
-  "lint-staged": {
-    "*": "eslint . --fix"
   }
 }

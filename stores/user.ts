@@ -1,5 +1,5 @@
-import { defineStore } from "pinia";
 import type { User } from "~/types/user.type";
+import { defineStore } from "pinia";
 
 export const useUserStore = defineStore(
   "user",
