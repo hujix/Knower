@@ -8,8 +8,8 @@ definePageMeta({
 const router = useRouter();
 const localePath = useLocalePath();
 
-const userEmail = ref("1668819658@qq.com");
-const userPassword = ref("123456789");
+const userEmail = ref("");
+const userPassword = ref("");
 
 const supabase = useSupabaseClient();
 const userStore = useUserStore();
