@@ -20,6 +20,12 @@
       "placeholder": "请输入您想要了解的内容（回车发送，Shift+回车换行）"
     }
   },
+  "chat": {
+    "input": {
+      "placeholder": "输入问题..."
+    },
+    "blankAnswer": "很抱歉！暂时无法回答这个问题，请稍后再试。"
+  },
   "login": {
     "title": "登录",
     "description": "请输入您的电子邮件地址以登录您的账户",

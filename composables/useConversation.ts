@@ -1,18 +1,27 @@
-import type { Conversation, Message } from "~/types/chat.type";
+import type { ChatMessage, Conversation } from "~/types/chat.type";
 
 export function useConversation() {
   const loading = ref(true);
+  const user = useSupabaseUser();
 
   const fetchConversation = async (id: string) => {
     loading.value = true;
     try {
-      const { data, error } = await useFetch<{
-        conversation: Conversation;
-        messages: Message[];
-      }>(`/api/conversation/${id}`);
+      if (!user.value) {
+        throw new Error("User not authenticated");
+      }
 
-      if (error.value)
+      const { data, error } = await useFetch<{
+        conversation: Conversation | null;
+        messages: ChatMessage[];
+      }>(`/api/conversation/${id}`, {
+        method: "GET",
+      });
+
+      if (error.value) {
         throw error.value;
+      }
+
       return {
         conversation: data.value?.conversation || null,
         messages: data.value?.messages || [],

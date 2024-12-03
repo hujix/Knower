@@ -1,34 +1,39 @@
-import type { Database } from "~/types/supabase.type";
-import { serverSupabaseClient } from "#supabase/server";
+import { serverSupabaseUser } from "#supabase/server";
+import { conversationOperations } from "~/server/utils/supabase";
 
 export default defineEventHandler(async (event) => {
-  const id = getRouterParam(event, "id");
-  if (!id) {
-    throw createError({
-      statusCode: 400,
-      message: "Missing conversation id",
-    });
-  }
-  const client = await serverSupabaseClient<Database>(event);
-
   try {
-    const [conversation, messages] = await Promise.all([
-      client.from("conversations").select("*").eq("id", id).single(),
-      client
-        .from("conversation_messages")
-        .select("*")
-        .eq("conversation_id", id)
-        .order("created_at", { ascending: true }),
-    ]);
+    const user = await serverSupabaseUser(event);
+    if (!user) {
+      throw createError({
+        statusCode: 401,
+        message: "Unauthorized",
+      });
+    }
+
+    const conversationId = getRouterParam(event, "id");
+    if (!conversationId) {
+      throw createError({
+        statusCode: 400,
+        message: "Conversation ID is required",
+      });
+    }
+
+    // 获取会话信息
+    const { data: conversations } = await conversationOperations.getUserConversations(
+      user.id,
+      event
+    );
+
+    // 获取会话消息
+    const { data: messages } = await conversationOperations.getChatMessages(conversationId, event);
 
     return {
-      conversation: conversation.data,
-      messages: messages.data,
+      conversation: conversations?.find(c => c.id === conversationId) || null,
+      messages: messages || [],
     };
   } catch (error) {
-    throw createError({
-      statusCode: 500,
-      message: "Failed to fetch conversation",
-    });
+    console.error("Error fetching conversation:", error);
+    throw error;
   }
 });
