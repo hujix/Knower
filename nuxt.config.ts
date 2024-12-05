@@ -16,6 +16,10 @@ export default defineNuxtConfig({
     "@nuxtjs/supabase",
   ],
   css: ["highlight.js/styles/atom-one-dark.min.css"],
+  app: {
+    layoutTransition: { name: "layout", mode: "out-in" },
+    pageTransition: { name: "page", mode: "out-in" },
+  },
   compatibilityDate: "2024-11-02",
 
   runtimeConfig: {
@@ -106,7 +110,7 @@ export default defineNuxtConfig({
       sameSite: "strict",
     },
     methodsToProtect: ["PUT", "PATCH"],
-    encryptSecret: "12345678901234567890123456789012",
+    encryptSecret: "uXvlFPqXgIRPU1HWohtd1eUFWJjEhqga",
     addCsrfTokenToEventCtx: true,
     headerName: "x-csrf-token",
   },
@@ -114,6 +118,7 @@ export default defineNuxtConfig({
     redirectOptions: {
       login: "/login",
       callback: "/",
+      // exclude: ["/search/*"],
     },
     cookieOptions: {
       maxAge: 60 * 60 * 8,

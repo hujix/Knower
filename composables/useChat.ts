@@ -1,9 +1,9 @@
-import type { ChatParams } from "~/types/chat.type";
+import type { ChatParams, ChatResponse } from "~/types/chat.type";
 
 export function useChat() {
   const sendChatMessage = async (params: ChatParams) => {
     try {
-      const response = await fetch("/api/conversation", {
+      const response = await fetch("/api/v1/search/completions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -24,7 +24,7 @@ export function useChat() {
 
   const processStreamResponse = async (
     reader: ReadableStreamDefaultReader<Uint8Array> | undefined,
-    onContent: (content: string) => void
+    onResponse: (response: ChatResponse) => void
   ) => {
     if (!reader)
       return;
@@ -47,12 +47,9 @@ export function useChat() {
             }
 
             try {
-              const data = JSON.parse(jsonStr);
-              if (data.type === "content" && data.data?.content) {
-                onContent(data.data.content);
-              }
+              onResponse(JSON.parse(jsonStr) as ChatResponse);
             } catch (e) {
-              console.error("Error parsing JSON:", e);
+              console.error("Error parsing response:", e);
             }
           }
         }

@@ -6,34 +6,38 @@ export interface Reference {
 }
 
 export interface Messages {
-  id: string;
+  mid: string;
   question: string;
   answer: string;
 }
 
-export interface ChatParams {
-  conversationId: string;
-  messages: ChatMessageInput[];
-  createdAt: Date;
-  updatedAt: Date;
-}
-
 export enum MessageType {
-  INIT = "init",
-  CREATE = "create",
+  CONNECTION = "connection",
   CONTENT = "content",
   ERROR = "error",
   DONE = "done",
 }
 
+export interface OllamaResponse {
+  model: string;
+  created_at: string;
+  message: { role: string; content: string };
+  done: boolean;
+}
+
 export interface ChatResponse {
-  conversationId: string;
-  status: "success" | "error";
-  timestamp: string;
-  error?: {
-    code: string;
-    message: string;
-  };
+  type: MessageType;
+  cid: string;
+  content: string | null;
+  created_at: string;
+}
+
+export interface Message {
+  id: string | null;
+  query: string;
+  answer: string;
+  parentId?: string | null;
+  reference?: Reference[];
 }
 
 export interface Conversation {
@@ -44,18 +48,8 @@ export interface Conversation {
   user_id: string;
 }
 
-export interface ChatMessage {
-  id: string;
-  conversation_id: string;
-  question: string;
-  answer: string;
-  created_at: string;
-  parent_id?: string | null;
-}
-
-export interface ChatMessageInput {
-  id: string;
-  question: string;
-  answer: string;
-  parentId?: string | null;
+export interface ChatParams {
+  cid: string | null;
+  messages: Message[];
+  query: string;
 }

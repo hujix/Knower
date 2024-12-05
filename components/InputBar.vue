@@ -13,9 +13,19 @@ const props = defineProps<{
 const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
-const chatStore = useChatStore();
-const { chatLoading, chatQuestion } = storeToRefs(chatStore);
 
+const chatStore = useChatStore();
+
+// 当前的问题
+const query = ref("");
+const chatLoading = ref(false);
+const conversationId = route.params.id as string;
+
+/**
+ * 提交问题
+ *
+ * @param event 事件
+ */
 async function handleSubmit(event: KeyboardEvent | PointerEvent) {
   if (
     (event instanceof KeyboardEvent && !event.shiftKey && event.key === "Enter")
@@ -24,27 +34,27 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
     event instanceof KeyboardEvent && event.preventDefault();
     chatLoading.value = true;
 
+    const tmpQuery = query.value.trim() as string;
+
     try {
-      if (!chatQuestion.value) {
+      if (!query.value.trim()) {
         toast.error(t("toast.error.empty.title"), {
           description: t("toast.error.empty.description"),
         });
         chatLoading.value = false;
-        return;
       }
-      if (route.name !== "search-id") {
-        const newConversationId = await chatStore.createConversation();
-        await router.push({
-          path: `/search/${newConversationId}`,
+      query.value = "";
+      await chatStore.chat(conversationId ?? null, tmpQuery, (cid) => {
+        router.push({
+          path: `/search/${cid}`,
           query: {
-            mode: "chat",
-            query: chatQuestion.value,
+            query: query.value,
+            from: "home",
           },
         });
-      }
-
-      await chatStore.chat();
+      });
     } catch (error) {
+      query.value = tmpQuery;
       if (error instanceof TypeError) {
         toast.error(t("toast.error.network.title"), {
           description: t("toast.error.network.description"),
@@ -78,11 +88,12 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
 <template>
   <div :class="cn('flex flex-col rounded-3xl border-2 border-gray-200 bg-muted', props.class)">
     <Textarea
-      v-model="chatQuestion"
+      v-model="query"
       :placeholder="$t('chat.input.placeholder')"
+      :disabled="chatLoading"
       :class="
         cn(
-          'max-h-9 min-h-9 resize-none rounded-3xl border-none bg-muted px-3 pt-1 text-base focus-visible:ring-transparent focus-visible:ring-offset-0 md:max-h-14 md:min-h-14 md:py-2',
+          'max-h-9 min-h-9 resize-none rounded-3xl border-none bg-muted px-4 pt-1 text-base focus-visible:ring-transparent focus-visible:ring-offset-0 md:max-h-14 md:min-h-14 md:py-2',
           props.textAreaClass
         )
       "
@@ -94,9 +105,9 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
       </Button>
       <Button
         size="icon"
-        :variant="chatQuestion.trim().length > 0 ? 'default' : 'outline'"
+        :variant="query.trim().length > 0 ? 'default' : 'outline'"
         class="rounded-xl"
-        :disabled="chatLoading || chatQuestion.trim().length === 0"
+        :disabled="chatLoading || query.trim().length === 0"
         @click="handleSubmit"
       >
         <ArrowRight v-if="!chatLoading" class="size-5" />

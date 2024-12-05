@@ -1,115 +1,110 @@
 <script setup lang="ts">
-import type { ChatMessage } from "~/types/chat.type";
-import { useConversation } from "~/composables/useConversation";
+import type { Message } from "~/types/chat.type";
 
 const route = useRoute();
+const router = useRouter();
 const conversationId = route.params.id as string;
-const chatStore = useChatStore();
-const { chatQuestion } = storeToRefs(chatStore);
+const query = route.query as { query?: string; from?: string };
 
-// 使用 useConversation 获取会话数据
-const { loading, fetchConversation } = useConversation();
-const messages = ref<ChatMessage[]>([]);
+const chatStore = useChatStore();
+
+const messages = computed(() => {
+  if (!conversationId) {
+    return [];
+  }
+  return chatStore.messages[conversationId] as Message[];
+});
+
+async function queryMessages(cId: string) {
+  const data = await $fetch(`/api/conversation/${cId}`, {
+    method: "GET",
+  });
+  console.error("data", data);
+}
 
 // 加载会话数据
 onMounted(async () => {
+  const fromHome = query.from === "home";
   try {
-    const { conversation: conv, messages: msgs } = await fetchConversation(conversationId);
-    if (conv) {
-      chatStore.conversation = conv;
-      messages.value = msgs;
-    }
-
-    // 如果有未发送的问题，立即发送
-    if (conversationId && chatQuestion.value) {
-      await chatStore.chat();
+    if (!fromHome && conversationId) {
+      await queryMessages(conversationId);
+    } else if (!fromHome && !conversationId && query.query) {
+      await chatStore.chat(null, query.query, (cid) => {
+        router.push({
+          path: `/search/${cid}`,
+          query: {
+            query: query.query,
+            from: "search",
+          },
+        });
+      });
     }
   } catch (error) {
     console.error("Failed to load conversation:", error);
   }
-});
-
-// 监听消息变化
-watch(
-  () => chatStore.messages,
-  (newMessages) => {
-    messages.value = newMessages;
-  },
-  { deep: true }
-);
-
-// 格式化显示内容
-const contents = computed(() => {
-  return messages.value.map(msg => ({
-    question: msg.question,
-    answer: msg.answer,
-    reference: [], // 如果需要引用信息，可以从后端获取
-    loading: loading.value,
-  }));
 });
 </script>
 
 <template>
   <div class="flex h-full max-w-4xl flex-col justify-between px-4 md:mx-auto md:px-0">
     <!-- 对话内容区域 -->
-    <div class="flex h-full flex-col gap-8 overflow-y-auto pb-8">
-      <div
-        v-for="(content, index) in contents"
-        :key="index"
-        class="flex flex-col gap-4"
-        :class="{ 'min-h-full': index === contents.length - 1 }"
-      >
-        <!-- 问题 -->
-        <div class="col-span-3 text-2xl font-bold">
-          {{ content.question }}
-        </div>
-
-        <!-- 回答区域 -->
-        <div class="grid grid-cols-3 gap-4">
-          <!-- 主要回答内容 -->
-          <div :class="content.reference?.length ? 'col-span-2' : 'col-span-3'">
-            <div v-if="content.answer && !content.loading">
-              <MarkdownRender :content="content.answer" />
-            </div>
-            <div v-else-if="content.loading" class="flex flex-col gap-2">
-              <Skeleton class="h-4 w-[250px]" />
-              <Skeleton class="h-4 w-[200px]" />
-              <Skeleton class="h-4 w-[280px]" />
-            </div>
-            <div v-else class="flex flex-col gap-2">
-              {{ $t("chat.blankAnswer") }}
-            </div>
+    <ScrollArea class="pb-6">
+      <div class="flex h-full flex-col gap-14 overflow-y-auto pb-8">
+        <div
+          v-for="(message, index) in messages"
+          :key="index"
+          class="flex flex-col gap-4 rounded-lg p-4"
+          :class="{ 'min-h-[calc(100vh-200px)]': index === messages.length - 1 }"
+        >
+          <!-- 问题 -->
+          <div class="col-span-3 text-2xl font-bold">
+            {{ message.query }}
           </div>
 
-          <!-- 引用信息侧边栏 -->
-          <ScrollArea
-            v-if="content.reference?.length"
-            class="col-span-1 max-h-80 rounded-lg bg-muted p-4"
-          >
-            <div class="flex flex-col gap-4">
-              <div
-                v-for="(ref, refIndex) in content.reference"
-                :key="refIndex"
-                class="flex flex-col gap-1"
-              >
-                <a
-                  href="ref.url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-sm font-medium hover:underline"
-                >
-                  {{ ref }}
-                </a>
+          <!-- 回答区域 -->
+          <div class="grid grid-cols-3 gap-4">
+            <!-- 主要回答内容 -->
+            <div :class="message.reference?.length ? 'col-span-2' : 'col-span-3'">
+              <div v-if="message.answer">
+                <MarkdownRender :content="message.answer" />
+              </div>
+              <div v-else class="flex flex-col gap-2">
+                <Skeleton class="h-4 w-[250px]" />
+                <Skeleton class="h-4 w-[200px]" />
+                <Skeleton class="h-4 w-[280px]" />
               </div>
             </div>
-          </ScrollArea>
+
+            <!-- 引用信息侧边栏 -->
+            <ScrollArea
+              v-if="message.reference?.length"
+              class="col-span-1 max-h-80 rounded-lg bg-muted p-4"
+            >
+              <div class="flex flex-col gap-4">
+                <div
+                  v-for="(ref, refIndex) in message.reference"
+                  :key="refIndex"
+                  class="flex flex-col gap-1"
+                >
+                  <a
+                    href="ref.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-sm font-medium hover:underline"
+                  >
+                    {{ ref }}
+                  </a>
+                </div>
+              </div>
+            </ScrollArea>
+          </div>
         </div>
       </div>
-    </div>
+    </ScrollArea>
 
     <!-- 输入框 -->
     <div class="sticky bottom-4 w-full">
-      <InputBar />
+      <InputBar class="mx-4 md:mx-1" />
     </div>
   </div>
 </template>
