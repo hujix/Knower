@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Message } from "~/types/chat.type";
+import { toast } from "vue-sonner";
 
 const route = useRoute();
 const router = useRouter();
@@ -7,6 +8,10 @@ const conversationId = route.params.id as string;
 const query = route.query as { query?: string; from?: string };
 
 const chatStore = useChatStore();
+
+const { t } = useI18n();
+
+const localPath = useLocalePath();
 
 const messages = computed(() => {
   if (!conversationId) {
@@ -28,19 +33,20 @@ onMounted(async () => {
   try {
     if (!fromHome && conversationId) {
       await queryMessages(conversationId);
-    } else if (!fromHome && !conversationId && query.query) {
-      await chatStore.chat(null, query.query, (cid) => {
-        router.push({
-          path: `/search/${cid}`,
-          query: {
-            query: query.query,
-            from: "search",
-          },
-        });
+    } else {
+      toast.error("Conversation not found");
+      router.push({
+        path: localPath("/"),
       });
     }
   } catch (error) {
     console.error("Failed to load conversation:", error);
+    toast.error(t("toast.error.network.title"), {
+      description: t("toast.error.network.description"),
+    });
+    router.push({
+      path: localPath("/"),
+    });
   }
 });
 </script>

@@ -15,7 +15,7 @@ export const useChatStore = defineStore(
     async function chat(
       cid: string | null,
       query: string,
-      onCreateConversation: (cid: string) => void
+      onCreateConversation?: (cid: string) => void
     ) {
       console.error("chat", cid, query);
       try {
@@ -35,7 +35,6 @@ export const useChatStore = defineStore(
                   answer: "",
                 },
               ];
-              onCreateConversation(response.cid);
             } else {
               messages.value[response.cid].push({
                 id: generateId(),
@@ -43,10 +42,11 @@ export const useChatStore = defineStore(
                 answer: "",
               });
             }
+            onCreateConversation?.(response.cid);
           }
           if (response.type === MessageType.CONTENT) {
-            messages.value[response.cid][messages.value[response.cid].length - 1].answer
-              += response.content;
+            messages.value[response.cid][messages.value[response.cid].length - 1].answer +=
+              response.content;
           }
           // messages.value[messages.value.length - 1].answer += content;
         });

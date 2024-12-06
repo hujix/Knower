@@ -5,10 +5,16 @@ import { ArrowRight, ImageUp, Loader2 } from "lucide-vue-next";
 import { toast } from "vue-sonner";
 import { useChatStore } from "~/stores/chat";
 
-const props = defineProps<{
-  class?: HTMLAttributes["class"];
-  textAreaClass?: HTMLAttributes["class"];
-}>();
+const props = withDefaults(
+  defineProps<{
+    mode?: "default" | "mini";
+    class?: HTMLAttributes["class"];
+    textAreaClass?: HTMLAttributes["class"];
+  }>(),
+  {
+    mode: "default",
+  }
+);
 
 const { t } = useI18n();
 const route = useRoute();
@@ -28,8 +34,8 @@ const conversationId = route.params.id as string;
  */
 async function handleSubmit(event: KeyboardEvent | PointerEvent) {
   if (
-    (event instanceof KeyboardEvent && !event.shiftKey && event.key === "Enter")
-    || (event instanceof PointerEvent && event.type === "click")
+    (event instanceof KeyboardEvent && !event.shiftKey && event.key === "Enter") ||
+    (event instanceof PointerEvent && event.type === "click")
   ) {
     event instanceof KeyboardEvent && event.preventDefault();
     chatLoading.value = true;
@@ -45,13 +51,18 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
       }
       query.value = "";
       await chatStore.chat(conversationId ?? null, tmpQuery, (cid) => {
-        router.push({
-          path: `/search/${cid}`,
-          query: {
-            query: query.value,
-            from: "home",
-          },
-        });
+        if (conversationId === undefined || conversationId === null) {
+          router.push({
+            path: `/search/${cid}`,
+            query: {
+              query: query.value,
+              from: "home",
+            },
+          });
+        } else {
+          // 如果当前有会话，则直接更新会话
+          console.error("update conversation", cid);
+        }
       });
     } catch (error) {
       query.value = tmpQuery;

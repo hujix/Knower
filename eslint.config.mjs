@@ -18,6 +18,7 @@ export default withNuxt(
       "vue/comma-dangle": ["error", "only-multiline"],
       "style/comma-dangle": ["error", "only-multiline"],
       "style/brace-style": ["error", "1tbs"],
+      "operator-linebreak": ["error", "after"],
       "vue/html-self-closing": [
         "error",
         {
