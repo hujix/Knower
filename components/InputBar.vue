@@ -27,6 +27,8 @@ const query = ref("");
 const chatLoading = ref(false);
 const conversationId = route.params.id as string;
 
+const askInput = ref<HTMLInputElement | null>(null);
+
 /**
  * 提交问题
  *
@@ -50,7 +52,6 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
         chatLoading.value = false;
       }
       await chatStore.chat(conversationId ?? null, tmpQuery, (cid) => {
-        query.value = "";
         if (conversationId === undefined || conversationId === null) {
           router.push({
             path: `/search/${cid}`,
@@ -60,7 +61,9 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
             },
           });
         }
+        query.value = "";
       });
+      askInput.value?.focus();
     } catch (error) {
       query.value = tmpQuery;
       if (error instanceof TypeError) {
@@ -102,6 +105,7 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
     <template v-if="props.mode === 'default'">
       <Textarea
         v-model="query"
+        :autofocus="props.mode === 'default'"
         :placeholder="$t('chat.input.placeholder')"
         :disabled="chatLoading"
         :class="
@@ -135,6 +139,8 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
         </Button>
         <Input
           v-model="query"
+          rel="askInput"
+          :autofocus="props.mode === 'mini'"
           :placeholder="$t('chat.input.placeholder')"
           :disabled="chatLoading"
           :class="
