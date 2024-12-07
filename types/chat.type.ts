@@ -5,12 +5,6 @@ export interface Reference {
   snippet: string;
 }
 
-export interface Messages {
-  mid: string;
-  question: string;
-  answer: string;
-}
-
 export enum MessageType {
   CONNECTION = "connection",
   CONTENT = "content",
@@ -18,25 +12,20 @@ export enum MessageType {
   DONE = "done",
 }
 
-export interface OllamaResponse {
-  model: string;
-  created_at: string;
-  message: { role: string; content: string };
-  done: boolean;
-}
-
 export interface ChatResponse {
   type: MessageType;
   cid: string;
+  mid: string;
+  parentId: string;
   content: string | null;
   created_at: string;
 }
 
 export interface Message {
-  id: string | null;
+  mid: string;
   query: string;
   answer: string;
-  parentId?: string | null;
+  parentId: string;
   reference?: Reference[];
 }
 
@@ -52,4 +41,9 @@ export interface ChatParams {
   cid: string | null;
   messages: Message[];
   query: string;
+}
+
+export interface ChatMessage {
+  role: "system" | "user" | "assistant";
+  content: string;
 }

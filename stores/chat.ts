@@ -2,7 +2,6 @@ import type { ChatParams, ChatResponse, Conversation, Message } from "~/types/ch
 import { defineStore } from "pinia";
 import { useChat } from "~/composables/useChat";
 import { MessageType } from "~/types/chat.type";
-import generateId from "~/utils/generateId";
 
 const { sendChatMessage, processStreamResponse } = useChat();
 
@@ -37,17 +36,22 @@ export const useChatStore = defineStore(
                 query,
                 messages: [
                   {
-                    id: generateId(),
+                    mid: response.mid,
                     query,
                     answer: "",
+                    parentId: response.cid,
                   },
                 ],
               };
             } else {
               messages.value[response.cid].messages.push({
-                id: generateId(),
+                mid: response.mid,
                 query,
                 answer: "",
+                parentId:
+                  messages.value[response.cid].messages[
+                    messages.value[response.cid].messages.length - 1
+                  ].mid,
               });
               scrollHandler.value?.();
             }

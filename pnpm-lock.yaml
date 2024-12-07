@@ -16,9 +16,6 @@ importers:
       "@nuxtjs/supabase":
         specifier: ^1.4.3
         version: 1.4.3
-      "@types/markdown-it":
-        specifier: ^14.1.2
-        version: 14.1.2
       "@vueuse/core":
         specifier: ^12.0.0
         version: 12.0.0(typescript@5.7.2)
@@ -46,6 +43,9 @@ importers:
       nuxt-security:
         specifier: ^2.1.5
         version: 2.1.5(magicast@0.3.5)(rollup@4.24.4)
+      ollama:
+        specifier: ^0.5.11
+        version: 0.5.11
       openai:
         specifier: ^4.76.0
         version: 4.76.0(zod@3.23.8)
@@ -79,9 +79,6 @@ importers:
       vue-sonner:
         specifier: ^1.3.0
         version: 1.3.0
-      zod:
-        specifier: ^3.23.8
-        version: 3.23.8
     devDependencies:
       "@antfu/eslint-config":
         specifier: ^3.11.2
@@ -101,6 +98,9 @@ importers:
       "@pinia/nuxt":
         specifier: ^0.9.0
         version: 0.9.0(magicast@0.3.5)(pinia@2.3.0(typescript@5.7.2)(vue@3.5.13(typescript@5.7.2)))(rollup@4.24.4)
+      "@types/markdown-it":
+        specifier: ^14.1.2
+        version: 14.1.2
       "@types/node":
         specifier: ^22.10.1
         version: 22.10.1
@@ -6309,6 +6309,12 @@ packages:
         integrity: sha512-FlDryZAahJmEF3VR3w1KogSEdWX3WhA5GPakFx4J81kEAiHyLMpdLLElS8n8dfNadMgAne/MywcvmogzscVt4g==,
       }
 
+  ollama@0.5.11:
+    resolution:
+      {
+        integrity: sha512-lDAKcpmBU3VAOGF05NcQipHNKTdpKfAHpZ7bjCsElkUkmX7SNZImi6lwIxz/l1zQtLq0S3wuLneRuiXxX2KIew==,
+      }
+
   on-finished@2.4.1:
     resolution:
       {
@@ -8614,6 +8620,12 @@ packages:
     resolution:
       {
         integrity: sha512-66/V2i5hQanC51vBQKPH4aI8NMAcBW59FVBs+rC7eGHupMyfn34q7rZIE+ETlJ+XTevqfUhVVBgSUNSW2flEUQ==,
+      }
+
+  whatwg-fetch@3.6.20:
+    resolution:
+      {
+        integrity: sha512-EqhiFU6daOA8kpjOWTL0olhVOF3i7OrFzSYiGsEMB8GcXS+RrzauAERX65xMeNWVqxA6HXH2m69Z9LaKKdisfg==,
       }
 
   whatwg-url@5.0.0:
@@ -13252,6 +13264,10 @@ snapshots:
 
   ohash@1.1.4: {}
 
+  ollama@0.5.11:
+    dependencies:
+      whatwg-fetch: 3.6.20
+
   on-finished@2.4.1:
     dependencies:
       ee-first: 1.1.1
@@ -14704,6 +14720,8 @@ snapshots:
 
   webpack-virtual-modules@0.6.2: {}
 
+  whatwg-fetch@3.6.20: {}
+
   whatwg-url@5.0.0:
     dependencies:
       tr46: 0.0.3
@@ -14796,6 +14814,7 @@ snapshots:
       compress-commons: 6.0.2
       readable-stream: 4.5.2
 
-  zod@3.23.8: {}
+  zod@3.23.8:
+    optional: true
 
   zwitch@2.0.4: {}

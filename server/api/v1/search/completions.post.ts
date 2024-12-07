@@ -1,39 +1,16 @@
-import type { ChatParams, OllamaResponse } from "~/types/chat.type";
+import type { ChatParams } from "~/types/chat.type";
+import { Ollama } from "ollama";
 import { MessageType } from "~/types/chat.type";
 import generateId from "~/utils/generateId";
+
 import formatMessage from "~/utils/utils";
 
-// async function generateTitle(question: string, config: any) {
-//   try {
-//     const response = await fetch(`${config.ollamaHost}/api/generate`, {
-//       method: "POST",
-//       headers: {
-//         "Content-Type": "application/json",
-//       },
-//       body: JSON.stringify({
-//         model: config.defaultModel,
-//         prompt: `Generate a short title (3-6 words) for this chat. Question: "${question}". Return only the title without quotes or extra text.`,
-//       }),
-//     });
+const config = useRuntimeConfig();
 
-//     if (!response.ok) {
-//       console.error("Title generation failed:", await response.text());
-//       return "New Conversation"; // 默认标题
-//     }
-
-//     const data = await response.json();
-//     const title = data.response?.trim() || "New Conversation";
-//     return title.length > 100 ? title.substring(0, 100) : title;
-//   } catch (error) {
-//     console.error("Error generating title:", error);
-//     return "New Conversation"; // 发生错误时的默认标题
-//   }
-// }
+const ollama = new Ollama({ host: config.llmBaseUrl });
 
 export default defineEventHandler(async (event) => {
-  const config = useRuntimeConfig();
   const body = await readBody<ChatParams>(event);
-  const writer = event.node.res;
 
   // const user = await serverSupabaseUser(event);
   // try {
@@ -81,77 +58,62 @@ export default defineEventHandler(async (event) => {
     "Connection": "keep-alive",
   });
 
+  const mid = generateId();
+  const parentId =
+    body.messages.length > 0 ? body.messages[body.messages.length - 1].mid : body.cid;
+
+  const writer = event.node.res;
+
   writer.write(
-    `data: ${JSON.stringify({ type: MessageType.CONNECTION, cid: body.cid, created_at: new Date().toISOString() })}\n\n`
+    `data: ${JSON.stringify({
+      type: MessageType.CONNECTION,
+      cid: body.cid,
+      mid,
+      parentId,
+      created_at: new Date().toISOString(),
+    })}\n\n`
   );
 
   // 调用 Ollama API
   const currentMessage = formatMessage(body.messages, body.query);
 
-  const response = await fetch(`${config.ollamaHost}/api/chat`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: config.defaultModel,
+  try {
+    const response = await ollama.chat({
+      model: config.llmModel,
       messages: currentMessage,
       stream: true,
-    }),
-  });
+    });
 
-  if (!response.ok) {
-    return {
-      code: 500,
-      message: "Search error",
-    };
-  }
-
-  // 处理流式响应
-  const reader = response.body?.getReader();
-  if (!reader) {
-    return {
-      code: 500,
-      message: "Search error",
-    };
-  }
-
-  // let accumulatedResponse = "";
-
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) {
-      break;
+    for await (const chunk of response) {
+      writer.write(
+        `data: ${JSON.stringify({
+          type: MessageType.CONTENT,
+          cid: body.cid,
+          mid,
+          parentId,
+          created_at: chunk.created_at,
+          content: chunk.message.content,
+        })}\n\n`
+      );
     }
 
-    // 解析返回的数据
-    const text = new TextDecoder().decode(value);
-    const lines = text.split("\n").filter(line => line.trim());
-
-    for (const line of lines) {
-      try {
-        const data = JSON.parse(line) as OllamaResponse;
-        // accumulatedResponse += data.response;
-        // 发送流式响应
-
-        writer.write(
-          `data: ${JSON.stringify({
-            type: MessageType.CONTENT,
-            cid: body.cid,
-            created_at: data.created_at,
-            content: data.message.content,
-          })}\n\n`
-        );
-      } catch (e) {
-        // 使用 event.node.res 写入错误日志
-        writer.write(
-          `data: ${JSON.stringify({
-            type: MessageType.CONTENT,
-            cid: body.cid,
-            created_at: new Date().toISOString(),
-            content: `Error parsing response: ${e}`,
-          })}\n\n`
-        );
-      }
-    }
+    // 确保在结束时发送 DONE 消息
+    writer.write(
+      `data: ${JSON.stringify({
+        type: MessageType.DONE,
+        cid: body.cid,
+        mid,
+        parentId,
+        created_at: new Date().toISOString(),
+      })}\n\n`
+    );
+    writer.end();
+  } catch (error) {
+    console.error("Error getting chat reader:", error);
+    return {
+      code: 500,
+      message: "Search error, please try again later",
+    };
   }
 
   try {
@@ -186,24 +148,4 @@ export default defineEventHandler(async (event) => {
     console.error("Error saving data:", error);
     throw error;
   }
-
-  // 确保在结束时发送 DONE 消息
-  writer.write(
-    `data: ${JSON.stringify({
-      type: MessageType.DONE,
-      cid: body.cid,
-      created_at: new Date().toISOString(),
-    })}\n\n`
-  );
-  writer.end();
-  // } catch (error) {
-  //   // 发送错误响应
-  //   writer.write(
-  //     `data: ${JSON.stringify({
-  //       type: MessageType.ERROR,
-  //       error: error instanceof Error ? error.message : "Unknown error occurred",
-  //     })}\n\n`
-  //   );
-  //   writer.end();
-  // }
 });

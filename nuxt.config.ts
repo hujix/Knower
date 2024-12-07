@@ -24,8 +24,9 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     apiBaseUrl: "",
-    ollamaHost: "",
-    defaultModel: "",
+    llmProvider: "",
+    llmBaseUrl: "",
+    llmModel: "",
     supabaseUrl: "",
     supabaseKey: "",
     public: {},
