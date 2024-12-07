@@ -49,19 +49,16 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
         });
         chatLoading.value = false;
       }
-      query.value = "";
       await chatStore.chat(conversationId ?? null, tmpQuery, (cid) => {
+        query.value = "";
         if (conversationId === undefined || conversationId === null) {
           router.push({
             path: `/search/${cid}`,
             query: {
-              query: query.value,
+              query: tmpQuery,
               from: "home",
             },
           });
-        } else {
-          // 如果当前有会话，则直接更新会话
-          console.error("update conversation", cid);
         }
       });
     } catch (error) {
@@ -97,33 +94,69 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
 </script>
 
 <template>
-  <div :class="cn('flex flex-col rounded-3xl border-2 border-gray-200 bg-muted', props.class)">
-    <Textarea
-      v-model="query"
-      :placeholder="$t('chat.input.placeholder')"
-      :disabled="chatLoading"
-      :class="
-        cn(
-          'max-h-9 min-h-9 resize-none rounded-3xl border-none bg-muted px-4 pt-1 text-base focus-visible:ring-transparent focus-visible:ring-offset-0 md:max-h-14 md:min-h-14 md:py-2',
-          props.textAreaClass
-        )
-      "
-      @keydown="handleSubmit"
-    />
-    <div class="justify flex items-center justify-between gap-2 p-2">
-      <Button size="icon" variant="ghost" class="rounded-xl" :disabled="chatLoading">
-        <ImageUp class="size-5" />
-      </Button>
-      <Button
-        size="icon"
-        :variant="query.trim().length > 0 ? 'default' : 'outline'"
-        class="rounded-xl"
-        :disabled="chatLoading || query.trim().length === 0"
-        @click="handleSubmit"
-      >
-        <ArrowRight v-if="!chatLoading" class="size-5" />
-        <Loader2 v-else class="h-5 w-5 animate-spin" />
-      </Button>
-    </div>
+  <div
+    :class="
+      cn('flex flex-col rounded-3xl border-2 border-gray-200 bg-muted px-4 md:px-0', props.class)
+    "
+  >
+    <template v-if="props.mode === 'default'">
+      <Textarea
+        v-model="query"
+        :placeholder="$t('chat.input.placeholder')"
+        :disabled="chatLoading"
+        :class="
+          cn(
+            'h-9 resize-none rounded-3xl border-none bg-muted px-4 pt-1 text-base focus-visible:ring-transparent focus-visible:ring-offset-0 md:max-h-14 md:min-h-14 md:py-2',
+            props.textAreaClass
+          )
+        "
+        @keydown="handleSubmit"
+      />
+      <div class="justify flex items-center justify-between gap-2 p-2">
+        <Button size="icon" variant="ghost" class="rounded-xl" :disabled="chatLoading">
+          <ImageUp class="size-5" />
+        </Button>
+        <Button
+          size="icon"
+          :variant="query.trim().length > 0 ? 'default' : 'outline'"
+          class="rounded-xl"
+          :disabled="chatLoading || query.trim().length === 0"
+          @click="handleSubmit"
+        >
+          <ArrowRight v-if="!chatLoading" class="size-5" />
+          <Loader2 v-else class="h-5 w-5 animate-spin" />
+        </Button>
+      </div>
+    </template>
+    <template v-else-if="props.mode === 'mini'">
+      <div class="flex items-center justify-between gap-2 p-2">
+        <Button size="icon" variant="ghost" class="rounded-xl" :disabled="chatLoading">
+          <ImageUp class="size-5" />
+        </Button>
+        <Input
+          v-model="query"
+          :placeholder="$t('chat.input.placeholder')"
+          :disabled="chatLoading"
+          :class="
+            cn(
+              'border-none px-4 pt-1 text-base shadow-none focus-visible:ring-transparent focus-visible:ring-offset-0',
+              props.textAreaClass
+            )
+          "
+          @keydown="handleSubmit"
+        />
+
+        <Button
+          size="icon"
+          :variant="query.trim().length > 0 ? 'default' : 'outline'"
+          class="rounded-xl"
+          :disabled="chatLoading || query.trim().length === 0"
+          @click="handleSubmit"
+        >
+          <ArrowRight v-if="!chatLoading" class="size-5" />
+          <Loader2 v-else class="h-5 w-5 animate-spin" />
+        </Button>
+      </div>
+    </template>
   </div>
 </template>

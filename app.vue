@@ -4,6 +4,6 @@
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
-    <Toaster class="pointer-events-auto" position="bottom-center" /> <NuxtRouteAnnouncer />
+    <Toaster :rich-colors="true" class="pointer-events-auto" position="bottom-center" />
   </div>
 </template>

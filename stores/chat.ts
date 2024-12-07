@@ -9,8 +9,13 @@ const { sendChatMessage, processStreamResponse } = useChat();
 export const useChatStore = defineStore(
   "chat",
   () => {
-    const messages = ref<Record<string, Message[]>>({});
+    const messages = ref<Record<string, { query: string; messages: Message[] }>>({});
     const conversation = ref<Conversation | null>(null);
+    const scrollHandler = ref<() => void>();
+
+    function registerScrollHandler(handler: () => void) {
+      scrollHandler.value = handler;
+    }
 
     async function chat(
       cid: string | null,
@@ -21,34 +26,37 @@ export const useChatStore = defineStore(
       try {
         const params: ChatParams = {
           cid,
-          messages: cid ? messages.value[cid] : [],
+          messages: cid ? messages.value[cid].messages : [],
           query,
         };
         const reader = await sendChatMessage(params);
         await processStreamResponse(reader, (response: ChatResponse) => {
           if (response.type === MessageType.CONNECTION) {
             if (cid === null) {
-              messages.value[response.cid] = [
-                {
-                  id: generateId(),
-                  query,
-                  answer: "",
-                },
-              ];
+              messages.value[response.cid] = {
+                query,
+                messages: [
+                  {
+                    id: generateId(),
+                    query,
+                    answer: "",
+                  },
+                ],
+              };
             } else {
-              messages.value[response.cid].push({
+              messages.value[response.cid].messages.push({
                 id: generateId(),
                 query,
                 answer: "",
               });
+              scrollHandler.value?.();
             }
             onCreateConversation?.(response.cid);
           }
           if (response.type === MessageType.CONTENT) {
-            messages.value[response.cid][messages.value[response.cid].length - 1].answer +=
-              response.content;
+            const length = messages.value[response.cid].messages.length;
+            messages.value[response.cid].messages[length - 1].answer += response.content;
           }
-          // messages.value[messages.value.length - 1].answer += content;
         });
       } catch (error) {
         console.error("Chat error:", error);
@@ -59,10 +67,11 @@ export const useChatStore = defineStore(
     return {
       messages,
       conversation,
+      registerScrollHandler,
       chat,
     };
   },
   {
-    persist: piniaPluginPersistedstate.localStorage(),
+    persist: piniaPluginPersistedstate.sessionStorage(),
   }
 );
