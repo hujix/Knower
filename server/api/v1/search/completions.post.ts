@@ -1,13 +1,13 @@
 import type { ChatParams } from "~/types/chat.type";
 import { Ollama } from "ollama";
+import formatMessages from "~/server/utils/utils";
+
 import { MessageType } from "~/types/chat.type";
 import generateId from "~/utils/generateId";
 
-import formatMessage from "~/utils/utils";
-
 const config = useRuntimeConfig();
 
-const ollama = new Ollama({ host: config.llmBaseUrl });
+const ollama = new Ollama({ host: config.private.llmBaseUrl });
 
 export default defineEventHandler(async (event) => {
   const body = await readBody<ChatParams>(event);
@@ -75,11 +75,11 @@ export default defineEventHandler(async (event) => {
   );
 
   // 调用 Ollama API
-  const currentMessage = formatMessage(body.messages, body.query);
+  const currentMessage = formatMessages(body.messages, body.query);
 
   try {
     const response = await ollama.chat({
-      model: config.llmModel,
+      model: config.private.llmModel,
       messages: currentMessage,
       stream: true,
     });

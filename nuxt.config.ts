@@ -1,5 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 
+import process from "node:process";
+
 export default defineNuxtConfig({
   devtools: { enabled: true },
   ssr: true,
@@ -23,13 +25,15 @@ export default defineNuxtConfig({
   compatibilityDate: "2024-11-02",
 
   runtimeConfig: {
-    apiBaseUrl: "",
-    llmProvider: "",
-    llmBaseUrl: "",
-    llmModel: "",
-    supabaseUrl: "",
-    supabaseKey: "",
     public: {},
+    private: {
+      apiBaseUrl: process.env.NUXT_API_BASE_URL,
+      llmProvider: process.env.NUXT_LLM_PROVIDER,
+      llmBaseUrl: process.env.NUXT_LLM_BASE_URL,
+      llmModel: process.env.NUXT_LLM_MODEL,
+      supabaseUrl: process.env.NUXT_SUPABASE_URL,
+      supabaseKey: process.env.NUXT_SUPABASE_KEY,
+    },
   },
 
   typescript: {

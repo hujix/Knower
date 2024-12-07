@@ -78,7 +78,7 @@ onMounted(() => {
     <div ref="scrollArea" class="flex h-full flex-col gap-14 overflow-y-auto">
       <div
         v-for="(message, index) in messages"
-        :key="index"
+        :key="message.mid"
         class="flex flex-col gap-4 rounded-lg"
         :class="{ 'min-h-[calc(100vh-120px)]': index === messages.length - 1 }"
       >
