@@ -25,14 +25,14 @@ export default defineNuxtConfig({
   compatibilityDate: "2024-11-02",
 
   runtimeConfig: {
+    supabaseUrl: "",
+    supabaseKey: "",
     public: {},
     private: {
       apiBaseUrl: process.env.NUXT_API_BASE_URL,
       llmProvider: process.env.NUXT_LLM_PROVIDER,
       llmBaseUrl: process.env.NUXT_LLM_BASE_URL,
       llmModel: process.env.NUXT_LLM_MODEL,
-      supabaseUrl: process.env.NUXT_SUPABASE_URL,
-      supabaseKey: process.env.NUXT_SUPABASE_KEY,
     },
   },
 

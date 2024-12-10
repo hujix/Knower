@@ -1,9 +1,13 @@
 import type { ChatParams } from "~/types/chat.type";
 import { Ollama } from "ollama";
-import formatMessages from "~/server/utils/utils";
+import { usePrompt } from "~/server/prompts";
 
+import formatMessages from "~/server/utils/utils";
 import { MessageType } from "~/types/chat.type";
+
 import generateId from "~/utils/generateId";
+
+const { getTitleGenPrompt } = usePrompt();
 
 const config = useRuntimeConfig();
 
@@ -119,6 +123,12 @@ export default defineEventHandler(async (event) => {
   try {
     // 保存对话
     if (isNewConversation) {
+      const titleGenResponse = await ollama.generate({
+        model: config.private.llmModel,
+        prompt: getTitleGenPrompt(body.query),
+      });
+
+      console.error("current title", titleGenResponse.response);
       // const result = await conversationOperations.create(
       //   {
       //     id: body.cid,

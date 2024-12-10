@@ -9,7 +9,7 @@ export const useChatStore = defineStore(
   "chat",
   () => {
     const messages = ref<Record<string, { query: string; messages: Message[] }>>({});
-    const conversation = ref<Conversation | null>(null);
+    const conversations = ref<Conversation[]>([]);
     const scrollHandler = ref<() => void>();
 
     function registerScrollHandler(handler: () => void) {
@@ -52,6 +52,56 @@ export const useChatStore = defineStore(
                   messages.value[response.cid].messages[
                     messages.value[response.cid].messages.length - 1
                   ].mid,
+                reference: [
+                  {
+                    title: "aaaaaaaaaaaaaaaaa",
+                    url: "https://www.baidu.com",
+                    snippet: "aaaaaaaaaaaaaaaaa",
+                    icon: "https://www.baidu.com/favicon.ico",
+                  },
+                  {
+                    title: "aaaaaaaaaaaaaaaaa",
+                    url: "https://www.baidu.com",
+                    snippet: "aaaaaaaaaaaaaaaaa",
+                    icon: "https://www.baidu.com/favicon.ico",
+                  },
+                  {
+                    title: "aaaaaaaaaaaaaaaaa",
+                    url: "https://www.baidu.com",
+                    snippet: "aaaaaaaaaaaaaaaaa",
+                    icon: "https://www.baidu.com/favicon.ico",
+                  },
+                  {
+                    title: "aaaaaaaaaaaaaaaaa",
+                    url: "https://www.baidu.com",
+                    snippet: "aaaaaaaaaaaaaaaaa",
+                    icon: "https://www.baidu.com/favicon.ico",
+                  },
+                  {
+                    title: "aaaaaaaaaaaaaaaaa",
+                    url: "https://www.baidu.com",
+                    snippet: "aaaaaaaaaaaaaaaaa",
+                    icon: "https://www.baidu.com/favicon.ico",
+                  },
+                  {
+                    title: "aaaaaaaaaaaaaaaaa",
+                    url: "https://www.baidu.com",
+                    snippet: "aaaaaaaaaaaaaaaaa",
+                    icon: "https://www.baidu.com/favicon.ico",
+                  },
+                  {
+                    title: "aaaaaaaaaaaaaaaaa",
+                    url: "https://www.baidu.com",
+                    snippet: "aaaaaaaaaaaaaaaaa",
+                    icon: "https://www.baidu.com/favicon.ico",
+                  },
+                  {
+                    title: "aaaaaaaaaaaaaaaaa",
+                    url: "https://www.baidu.com",
+                    snippet: "aaaaaaaaaaaaaaaaa",
+                    icon: "https://www.baidu.com/favicon.ico",
+                  },
+                ],
               });
               scrollHandler.value?.();
             }
@@ -70,7 +120,7 @@ export const useChatStore = defineStore(
 
     return {
       messages,
-      conversation,
+      conversations,
       registerScrollHandler,
       chat,
     };

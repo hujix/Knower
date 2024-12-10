@@ -1,16 +1,17 @@
 import type { ChatMessage, Message } from "@/types/chat.type";
 
-import { getPrompt } from "./prompts";
+import { usePrompt } from "../prompts";
 
-const systemPrompt = getPrompt("system");
+const { getSystemPrompt } = usePrompt();
 
 export default function formatMessages(messages: Message[], query: string): ChatMessage[] {
   const currentMessage: ChatMessage[] = [
     {
       role: "system",
-      content: systemPrompt,
+      content: getSystemPrompt(),
     },
   ];
+
   messages.forEach((message) => {
     currentMessage.push({
       role: "user",

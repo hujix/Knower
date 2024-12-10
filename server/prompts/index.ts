@@ -1,13 +1,23 @@
-import codePrompt from "./code.prompt";
-import searchPrompt from "./search.prompt";
 import summaryPrompt from "./summary.prompt";
 import systemPrompt from "./system.prompt";
+import titlePrompt from "./title.prompt";
 
-export const prompts = {
-  system: systemPrompt,
-  search: searchPrompt,
-  summary: summaryPrompt,
-  code: codePrompt,
-} as const;
+export function usePrompt() {
+  function getSystemPrompt() {
+    return systemPrompt;
+  }
 
-export type PromptType = keyof typeof prompts;
+  function getTitleGenPrompt(content: string) {
+    return titlePrompt.replace("{{content}}", content);
+  }
+
+  function getSummaryPrompt(content: string) {
+    return summaryPrompt.replace("{{content}}", content);
+  }
+
+  return {
+    getSystemPrompt,
+    getTitleGenPrompt,
+    getSummaryPrompt,
+  };
+}
