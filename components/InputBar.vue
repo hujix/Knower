@@ -51,7 +51,7 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
         });
         chatLoading.value = false;
       }
-      await chatStore.chat(conversationId ?? null, tmpQuery, (cid) => {
+      await chatStore.chat(conversationId ?? null, tmpQuery, (cid: string) => {
         if (conversationId === undefined || conversationId === null) {
           router.push({
             path: `/search/${cid}`,
