@@ -1,32 +1,31 @@
 <script setup lang="ts">
 import {
   AudioWaveform,
-  Cloud,
+  BadgeCheck,
+  Bell,
+  ChevronRight,
+  ChevronsUpDown,
   CreditCard,
-  Github,
+  Ghost,
   History,
-  Keyboard,
-  LifeBuoy,
   LogOut,
-  Mail,
-  MessageSquare,
   Moon,
-  Plus,
-  PlusCircle,
-  Settings,
+  Settings2,
+  Sparkles,
   Sun,
-  User,
-  UserPlus,
-  Users,
 } from "lucide-vue-next";
-
 import { toast } from "vue-sonner";
+import SidebarMenuItem from "~/components/ui/sidebar/SidebarMenuItem.vue";
 
 const colorMode = useColorMode();
 
 const localePath = useLocalePath();
 
 const userStore = useUserStore();
+
+const chatStore = useChatStore();
+
+const { conversations } = storeToRefs(chatStore);
 
 const { user } = storeToRefs(userStore);
 
@@ -44,125 +43,172 @@ function toggleColorMode() {
 </script>
 
 <template>
-  <div class="flex h-screen flex-col">
-    <header
-      class="fixed left-0 right-0 top-0 z-50 flex h-12 shrink-0 items-center justify-between gap-2 bg-background/95 px-2 backdrop-blur transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12 supports-[backdrop-filter]:bg-background/60 md:px-12 lg:px-60"
-    >
-      <div class="flex items-center gap-2 text-nowrap">
-        <NuxtLink :to="localePath('/')" class="flex flex-nowrap items-center gap-2">
-          <AudioWaveform class="size-5 text-primary" />
-          {{ $t("layout.header.title") }}
-        </NuxtLink>
-        <NuxtLink
-          :to="localePath('/history')"
-          class="hidden flex-nowrap items-center gap-2 md:flex"
-        >
-          <History class="size-4" />
-          {{ $t("layout.sidebar.history") }}
-        </NuxtLink>
-      </div>
-      <div class="flex items-center gap-2">
+  <SidebarProvider :default-open="false">
+    <Sidebar collapsible="icon">
+      <SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              size="lg"
+              class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+            >
+              <div
+                class="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground"
+              >
+                <AudioWaveform class="size-4" />
+              </div>
+              <div class="grid flex-1 text-left text-sm leading-tight">
+                <span class="font-semibold">{{ $t("layout.header.title") }}</span>
+                <span class="truncate text-xs">{{ $t("layout.header.subtitle") }}</span>
+              </div>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarMenu>
+            <Collapsible as-child :default-open="true" class="group/collapsible">
+              <SidebarMenuItem>
+                <CollapsibleTrigger as-child>
+                  <SidebarMenuButton tooltip="搜索记录">
+                    <History />
+                    <span>{{ $t("layout.sidebar.history") }}</span>
+                    <ChevronRight
+                      class="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90"
+                    />
+                  </SidebarMenuButton>
+                </CollapsibleTrigger>
+                <CollapsibleContent>
+                  <SidebarMenuSub>
+                    <ScrollArea class="max-h-52" :class="{ 'h-44': conversations.length > 5 }">
+                      <SidebarMenuSubItem
+                        v-for="conversation in conversations"
+                        :key="conversation.id"
+                      >
+                        <SidebarMenuSubButton as-child>
+                          <a :href="localePath(`/search/${conversation.id}`)">
+                            <span>{{ conversation.title }}</span>
+                          </a>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                      <SidebarMenuSubItem v-if="conversations.length === 0">
+                        <SidebarMenuSubButton as-child class="text-muted-foreground">
+                          <span>
+                            <Ghost class="mr-1" />
+                            {{ $t("layout.sidebar.noHistory") }}
+                          </span>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    </ScrollArea>
+                  </SidebarMenuSub>
+                </CollapsibleContent>
+              </SidebarMenuItem>
+            </Collapsible>
+          </SidebarMenu>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton as-child>
+                <a :href="localePath('/setting')">
+                  <Settings2 />
+                  Setting
+                </a>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <DropdownMenu>
+              <DropdownMenuTrigger as-child>
+                <SidebarMenuButton
+                  size="lg"
+                  class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                >
+                  <Avatar class="h-8 w-8 rounded-lg">
+                    <AvatarImage :src="user?.avatar || ''" :alt="user?.email" />
+                    <AvatarFallback class="rounded-lg">
+                      {{ user?.name?.slice(0, 2) || user?.email?.slice(0, 2) }}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div class="grid flex-1 text-left text-sm leading-tight">
+                    <span class="truncate font-semibold"> {{ user?.name || user?.email }} </span>
+                    <span class="truncate text-xs">{{ user?.name || user?.email }}</span>
+                  </div>
+                  <ChevronsUpDown class="ml-auto size-4" />
+                </SidebarMenuButton>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                class="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
+                side="bottom"
+                align="end"
+                :side-offset="4"
+              >
+                <DropdownMenuLabel class="p-0 font-normal">
+                  <div class="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+                    <Avatar class="h-8 w-8 rounded-lg">
+                      <AvatarImage :src="user?.avatar || ''" :alt="user!.email" />
+                      <AvatarFallback class="rounded-lg">
+                        {{ user?.name || user?.email }}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div class="grid flex-1 text-left text-sm leading-tight">
+                      <span class="truncate font-semibold">{{ user?.name || user?.email }}</span>
+                      <span class="truncate text-xs">{{ user?.name || user?.email }}</span>
+                    </div>
+                  </div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                  <DropdownMenuItem>
+                    <Sparkles />
+                    Upgrade to Pro
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                  <DropdownMenuItem>
+                    <BadgeCheck />
+                    Account
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <CreditCard />
+                    Billing
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <Bell />
+                    Notifications
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>
+                  <LogOut />
+                  Log out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
+      <SidebarRail />
+    </Sidebar>
+    <SidebarInset>
+      <header
+        class="flex h-16 w-full shrink-0 items-center justify-between gap-2 px-2 transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12"
+      >
+        <Button size="icon" variant="ghost">
+          <SidebarTrigger class="size-4" />
+        </Button>
         <Button size="icon" variant="ghost" @click="toggleColorMode">
           <Sun v-if="colorMode.value === 'light'" class="size-4" />
           <Moon v-else class="size-4" />
         </Button>
-
-        <DropdownMenu>
-          <DropdownMenuTrigger as-child>
-            <Avatar class="size-8 cursor-pointer">
-              <AvatarImage :src="user?.avatar || ''" :alt="user?.email || ''" />
-              <AvatarFallback>
-                {{ user?.name?.slice(0, 2) || user?.email?.slice(0, 2) }}
-              </AvatarFallback>
-            </Avatar>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent class="w-56">
-            <DropdownMenuLabel>
-              {{ user?.name || user?.email }}
-            </DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <User class="mr-2 h-4 w-4" />
-                <span>Profile</span>
-                <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <CreditCard class="mr-2 h-4 w-4" />
-                <span>Billing</span>
-                <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Settings class="mr-2 h-4 w-4" />
-                <span>Settings</span>
-                <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Keyboard class="mr-2 h-4 w-4" />
-                <span>Keyboard shortcuts</span>
-                <DropdownMenuShortcut>⌘K</DropdownMenuShortcut>
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <Users class="mr-2 h-4 w-4" />
-                <span>Team</span>
-              </DropdownMenuItem>
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger>
-                  <UserPlus class="mr-2 h-4 w-4" />
-                  <span>Invite users</span>
-                </DropdownMenuSubTrigger>
-                <DropdownMenuPortal>
-                  <DropdownMenuSubContent>
-                    <DropdownMenuItem>
-                      <Mail class="mr-2 h-4 w-4" />
-                      <span>Email</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem>
-                      <MessageSquare class="mr-2 h-4 w-4" />
-                      <span>Message</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem>
-                      <PlusCircle class="mr-2 h-4 w-4" />
-                      <span>More...</span>
-                    </DropdownMenuItem>
-                  </DropdownMenuSubContent>
-                </DropdownMenuPortal>
-              </DropdownMenuSub>
-              <DropdownMenuItem>
-                <Plus class="mr-2 h-4 w-4" />
-                <span>New Team</span>
-                <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <Github class="mr-2 h-4 w-4" />
-              <span>GitHub</span>
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <LifeBuoy class="mr-2 h-4 w-4" />
-              <span>Support</span>
-            </DropdownMenuItem>
-            <DropdownMenuItem disabled>
-              <Cloud class="mr-2 h-4 w-4" />
-              <span>API</span>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem class="text-red-500 hover:bg-red-500/10">
-              <LogOut class="mr-2 h-4 w-4" />
-              <span>Log out</span>
-              <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+      </header>
+      <div class="flex-1">
+        <slot />
       </div>
-    </header>
-    <main class="mt-12 h-[calc(100vh-3rem)] flex-1">
-      <slot />
-    </main>
-  </div>
+    </SidebarInset>
+  </SidebarProvider>
 </template>

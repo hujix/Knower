@@ -12,7 +12,7 @@ const chatStore = useChatStore();
 onMounted(async () => {
   try {
     if (query.query) {
-      await chatStore.chat(null, query.query, (cid) => {
+      await chatStore.chat(null, query.query, (cid: string) => {
         router.push({
           path: `/search/${cid}`,
           query: {

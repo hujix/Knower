@@ -5,7 +5,8 @@
       "subtitle": "知更多，成就更多。"
     },
     "sidebar": {
-      "history": "历史"
+      "history": "历史",
+      "noHistory": "暂无历史记录"
     },
     "profile": {
       "subscribe": "订阅知客",

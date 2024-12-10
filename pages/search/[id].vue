@@ -88,9 +88,9 @@ onMounted(() => {
         </div>
 
         <!-- 回答区域 -->
-        <div class="grid grid-cols-3 gap-4">
+        <div class="gap-4">
           <!-- 主要回答内容 -->
-          <div :class="message.reference?.length ? 'col-span-2' : 'col-span-3'">
+          <div>
             <div v-if="message.answer">
               <MarkdownRender :content="message.answer" />
             </div>
@@ -104,21 +104,21 @@ onMounted(() => {
           <!-- 引用信息侧边栏 -->
           <ScrollArea
             v-if="message.reference?.length"
-            class="col-span-1 max-h-80 rounded-lg bg-muted p-4"
+            class="col-span-1 max-h-96 rounded-lg bg-muted p-2"
           >
-            <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-4 p-2">
               <div
                 v-for="(ref, refIndex) in message.reference"
                 :key="refIndex"
-                class="flex flex-col gap-1"
+                class="flex h-6 flex-col gap-1 hover:bg-muted-foreground/20"
               >
                 <a
-                  href="ref.url"
+                  :href="ref.url"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="text-sm font-medium hover:underline"
                 >
-                  {{ ref }}
+                  {{ ref.title }}
                 </a>
               </div>
             </div>
