@@ -52,56 +52,6 @@ export const useChatStore = defineStore(
                   messages.value[response.cid].messages[
                     messages.value[response.cid].messages.length - 1
                   ].mid,
-                reference: [
-                  {
-                    title: "aaaaaaaaaaaaaaaaa",
-                    url: "https://www.baidu.com",
-                    snippet: "aaaaaaaaaaaaaaaaa",
-                    icon: "https://www.baidu.com/favicon.ico",
-                  },
-                  {
-                    title: "aaaaaaaaaaaaaaaaa",
-                    url: "https://www.baidu.com",
-                    snippet: "aaaaaaaaaaaaaaaaa",
-                    icon: "https://www.baidu.com/favicon.ico",
-                  },
-                  {
-                    title: "aaaaaaaaaaaaaaaaa",
-                    url: "https://www.baidu.com",
-                    snippet: "aaaaaaaaaaaaaaaaa",
-                    icon: "https://www.baidu.com/favicon.ico",
-                  },
-                  {
-                    title: "aaaaaaaaaaaaaaaaa",
-                    url: "https://www.baidu.com",
-                    snippet: "aaaaaaaaaaaaaaaaa",
-                    icon: "https://www.baidu.com/favicon.ico",
-                  },
-                  {
-                    title: "aaaaaaaaaaaaaaaaa",
-                    url: "https://www.baidu.com",
-                    snippet: "aaaaaaaaaaaaaaaaa",
-                    icon: "https://www.baidu.com/favicon.ico",
-                  },
-                  {
-                    title: "aaaaaaaaaaaaaaaaa",
-                    url: "https://www.baidu.com",
-                    snippet: "aaaaaaaaaaaaaaaaa",
-                    icon: "https://www.baidu.com/favicon.ico",
-                  },
-                  {
-                    title: "aaaaaaaaaaaaaaaaa",
-                    url: "https://www.baidu.com",
-                    snippet: "aaaaaaaaaaaaaaaaa",
-                    icon: "https://www.baidu.com/favicon.ico",
-                  },
-                  {
-                    title: "aaaaaaaaaaaaaaaaa",
-                    url: "https://www.baidu.com",
-                    snippet: "aaaaaaaaaaaaaaaaa",
-                    icon: "https://www.baidu.com/favicon.ico",
-                  },
-                ],
               });
               scrollHandler.value?.();
             }

@@ -1,6 +1,5 @@
-// @ts-check
 import antfu from "@antfu/eslint-config";
-
+import stylistic from "@stylistic/eslint-plugin";
 import withNuxt from "./.nuxt/eslint.config.mjs";
 
 export default withNuxt(
@@ -14,11 +13,14 @@ export default withNuxt(
     typescript: true,
     vue: true,
     ignores: ["**/node_modules/**", "**/dist/**", "**/public/**", "components/ui/**/*"],
+    plugins: {
+      "@stylistic": stylistic,
+    },
     rules: {
       "vue/comma-dangle": ["error", "only-multiline"],
       "style/comma-dangle": ["error", "only-multiline"],
-      "style/brace-style": ["error", "1tbs"],
       "operator-linebreak": ["error", "after"],
+      "@stylistic/brace-style": ["error", "1tbs"],
       "vue/html-self-closing": [
         "error",
         {

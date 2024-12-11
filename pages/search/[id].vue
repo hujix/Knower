@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Message } from "~/types/chat.type";
+import { GripVertical } from "lucide-vue-next";
 import { toast } from "vue-sonner";
 
 const route = useRoute();
@@ -34,6 +35,8 @@ async function queryMessages(cId: string) {
 
 // 加载会话数据
 onMounted(async () => {
+  chatStore.registerScrollHandler(scrollToBottom);
+
   const fromHome = query.from === "home";
   try {
     if (!fromHome && conversationId) {
@@ -65,70 +68,37 @@ function scrollToBottom() {
     });
   });
 }
-
-// 注册滚动处理器
-onMounted(() => {
-  chatStore.registerScrollHandler(scrollToBottom);
-});
 </script>
 
 <template>
-  <div class="flex h-full max-w-4xl flex-col justify-between px-4 md:mx-auto md:px-0">
+  <div class="max-w-4xl px-4 md:mx-auto md:px-0">
     <!-- 对话内容区域 -->
-    <div ref="scrollArea" class="flex h-full flex-col gap-14 overflow-y-auto">
+    <div ref="scrollArea" class="flex flex-col gap-24 overflow-y-auto">
       <div
         v-for="(message, index) in messages"
         :key="message.mid"
         class="flex flex-col gap-4 rounded-lg"
-        :class="{ 'min-h-[calc(100vh-120px)]': index === messages.length - 1 }"
+        :class="{ 'min-h-[calc(100vh-100px)]': index === messages.length - 1 }"
       >
-        <!-- 问题 -->
-        <div class="col-span-3 text-2xl font-bold">
+        <div
+          class="flex flex-row items-center text-2xl font-bold underline decoration-sky-500 decoration-wavy underline-offset-4"
+        >
+          <GripVertical class="mr-1 size-5 text-primary" />
           {{ message.query }}
         </div>
-
-        <!-- 回答区域 -->
-        <div class="gap-4">
-          <!-- 主要回答内容 -->
-          <div>
-            <div v-if="message.answer">
-              <MarkdownRender :content="message.answer" />
-            </div>
-            <div v-else class="flex flex-col gap-2">
-              <Skeleton class="h-4 w-[250px]" />
-              <Skeleton class="h-4 w-[200px]" />
-              <Skeleton class="h-4 w-[280px]" />
-            </div>
-          </div>
-
-          <!-- 引用信息侧边栏 -->
-          <ScrollArea
-            v-if="message.reference?.length"
-            class="col-span-1 max-h-96 rounded-lg bg-muted p-2"
-          >
-            <div class="flex flex-col gap-4 p-2">
-              <div
-                v-for="(ref, refIndex) in message.reference"
-                :key="refIndex"
-                class="flex h-6 flex-col gap-1 hover:bg-muted-foreground/20"
-              >
-                <a
-                  :href="ref.url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-sm font-medium hover:underline"
-                >
-                  {{ ref.title }}
-                </a>
-              </div>
-            </div>
-          </ScrollArea>
+        <div v-if="message.answer">
+          <MarkdownRender :content="message.answer" />
+        </div>
+        <div v-else class="flex flex-col gap-2">
+          <Skeleton class="h-4 w-[250px]" />
+          <Skeleton class="h-4 w-[200px]" />
+          <Skeleton class="h-4 w-[280px]" />
         </div>
       </div>
     </div>
 
     <!-- 输入框 -->
-    <div class="sticky bottom-4 w-full">
+    <div class="static bottom-4 left-0 w-full">
       <InputBar mode="mini" class="mx-4 md:mx-1" />
     </div>
   </div>

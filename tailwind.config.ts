@@ -1,3 +1,4 @@
+import typography from "@tailwindcss/typography";
 import animate from "tailwindcss-animate";
 
 /** @type {import("tailwindcss").Config} */
@@ -98,5 +99,5 @@ module.exports = {
       },
     },
   },
-  plugins: [animate],
+  plugins: [animate, typography],
 };

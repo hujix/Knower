@@ -26,14 +26,16 @@ export function useChat() {
     reader: ReadableStreamDefaultReader<Uint8Array> | undefined,
     onResponse: (response: ChatResponse) => void
   ) => {
-    if (!reader)
+    if (!reader) {
       return;
+    }
 
     try {
       while (true) {
         const { done, value } = await reader.read();
-        if (done)
+        if (done) {
           break;
+        }
 
         // 解析返回的数据
         const text = new TextDecoder().decode(value);

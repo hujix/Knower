@@ -16,7 +16,8 @@ const config = {
   arrowParens: "always",
   vueIndentScriptAndStyle: false,
   proseWrap: "never",
-  plugins: ["prettier-plugin-jsdoc", "prettier-plugin-tailwindcss"],
+  plugins: ["prettier-plugin-jsdoc", "prettier-plugin-tailwindcss", "prettier-plugin-brace-style"],
+  braceStyle: "1tbs",
   tailwindConfig: "tailwind.config.ts",
 };
 

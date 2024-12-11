@@ -16,8 +16,9 @@ export const useUserStore = defineStore(
     }
 
     async function fetchUser() {
-      if (user.value)
+      if (user.value) {
         return; // 如果已经有用户信息，直接返回
+      }
 
       const supabase = useSupabaseClient();
       const { data, error } = await supabase.auth.getUser();

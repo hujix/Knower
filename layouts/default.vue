@@ -15,7 +15,6 @@ import {
   Sun,
 } from "lucide-vue-next";
 import { toast } from "vue-sonner";
-import SidebarMenuItem from "~/components/ui/sidebar/SidebarMenuItem.vue";
 
 const colorMode = useColorMode();
 
@@ -196,7 +195,7 @@ function toggleColorMode() {
     </Sidebar>
     <SidebarInset>
       <header
-        class="flex h-16 w-full shrink-0 items-center justify-between gap-2 px-2 transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12"
+        class="sticky top-0 z-50 flex h-16 w-full shrink-0 items-center justify-between gap-2 bg-background/50 px-2 backdrop-blur-lg transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12"
       >
         <Button size="icon" variant="ghost">
           <SidebarTrigger class="size-4" />
