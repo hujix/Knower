@@ -195,14 +195,16 @@ function toggleColorMode() {
     </Sidebar>
     <SidebarInset>
       <header
-        class="sticky top-0 z-50 flex h-16 w-full shrink-0 items-center justify-between gap-2 bg-background/50 px-2 backdrop-blur-lg transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12"
+        class="sticky top-0 z-50 flex h-12 w-full shrink-0 items-center justify-between gap-2 bg-background/50 px-2 backdrop-blur-lg transition-[width,height] ease-linear"
       >
         <Button size="icon" variant="ghost">
           <SidebarTrigger class="size-4" />
         </Button>
         <Button size="icon" variant="ghost" @click="toggleColorMode">
-          <Sun v-if="colorMode.value === 'light'" class="size-4" />
-          <Moon v-else class="size-4" />
+          <Transition name="fade" mode="out-in">
+            <Sun v-if="colorMode.value === 'light'" class="size-4 transition-all duration-300" />
+            <Moon v-else class="size-4 transition-all duration-300" />
+          </Transition>
         </Button>
       </header>
       <div class="flex-1">

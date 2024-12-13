@@ -72,13 +72,12 @@ function scrollToBottom() {
 
 <template>
   <div class="max-w-4xl px-4 md:mx-auto md:px-0">
-    <!-- 对话内容区域 -->
     <div ref="scrollArea" class="flex flex-col gap-24 overflow-y-auto">
       <div
         v-for="(message, index) in messages"
         :key="message.mid"
         class="flex flex-col gap-4 rounded-lg"
-        :class="{ 'min-h-[calc(100vh-100px)]': index === messages.length - 1 }"
+        :class="{ 'min-h-[calc(100vh-110px)]': index === messages.length - 1 }"
       >
         <div
           class="flex flex-row items-center text-2xl font-bold underline decoration-sky-500 decoration-wavy underline-offset-4"
@@ -97,8 +96,7 @@ function scrollToBottom() {
       </div>
     </div>
 
-    <!-- 输入框 -->
-    <div class="static bottom-4 left-0 w-full">
+    <div class="sticky bottom-0 h-16 bg-background">
       <InputBar mode="mini" class="mx-4 md:mx-1" />
     </div>
   </div>
