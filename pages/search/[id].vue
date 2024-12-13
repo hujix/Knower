@@ -10,8 +10,6 @@ const query = route.query as { query?: string; from?: string };
 
 const chatStore = useChatStore();
 
-const scrollArea = ref<HTMLElement | null>(null);
-
 const { t } = useI18n();
 
 const localPath = useLocalePath();
@@ -33,10 +31,20 @@ async function queryMessages(cId: string) {
   console.error("data", data);
 }
 
-// 加载会话数据
+/**
+ * 定义滚动方法
+ */
+function scrollToBottom() {
+  nextTick(() => {
+    window.scrollTo({
+      top: document.documentElement.scrollHeight,
+      behavior: "smooth",
+    });
+  });
+}
+
 onMounted(async () => {
   chatStore.registerScrollHandler(scrollToBottom);
-
   const fromHome = query.from === "home";
   try {
     if (!fromHome && conversationId) {
@@ -58,26 +66,16 @@ onMounted(async () => {
     });
   }
 });
-
-// 定义滚动方法
-function scrollToBottom() {
-  nextTick(() => {
-    scrollArea.value?.scrollTo({
-      top: scrollArea.value?.scrollHeight,
-      behavior: "smooth",
-    });
-  });
-}
 </script>
 
 <template>
   <div class="max-w-4xl px-4 md:mx-auto md:px-0">
-    <div ref="scrollArea" class="flex flex-col gap-24 overflow-y-auto">
+    <div class="flex flex-col gap-24">
       <div
         v-for="(message, index) in messages"
         :key="message.mid"
         class="flex flex-col gap-4 rounded-lg"
-        :class="{ 'min-h-[calc(100vh-110px)]': index === messages.length - 1 }"
+        :class="{ 'min-h-[calc(100vh-115px)]': index === messages.length - 1 }"
       >
         <div
           class="flex flex-row items-center text-2xl font-bold underline decoration-sky-500 decoration-wavy underline-offset-4"
