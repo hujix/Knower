@@ -1,5 +1,6 @@
 import type { ChatParams, ChatResponse, Conversation, Message } from "~/types/chat.type";
 import { defineStore } from "pinia";
+import { parse, stringify } from "zipson";
 import { useChat } from "~/composables/useChat";
 import { MessageType } from "~/types/chat.type";
 
@@ -8,6 +9,8 @@ const { sendChatMessage, processStreamResponse } = useChat();
 export const useChatStore = defineStore(
   "chat",
   () => {
+    const chatLoading = ref(false);
+
     const messages = ref<Record<string, { query: string; messages: Message[] }>>({});
     const conversations = ref<Conversation[]>([]);
     const scrollHandler = ref<() => void>();
@@ -56,11 +59,19 @@ export const useChatStore = defineStore(
               scrollHandler.value?.();
             }
             onCreateConversation?.(response.cid);
-          }
-          if (response.type === MessageType.CONTENT) {
+          } else if (response.type === MessageType.QUERY) {
+            const length = messages.value[response.cid].messages.length;
+            messages.value[response.cid].messages[length - 1].steps = [
+              {
+                title: "搜索词条",
+                content: response.content,
+              },
+            ];
+          } else if (response.type === MessageType.CONTENT) {
             const length = messages.value[response.cid].messages.length;
             messages.value[response.cid].messages[length - 1].answer += response.content;
           }
+          console.error("response", response);
         });
       } catch (error) {
         console.error("Chat error:", error);
@@ -69,6 +80,7 @@ export const useChatStore = defineStore(
     }
 
     return {
+      chatLoading,
       messages,
       conversations,
       registerScrollHandler,
@@ -76,6 +88,13 @@ export const useChatStore = defineStore(
     };
   },
   {
-    persist: piniaPluginPersistedstate.sessionStorage(),
+    persist: {
+      storage: piniaPluginPersistedstate.localStorage(),
+      omit: ["chatLoading", "registerScrollHandler"],
+      serializer: {
+        deserialize: parse,
+        serialize: stringify,
+      },
+    },
   }
 );

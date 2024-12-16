@@ -7,7 +7,7 @@ import { MessageType } from "~/types/chat.type";
 
 import generateId from "~/utils/generateId";
 
-const { getTitleGenPrompt } = usePrompt();
+const { getTitleGenPrompt, getCheckPrompt } = usePrompt();
 
 const config = useRuntimeConfig();
 
@@ -75,6 +75,27 @@ export default defineEventHandler(async (event) => {
       mid,
       parentId,
       created_at: new Date().toISOString(),
+    })}\n\n`
+  );
+
+  const checkResponse = await ollama.generate({
+    model: config.private.llmModel,
+    prompt: getCheckPrompt(body.query),
+  });
+
+  const checkResult = JSON.parse(checkResponse.response) as {
+    shouldSearch: string;
+    queries: string[];
+  };
+  console.error("checkResult", checkResult);
+  writer.write(
+    `data: ${JSON.stringify({
+      type: MessageType.QUERY,
+      cid: body.cid,
+      mid,
+      parentId,
+      created_at: new Date().toISOString(),
+      content: checkResult.shouldSearch ? JSON.stringify(checkResult.queries) : "[]",
     })}\n\n`
   );
 

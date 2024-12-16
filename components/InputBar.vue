@@ -22,9 +22,10 @@ const router = useRouter();
 
 const chatStore = useChatStore();
 
+const { chatLoading } = storeToRefs(chatStore);
+
 // 当前的问题
 const query = ref("");
-const chatLoading = ref(false);
 const conversationId = route.params.id as string;
 
 const askInput = ref<HTMLInputElement | null>(null);
@@ -61,8 +62,8 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
             },
           });
         }
-        query.value = "";
       });
+      query.value = "";
       askInput.value?.focus();
     } catch (error) {
       query.value = tmpQuery;
@@ -133,7 +134,7 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
       </div>
     </template>
     <template v-else-if="props.mode === 'mini'">
-      <div class="flex items-center justify-between gap-2 p-2">
+      <div class="flex items-center justify-between gap-1 p-2">
         <Button size="icon" variant="ghost" class="rounded-xl" :disabled="chatLoading">
           <ImageUp class="size-5" />
         </Button>
@@ -160,7 +161,7 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
           @click="handleSubmit"
         >
           <ArrowRight v-if="!chatLoading" class="size-5" />
-          <Loader2 v-else class="h-5 w-5 animate-spin" />
+          <Loader2 v-else class="size-5 animate-spin" />
         </Button>
       </div>
     </template>

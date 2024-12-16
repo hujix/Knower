@@ -7,6 +7,7 @@ export interface Reference {
 
 export enum MessageType {
   CONNECTION = "connection",
+  QUERY = "query",
   CONTENT = "content",
   ERROR = "error",
   DONE = "done",
@@ -17,13 +18,19 @@ export interface ChatResponse {
   cid: string;
   mid: string;
   parentId: string;
-  content: string | null;
+  content: string;
   created_at: string;
+}
+
+export interface SearchStep {
+  title: string;
+  content: string;
 }
 
 export interface Message {
   mid: string;
   query: string;
+  steps?: SearchStep[];
   answer: string;
   parentId: string;
   reference?: Reference[];

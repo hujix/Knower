@@ -27,6 +27,13 @@
     },
     "blankAnswer": "很抱歉！暂时无法回答这个问题，请稍后再试。"
   },
+  "search": {
+    "analyze": "分析问题：{query}",
+    "searching": "搜索中…",
+    "result": "搜索结果",
+    "noResult": "未找到相关结果",
+    "done": "分析完成"
+  },
   "login": {
     "title": "登录",
     "description": "请输入您的电子邮件地址以登录您的账户",
