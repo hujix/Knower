@@ -23,6 +23,7 @@ export interface ChatResponse {
 }
 
 export interface SearchStep {
+  type: MessageType;
   title: string;
   content: string;
 }
@@ -30,7 +31,7 @@ export interface SearchStep {
 export interface Message {
   mid: string;
   query: string;
-  steps?: SearchStep[];
+  steps: SearchStep[];
   answer: string;
   parentId: string;
   reference?: Reference[];

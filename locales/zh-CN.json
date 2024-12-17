@@ -32,7 +32,8 @@
     "searching": "搜索中…",
     "result": "搜索结果",
     "noResult": "未找到相关结果",
-    "done": "分析完成"
+    "done": "分析完成",
+    "emptyQuery": "无需外部搜索"
   },
   "login": {
     "title": "登录",

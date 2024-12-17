@@ -10,7 +10,6 @@ export const useChatStore = defineStore(
   "chat",
   () => {
     const chatLoading = ref(false);
-
     const messages = ref<Record<string, { query: string; messages: Message[] }>>({});
     const conversations = ref<Conversation[]>([]);
     const scrollHandler = ref<() => void>();
@@ -42,6 +41,13 @@ export const useChatStore = defineStore(
                     mid: response.mid,
                     query,
                     answer: "",
+                    steps: [
+                      {
+                        type: MessageType.CONTENT,
+                        title: "分析用户输入",
+                        content: query,
+                      },
+                    ],
                     parentId: response.cid,
                   },
                 ],
@@ -55,23 +61,28 @@ export const useChatStore = defineStore(
                   messages.value[response.cid].messages[
                     messages.value[response.cid].messages.length - 1
                   ].mid,
+                steps: [
+                  {
+                    type: MessageType.CONTENT,
+                    title: "分析用户输入",
+                    content: query,
+                  },
+                ],
               });
               scrollHandler.value?.();
             }
             onCreateConversation?.(response.cid);
           } else if (response.type === MessageType.QUERY) {
             const length = messages.value[response.cid].messages.length;
-            messages.value[response.cid].messages[length - 1].steps = [
-              {
-                title: "搜索词条",
-                content: response.content,
-              },
-            ];
+            messages.value[response.cid].messages[length - 1].steps.push({
+              type: MessageType.QUERY,
+              title: "外部搜索",
+              content: JSON.parse(response.content),
+            });
           } else if (response.type === MessageType.CONTENT) {
             const length = messages.value[response.cid].messages.length;
             messages.value[response.cid].messages[length - 1].answer += response.content;
           }
-          console.error("response", response);
         });
       } catch (error) {
         console.error("Chat error:", error);
