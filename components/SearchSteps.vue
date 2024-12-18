@@ -69,25 +69,26 @@ onBeforeUnmount(() => {
               class="mr-2 size-4 text-primary animate-ping"
             />
             <CheckCircle v-else class="mr-2 size-4 text-primary" />
-            <span class="text-muted-foreground text-sm">
+            <span class="text-muted-foreground text-base">
               {{ step.title }}
             </span>
           </div>
-          <div class="text-muted-foreground ml-6">
-            <template v-if="step.type === MessageType.CONTENT">
-              <Badge variant="secondary">
-                {{ step.content }}
-              </Badge>
-            </template>
-            <template v-else-if="step.type === MessageType.QUERY">
+          <div class="text-muted-foreground ml-5">
+            <span
+              v-if="[MessageType.CHUNK, MessageType.INTENT].includes(step.type)"
+              class="text-sm bg-muted rounded-lg w-fit py-1 px-2"
+            >
+              {{ step.content }}
+            </span>
+            <template v-else-if="step.type === MessageType.QUERIES">
               <div v-if="step.content.length > 0" class="flex flex-row gap-2">
                 <Badge v-for="(query, _idx) in step.content" :key="_idx" variant="secondary">
                   {{ query }}
                 </Badge>
               </div>
-              <Badge v-else variant="secondary">
+              <span v-else variant="secondary" class="text-sm bg-muted rounded-lg w-fit p-1">
                 {{ $t("search.emptyQuery") }}
-              </Badge>
+              </span>
             </template>
           </div>
         </div>

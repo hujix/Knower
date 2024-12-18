@@ -1,9 +1,15 @@
-import type { ChatMessage, Message } from "@/types/chat.type";
+import type { ChatMessage, ChatResponse, Message, MessageType } from "@/types/chat.type";
 
 import { usePrompt } from "../prompts";
 
 const { getSystemPrompt } = usePrompt();
 
+/**
+ * 将历史消息和当前问题格式化为ChatMessage类型
+ * @param messages 历史消息
+ * @param query 当前的问题
+ * @returns 格式化后的message
+ */
 export default function formatMessages(messages: Message[], query: string): ChatMessage[] {
   const currentMessage: ChatMessage[] = [
     {
@@ -27,4 +33,37 @@ export default function formatMessages(messages: Message[], query: string): Chat
     content: query,
   });
   return currentMessage;
+}
+
+/**
+ *    Send SSE message
+ * @param writer SSE writer
+ * @param type 消息类型
+ * @param data 消息内容
+ * @param data.cid 聊天id
+ * @param data.mid 消息id
+ * @param data.parentId 父消息id
+ * @param data.content 消息内容
+ * @param data.created_at 消息创建时间
+ */
+export function sendSSEMessage(
+  writer: any,
+  type: MessageType,
+  data: {
+    cid: string;
+    mid: string;
+    parentId: string;
+    content?: string;
+    created_at?: string;
+  }
+) {
+  const message: ChatResponse = {
+    type,
+    cid: data.cid,
+    mid: data.mid,
+    parentId: data.parentId,
+    content: data.content || "",
+    created_at: data.created_at || new Date().toISOString(),
+  };
+  writer.write(`data: ${JSON.stringify(message)}\n\n`);
 }

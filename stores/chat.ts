@@ -18,6 +18,90 @@ export const useChatStore = defineStore(
       scrollHandler.value = handler;
     }
 
+    // 辅助函数：获取当前消息
+    function getCurrentMessage(cid: string) {
+      const conversation = messages.value[cid];
+      if (!conversation)
+        return null;
+      return conversation.messages[conversation.messages.length - 1];
+    }
+
+    // 辅助函数：创建新消息
+    function createMessage(cid: string, mid: string, query: string, parentId: string): Message {
+      return {
+        mid,
+        query,
+        answer: "",
+        steps: [
+          {
+            type: MessageType.CHUNK,
+            title: "分析用户输入",
+            content: query,
+          },
+        ],
+        parentId,
+      };
+    }
+
+    // 处理不同类型的响应
+    const responseHandlers: Record<MessageType, (response: ChatResponse, query?: string) => void> =
+      {
+        [MessageType.CONNECT]: (response, query) => {
+          if (!query)
+            return;
+          if (!messages.value[response.cid]) {
+            // 新对话
+            messages.value[response.cid] = {
+              query,
+              messages: [createMessage(response.cid, response.mid, query, response.cid)],
+            };
+          } else {
+            // 已存在的对话
+            messages.value[response.cid].messages.push(
+              createMessage(response.cid, response.mid, query, response.parentId)
+            );
+            scrollHandler.value?.();
+          }
+        },
+
+        [MessageType.INTENT]: (response) => {
+          const currentMessage = getCurrentMessage(response.cid);
+          if (currentMessage) {
+            currentMessage.steps.push({
+              type: MessageType.INTENT,
+              title: "用户意图",
+              content: JSON.parse(response.content).description,
+            });
+          }
+        },
+
+        [MessageType.QUERIES]: (response) => {
+          const currentMessage = getCurrentMessage(response.cid);
+          if (currentMessage) {
+            currentMessage.steps.push({
+              type: MessageType.QUERIES,
+              title: "外部搜索",
+              content: JSON.parse(response.content),
+            });
+          }
+        },
+
+        [MessageType.CHUNK]: (response) => {
+          const currentMessage = getCurrentMessage(response.cid);
+          if (currentMessage) {
+            currentMessage.answer += response.content;
+          }
+        },
+
+        [MessageType.ERROR]: () => {
+          // 处理错误
+        },
+
+        [MessageType.DONE]: () => {
+          // 处理完成
+        },
+      };
+
     async function chat(
       cid: string | null,
       query: string,
@@ -32,56 +116,12 @@ export const useChatStore = defineStore(
         };
         const reader = await sendChatMessage(params);
         await processStreamResponse(reader, (response: ChatResponse) => {
-          if (response.type === MessageType.CONNECTION) {
-            if (cid === null) {
-              messages.value[response.cid] = {
-                query,
-                messages: [
-                  {
-                    mid: response.mid,
-                    query,
-                    answer: "",
-                    steps: [
-                      {
-                        type: MessageType.CONTENT,
-                        title: "分析用户输入",
-                        content: query,
-                      },
-                    ],
-                    parentId: response.cid,
-                  },
-                ],
-              };
-            } else {
-              messages.value[response.cid].messages.push({
-                mid: response.mid,
-                query,
-                answer: "",
-                parentId:
-                  messages.value[response.cid].messages[
-                    messages.value[response.cid].messages.length - 1
-                  ].mid,
-                steps: [
-                  {
-                    type: MessageType.CONTENT,
-                    title: "分析用户输入",
-                    content: query,
-                  },
-                ],
-              });
-              scrollHandler.value?.();
+          const handler = responseHandlers[response.type];
+          if (handler) {
+            handler(response, query);
+            if (response.type === MessageType.CONNECT) {
+              onCreateConversation?.(response.cid);
             }
-            onCreateConversation?.(response.cid);
-          } else if (response.type === MessageType.QUERY) {
-            const length = messages.value[response.cid].messages.length;
-            messages.value[response.cid].messages[length - 1].steps.push({
-              type: MessageType.QUERY,
-              title: "外部搜索",
-              content: JSON.parse(response.content),
-            });
-          } else if (response.type === MessageType.CONTENT) {
-            const length = messages.value[response.cid].messages.length;
-            messages.value[response.cid].messages[length - 1].answer += response.content;
           }
         });
       } catch (error) {

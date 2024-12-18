@@ -6,9 +6,10 @@ export interface Reference {
 }
 
 export enum MessageType {
-  CONNECTION = "connection",
-  QUERY = "query",
-  CONTENT = "content",
+  CONNECT = "connect",
+  QUERIES = "queries",
+  INTENT = "intent",
+  CHUNK = "chunk",
   ERROR = "error",
   DONE = "done",
 }

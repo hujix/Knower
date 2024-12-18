@@ -1,32 +1,21 @@
+import type { CheckResult } from "~/server/types/model.type";
 import type { ChatParams } from "~/types/chat.type";
 import { Ollama } from "ollama";
+
 import { usePrompt } from "~/server/prompts";
-
-import formatMessages from "~/server/utils/utils";
+import formatMessages, { sendSSEMessage } from "~/server/utils/utils";
 import { MessageType } from "~/types/chat.type";
-
 import generateId from "~/utils/generateId";
 
 const { getTitleGenPrompt, getCheckPrompt } = usePrompt();
-
 const config = useRuntimeConfig();
-
 const ollama = new Ollama({ host: config.private.llmBaseUrl });
+
+// 辅助函数：发送 SSE 消息
 
 export default defineEventHandler(async (event) => {
   const body = await readBody<ChatParams>(event);
 
-  // const user = await serverSupabaseUser(event);
-  // try {
-  //   // 验证用户权限
-  //   if (!body.cid && !user) {
-  //     return {
-  //       code: 401,
-  //       message: "Unauthorized",
-  //     };
-  //   }
-
-  // 验证请求体
   if (!body.query || body.query.trim().length === 0) {
     return {
       code: 400,
@@ -34,28 +23,9 @@ export default defineEventHandler(async (event) => {
     };
   }
 
-  let isNewConversation = false;
+  const isNewConversation = !body.cid;
+  body.cid = body.cid || generateId();
 
-  // 如果有会话ID，验证会话是否存在
-  if (body.cid) {
-    // const client = await serverSupabaseClient<Database>(event);
-    // const { data: conversation, error } = await client
-    //   .from("conversations")
-    //   .select()
-    //   .eq("id", body.cid)
-    //   .single();
-    // if (error || !conversation) {
-    //   return {
-    //     code: 404,
-    //     message: "Conversation not found",
-    //   };
-    // }
-  } else {
-    body.cid = generateId();
-    isNewConversation = true;
-  }
-
-  // 设置 SSE headers
   setResponseHeaders(event, {
     "Content-Type": "text/event-stream",
     "Cache-Control": "no-cache",
@@ -68,38 +38,39 @@ export default defineEventHandler(async (event) => {
 
   const writer = event.node.res;
 
-  writer.write(
-    `data: ${JSON.stringify({
-      type: MessageType.CONNECTION,
-      cid: body.cid,
-      mid,
-      parentId,
-      created_at: new Date().toISOString(),
-    })}\n\n`
-  );
+  // 发送连接消息
+  sendSSEMessage(writer, MessageType.CONNECT, {
+    cid: body.cid,
+    mid,
+    parentId,
+  });
 
+  // 分析用户输入
   const checkResponse = await ollama.generate({
     model: config.private.llmModel,
     prompt: getCheckPrompt(body.query),
   });
 
-  const checkResult = JSON.parse(checkResponse.response) as {
-    shouldSearch: string;
-    queries: string[];
-  };
-  console.error("checkResult", checkResult);
-  writer.write(
-    `data: ${JSON.stringify({
-      type: MessageType.QUERY,
-      cid: body.cid,
-      mid,
-      parentId,
-      created_at: new Date().toISOString(),
-      content: checkResult.shouldSearch ? JSON.stringify(checkResult.queries) : "[]",
-    })}\n\n`
-  );
+  const checkResult = JSON.parse(checkResponse.response) as CheckResult;
+  console.error("checkResult", JSON.stringify(checkResult, null, 4));
 
-  // 调用 Ollama API
+  // 发送意图分析结果
+  sendSSEMessage(writer, MessageType.INTENT, {
+    cid: body.cid,
+    mid,
+    parentId,
+    content: JSON.stringify(checkResult.intent),
+  });
+
+  // 发送查询结果
+  sendSSEMessage(writer, MessageType.QUERIES, {
+    cid: body.cid,
+    mid,
+    parentId,
+    content: JSON.stringify(checkResult.queries),
+  });
+
+  // 调用 Ollama API 进行对话
   const currentMessage = formatMessages(body.messages, body.query);
 
   try {
@@ -109,29 +80,24 @@ export default defineEventHandler(async (event) => {
       stream: true,
     });
 
+    // 处理流式响应
     for await (const chunk of response) {
-      writer.write(
-        `data: ${JSON.stringify({
-          type: MessageType.CONTENT,
-          cid: body.cid,
-          mid,
-          parentId,
-          created_at: chunk.created_at,
-          content: chunk.message.content,
-        })}\n\n`
-      );
-    }
-
-    // 确保在结束时发送 DONE 消息
-    writer.write(
-      `data: ${JSON.stringify({
-        type: MessageType.DONE,
+      sendSSEMessage(writer, MessageType.CHUNK, {
         cid: body.cid,
         mid,
         parentId,
-        created_at: new Date().toISOString(),
-      })}\n\n`
-    );
+        created_at: chunk.created_at.toISOString(),
+        content: chunk.message.content,
+      });
+    }
+
+    // 发送完成消息
+    sendSSEMessage(writer, MessageType.DONE, {
+      cid: body.cid,
+      mid,
+      parentId,
+    });
+
     writer.end();
   } catch (error) {
     console.error("Error getting chat reader:", error);
@@ -141,42 +107,16 @@ export default defineEventHandler(async (event) => {
     };
   }
 
-  try {
-    // 保存对话
-    if (isNewConversation) {
+  // 处理新对话的标题生成
+  if (isNewConversation) {
+    try {
       const titleGenResponse = await ollama.generate({
         model: config.private.llmModel,
         prompt: getTitleGenPrompt(body.query),
       });
-
       console.error("current title", titleGenResponse.response);
-      // const result = await conversationOperations.create(
-      //   {
-      //     id: body.cid,
-      //     userId: user.id,
-      //     title: currentMessage.question || "New Conversation",
-      //   },
-      //   event
-      // );
-      // if (result.error) {
-      //   throw new Error(`Failed to create conversation: ${result.error.message}`);
-      // }
+    } catch (error) {
+      console.error("Error generating title:", error);
     }
-
-    // // 保存消息
-    // const messageId = currentMessage.id || generateId();
-    // await conversationOperations.saveChatMessage(
-    //   {
-    //     id: messageId,
-    //     conversationId: body.cid,
-    //     question: currentMessage.question,
-    //     answer: accumulatedResponse,
-    //     parentId: currentMessage.parentId,
-    //   },
-    //   event
-    // );
-  } catch (error) {
-    console.error("Error saving data:", error);
-    throw error;
   }
 });
