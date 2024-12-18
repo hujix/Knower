@@ -71,7 +71,7 @@ export default defineEventHandler(async (event) => {
   });
 
   // 调用 Ollama API 进行对话
-  const currentMessage = formatMessages(body.messages, body.query);
+  const currentMessage = formatMessages(body.messages, checkResult.questions);
 
   try {
     const response = await ollama.chat({
@@ -86,7 +86,6 @@ export default defineEventHandler(async (event) => {
         cid: body.cid,
         mid,
         parentId,
-        created_at: chunk.created_at.toISOString(),
         content: chunk.message.content,
       });
     }

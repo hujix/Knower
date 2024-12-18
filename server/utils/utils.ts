@@ -2,15 +2,15 @@ import type { ChatMessage, ChatResponse, Message, MessageType } from "@/types/ch
 
 import { usePrompt } from "../prompts";
 
-const { getSystemPrompt } = usePrompt();
+const { getSystemPrompt, getFormatPrompt } = usePrompt();
 
 /**
  * 将历史消息和当前问题格式化为ChatMessage类型
  * @param messages 历史消息
- * @param query 当前的问题
+ * @param questions 当前的问题列表
  * @returns 格式化后的message
  */
-export default function formatMessages(messages: Message[], query: string): ChatMessage[] {
+export default function formatMessages(messages: Message[], questions: string[]): ChatMessage[] {
   const currentMessage: ChatMessage[] = [
     {
       role: "system",
@@ -30,8 +30,9 @@ export default function formatMessages(messages: Message[], query: string): Chat
   });
   currentMessage.push({
     role: "user",
-    content: query,
+    content: getFormatPrompt(questions),
   });
+  console.error(getFormatPrompt(questions));
   return currentMessage;
 }
 

@@ -1,5 +1,5 @@
 import checkPrompt from "./check.prompt";
-import summaryPrompt from "./summary.prompt";
+import formatPrompt from "./format.prompt";
 import systemPrompt from "./system.prompt";
 import titlePrompt from "./title.prompt";
 
@@ -12,8 +12,12 @@ export function usePrompt() {
     return titlePrompt.replace("{{content}}", content);
   }
 
-  function getSummaryPrompt(content: string) {
-    return summaryPrompt.replace("{{content}}", content);
+  function getFormatPrompt(questions: string[]) {
+    const prompts: string[] = [];
+    questions.forEach((question) => {
+      prompts.push(`* ${question}\n`);
+    });
+    return formatPrompt.replace("{{questions}}", prompts.join(""));
   }
 
   function getCheckPrompt(question: string) {
@@ -23,7 +27,7 @@ export function usePrompt() {
   return {
     getSystemPrompt,
     getTitleGenPrompt,
-    getSummaryPrompt,
+    getFormatPrompt,
     getCheckPrompt,
   };
 }
