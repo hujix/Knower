@@ -15,3 +15,26 @@ export interface CheckResult {
   urls: string[];
   queries: string[];
 }
+
+export interface LLMConfig {
+  baseUrl: string;
+  apiKey?: string;
+  generateModel: string;
+  chatModel: string;
+  temperature: number;
+  maxTokens: number;
+}
+
+export interface GenerateResult {
+  model: string;
+  content: string;
+  done_reason: string;
+  created_at: Date;
+}
+
+export interface ChatResult {
+  model: string;
+  chunk: string;
+  done: boolean;
+  created_at: Date;
+}

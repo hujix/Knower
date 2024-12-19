@@ -32,7 +32,6 @@ export default function formatMessages(messages: Message[], questions: string[])
     role: "user",
     content: getFormatPrompt(questions),
   });
-  console.error(getFormatPrompt(questions));
   return currentMessage;
 }
 

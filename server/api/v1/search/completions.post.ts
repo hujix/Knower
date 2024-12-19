@@ -1,18 +1,17 @@
 import type { CheckResult } from "~/server/types/model.type";
 import type { ChatParams } from "~/types/chat.type";
-import { Ollama } from "ollama";
 
+import { createLLMProvider } from "~/server/llm";
 import { usePrompt } from "~/server/prompts";
 import formatMessages, { sendSSEMessage } from "~/server/utils/utils";
 import { MessageType } from "~/types/chat.type";
 import generateId from "~/utils/generateId";
 
 const { getTitleGenPrompt, getCheckPrompt } = usePrompt();
-const config = useRuntimeConfig();
-const ollama = new Ollama({ host: config.private.llmBaseUrl });
+
+const llmProvider = createLLMProvider();
 
 // 辅助函数：发送 SSE 消息
-
 export default defineEventHandler(async (event) => {
   const body = await readBody<ChatParams>(event);
 
@@ -46,12 +45,9 @@ export default defineEventHandler(async (event) => {
   });
 
   // 分析用户输入
-  const checkResponse = await ollama.generate({
-    model: config.private.llmModel,
-    prompt: getCheckPrompt(body.query),
-  });
+  const checkResponse = await llmProvider.generate(getCheckPrompt(body.query));
 
-  const checkResult = JSON.parse(checkResponse.response) as CheckResult;
+  const checkResult = JSON.parse(checkResponse.content) as CheckResult;
   console.error("checkResult", JSON.stringify(checkResult, null, 4));
 
   // 发送意图分析结果
@@ -74,19 +70,15 @@ export default defineEventHandler(async (event) => {
   const currentMessage = formatMessages(body.messages, checkResult.questions);
 
   try {
-    const response = await ollama.chat({
-      model: config.private.llmModel,
-      messages: currentMessage,
-      stream: true,
-    });
+    const response = llmProvider.chat(currentMessage);
 
     // 处理流式响应
-    for await (const chunk of response) {
+    for await (const res of response) {
       sendSSEMessage(writer, MessageType.CHUNK, {
         cid: body.cid,
         mid,
         parentId,
-        content: chunk.message.content,
+        content: res.chunk,
       });
     }
 
@@ -109,11 +101,8 @@ export default defineEventHandler(async (event) => {
   // 处理新对话的标题生成
   if (isNewConversation) {
     try {
-      const titleGenResponse = await ollama.generate({
-        model: config.private.llmModel,
-        prompt: getTitleGenPrompt(body.query),
-      });
-      console.error("current title", titleGenResponse.response);
+      const titleGenResponse = await llmProvider.generate(getTitleGenPrompt(body.query));
+      console.error("current title", titleGenResponse);
     } catch (error) {
       console.error("Error generating title:", error);
     }
