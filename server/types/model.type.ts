@@ -16,6 +16,19 @@ export interface CheckResult {
   queries: string[];
 }
 
+export interface SearchResult {
+  title: string;
+  link: string;
+  date: string;
+  text: string;
+}
+
+export interface ApiResponse {
+  code: number;
+  msg: string;
+  data: SearchResult[];
+}
+
 export interface LLMConfig {
   baseUrl: string;
   apiKey?: string;

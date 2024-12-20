@@ -1,4 +1,4 @@
-import type { CheckResult } from "~/server/types/model.type";
+import type { ApiResponse, CheckResult, SearchResult } from "~/server/types/model.type";
 import type { ChatParams } from "~/types/chat.type";
 
 import { createLLMProvider } from "~/server/llm";
@@ -7,6 +7,7 @@ import formatMessages, { sendSSEMessage } from "~/server/utils/utils";
 import { MessageType } from "~/types/chat.type";
 import generateId from "~/utils/generateId";
 
+const config = useRuntimeConfig();
 const { getTitleGenPrompt, getCheckPrompt } = usePrompt();
 
 const llmProvider = createLLMProvider();
@@ -66,9 +67,24 @@ export default defineEventHandler(async (event) => {
     content: JSON.stringify(checkResult.queries),
   });
 
-  // 调用 Ollama API 进行对话
-  const currentMessage = formatMessages(body.messages, checkResult.questions);
+  let searchResultItems: SearchResult[] = [];
+  if (checkResult.queries.length > 0 || checkResult.urls.length > 0) {
+    const response = (await $fetch("/api/v1/search", {
+      baseURL: config.private.apiBaseUrl,
+      method: "POST",
+      body: {
+        urls: checkResult.urls,
+        queries: checkResult.queries,
+      },
+    })) as ApiResponse;
+    if (response.code !== 200) {
+      console.error(`Search error : ${JSON.stringify(response)}`);
+    }
+    searchResultItems = response.data;
+  }
 
+  const currentMessage = formatMessages(body.messages, checkResult.questions, searchResultItems);
+  // 调用 Ollama API 进行对话
   try {
     const response = llmProvider.chat(currentMessage);
 

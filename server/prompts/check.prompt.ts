@@ -13,7 +13,7 @@ Return your analysis in the following JSON format only:
     "description": string    // concise description of user's goal
   },
   "urls": string[],          // extracted URLs from input
-  "queries": string[]        // key technical concepts to search (in English), empty if no search needed
+  "queries": string[]        // key technical concepts to search, empty if no search needed
 }
 
 Guidelines for analysis:
@@ -42,32 +42,60 @@ Guidelines for analysis:
 
 4. Query Formation:
    Include queries when:
-   - New technical concepts need to be learned
-   - Implementation details are needed
-   - Best practices/patterns are requested
-   - Examples/use cases are needed
+   - Technical concepts need research
+   - Implementation details are required
+   - Error messages need investigation
+   - Library/framework features need lookup
+   - API documentation needs to be found
    
    Leave queries empty when:
    - URL-only input (content analysis)
-   - Summarizing known information
-   - Basic explanations
-   - Opinion questions
-   - General chat
-   - Content sharing
+   - General chat/greetings
+   - Opinion-based questions
+   - Content already provided in URLs
+   - Simple clarification requests
 
-   DO:
-   - Extract key technical concepts
-   - Use English terms
-   - Keep concise and specific
-   - Focus on knowledge gaps
+   Query Formation Rules:
+   - Extract specific technical terms (e.g., "React useEffect", "TypeScript generics")
+   - Include error messages without stack traces
+   - Include library/framework names with version if specified
+   - Include programming language with specific feature (e.g., "Python async await")
+   - For debugging, include technology + error pattern (e.g., "React hooks exhaustive deps")
    
-   DON'T:
-   - Include URLs
-   - Use general descriptions
-   - Ask explanatory questions
-   - Repeat known information
+   Query Format:
+   - Use lowercase for common terms
+   - Keep framework/library names in original case (React, Vue, TypeScript)
+   - Separate compound concepts with spaces
+   - Remove code snippets, logs, and stack traces
+   - Limit to 2-4 most relevant terms
+   - Generate 2-3 most relevant queries
+   - Keep each query under 5 words
 
-Example 1 (URL-only input):
+Example 1 (Technical Question):
+Input: "How do I handle async operations in useEffect with TypeScript?"
+{
+  "questions": ["How to properly implement async operations in useEffect?", "What are TypeScript considerations for async useEffect?"],
+  "intent": {
+    "type": "CODE_HELP",
+    "description": "Implement async operations in React useEffect with TypeScript"
+  },
+  "urls": [],
+  "queries": ["React useEffect async", "TypeScript async useEffect", "useEffect cleanup async"]
+}
+
+Example 2 (Error Analysis):
+Input: "Getting 'Cannot read property of undefined' in my Vue computed property"
+{
+  "questions": ["What causes the undefined property error?", "How to properly structure Vue computed properties?"],
+  "intent": {
+    "type": "CODE_HELP",
+    "description": "Debug undefined property error in Vue computed property"
+  },
+  "urls": [],
+  "queries": ["Vue computed property undefined", "Vue computed property debugging"]
+}
+
+Example 3 (URL-only input):
 Input: "https://react.dev/reference/react/useEffect"
 {
   "questions": [
@@ -81,26 +109,6 @@ Input: "https://react.dev/reference/react/useEffect"
   },
   "urls": ["https://react.dev/reference/react/useEffect"],
   "queries": []
-}
-
-Example 2 (Technical Query):
-Input: "React hooks 是什么？我想了解 useEffect 的生命周期和最佳实践"
-{
-  "questions": [
-    "React hooks 的核心概念是什么？",
-    "useEffect 的生命周期如何工作？",
-    "使用 useEffect 有哪些最佳实践？"
-  ],
-  "intent": {
-    "type": "CODE_HELP",
-    "description": "需要理解 React hooks 概念和 useEffect 的使用方法"
-  },
-  "urls": [],
-  "queries": [
-    "React hooks core concepts",
-    "useEffect lifecycle",
-    "useEffect best practices"
-  ]
 }
 
 Return only valid JSON without any additional text or explanation.`;

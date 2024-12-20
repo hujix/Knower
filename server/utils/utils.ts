@@ -1,8 +1,9 @@
 import type { ChatMessage, ChatResponse, Message, MessageType } from "@/types/chat.type";
 
+import type { SearchResult } from "../types/model.type";
 import { usePrompt } from "../prompts";
 
-const { getSystemPrompt, getFormatPrompt } = usePrompt();
+const { getSystemPrompt, getChatPrompt } = usePrompt();
 
 /**
  * 将历史消息和当前问题格式化为ChatMessage类型
@@ -10,7 +11,11 @@ const { getSystemPrompt, getFormatPrompt } = usePrompt();
  * @param questions 当前的问题列表
  * @returns 格式化后的message
  */
-export default function formatMessages(messages: Message[], questions: string[]): ChatMessage[] {
+export default function formatMessages(
+  messages: Message[],
+  questions: string[],
+  searchResult: SearchResult[]
+): ChatMessage[] {
   const currentMessage: ChatMessage[] = [
     {
       role: "system",
@@ -30,7 +35,7 @@ export default function formatMessages(messages: Message[], questions: string[])
   });
   currentMessage.push({
     role: "user",
-    content: getFormatPrompt(questions),
+    content: getChatPrompt(questions, searchResult),
   });
   return currentMessage;
 }
