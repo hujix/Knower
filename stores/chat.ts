@@ -21,8 +21,9 @@ export const useChatStore = defineStore(
     // 辅助函数：获取当前消息
     function getCurrentMessage(cid: string) {
       const conversation = messages.value[cid];
-      if (!conversation)
+      if (!conversation) {
         return null;
+      }
       return conversation.messages[conversation.messages.length - 1];
     }
 
@@ -32,13 +33,7 @@ export const useChatStore = defineStore(
         mid,
         query,
         answer: "",
-        steps: [
-          {
-            type: MessageType.CHUNK,
-            title: "分析用户输入",
-            content: query,
-          },
-        ],
+        steps: [],
         parentId,
       };
     }
@@ -47,8 +42,9 @@ export const useChatStore = defineStore(
     const responseHandlers: Record<MessageType, (response: ChatResponse, query?: string) => void> =
       {
         [MessageType.CONNECT]: (response, query) => {
-          if (!query)
+          if (!query) {
             return;
+          }
           if (!messages.value[response.cid]) {
             // 新对话
             messages.value[response.cid] = {

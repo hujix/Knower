@@ -61,37 +61,46 @@ onBeforeUnmount(() => {
       </div>
     </CollapsibleTrigger>
     <CollapsibleContent class="p-1">
-      <div class="flex flex-col">
-        <div v-for="(step, idx) in message.steps" :key="idx" class="flex flex-col">
-          <div class="flex flex-row items-center">
-            <Dot
-              v-if="idx === message.steps.length - 1 && chatLoading"
-              class="mr-2 size-4 text-primary animate-ping"
-            />
-            <CheckCircle v-else class="mr-2 size-4 text-primary" />
-            <span class="text-muted-foreground text-base">
-              {{ step.title }}
-            </span>
-          </div>
-          <div class="text-muted-foreground ml-5">
-            <span
-              v-if="[MessageType.CHUNK, MessageType.INTENT].includes(step.type)"
-              class="text-sm bg-muted rounded-lg w-fit py-1 px-2"
-            >
-              {{ step.content }}
-            </span>
-            <template v-else-if="step.type === MessageType.QUERIES">
-              <div v-if="step.content.length > 0" class="flex flex-row gap-2">
-                <Badge v-for="(query, _idx) in step.content" :key="_idx" variant="secondary">
-                  {{ query }}
-                </Badge>
-              </div>
-              <span v-else variant="secondary" class="text-sm bg-muted rounded-lg w-fit p-1">
-                {{ $t("search.emptyQuery") }}
+      <div class="flex flex-col gap-2">
+        <template v-if="message.steps.length > 0">
+          <div v-for="(step, idx) in message.steps" :key="idx" class="flex flex-col">
+            <div class="flex flex-row items-center">
+              <Dot
+                v-if="idx === message.steps.length - 1 && chatLoading"
+                class="mr-2 size-4 text-primary animate-ping"
+              />
+              <CheckCircle v-else class="mr-2 size-4 text-primary" />
+              <span class="text-muted-foreground text-base">
+                {{ step.title }}
               </span>
-            </template>
+            </div>
+            <div class="text-muted-foreground ml-5">
+              <span
+                v-if="[MessageType.CHUNK, MessageType.INTENT].includes(step.type)"
+                class="text-sm bg-muted rounded-lg w-fit py-1 px-2"
+              >
+                {{ step.content }}
+              </span>
+              <template v-else-if="step.type === MessageType.QUERIES">
+                <div v-if="step.content.length > 0" class="flex flex-row gap-2">
+                  <Badge v-for="(query, _idx) in step.content" :key="_idx" variant="secondary">
+                    {{ query }}
+                  </Badge>
+                </div>
+                <span v-else variant="secondary" class="text-sm bg-muted rounded-lg w-fit p-1">
+                  {{ $t("search.emptyQuery") }}
+                </span>
+              </template>
+            </div>
           </div>
-        </div>
+        </template>
+        <template v-else>
+          <div class="flex flex-row gap-2 items-center">
+            <Skeleton class="size-4 rounded-full" />
+            <Skeleton class="h-4 w-12" />
+          </div>
+          <Skeleton class="h-4 w-60" />
+        </template>
       </div>
     </CollapsibleContent>
   </Collapsible>
