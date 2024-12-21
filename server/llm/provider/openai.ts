@@ -3,28 +3,43 @@ import type { ChatMessage } from "~/types/chat.type";
 import OpenAI from "openai";
 import { LLMProvider } from "../base";
 
-// 添加获取随机 key 的功能
-function getRandomKey(keys: string[]): string {
-  if (!keys || keys.length === 0) {
-    throw new Error("No OpenAI API keys available");
+class KeyManager {
+  private lastKey: string | null = null;
+
+  getRandomKey(keys: string[]): string {
+    if (!keys || keys.length === 0) {
+      throw new Error("No OpenAI API keys available");
+    }
+
+    // 如果只有一个key，直接返回
+    if (keys.length === 1) {
+      this.lastKey = keys[0];
+      return keys[0];
+    }
+
+    // 过滤掉上次使用的key
+    const availableKeys = keys.filter(key => key !== this.lastKey);
+    const randomIndex = Math.floor(Math.random() * availableKeys.length);
+    this.lastKey = availableKeys[randomIndex];
+    return availableKeys[randomIndex];
   }
-  const randomIndex = Math.floor(Math.random() * keys.length);
-  return keys[randomIndex];
 }
 
 export class OpenAIProvider extends LLMProvider {
   private client: OpenAI;
+  private keyManager: KeyManager;
 
   constructor(config: LLMConfig) {
     super(config);
+    this.keyManager = new KeyManager();
     this.client = new OpenAI({
       baseURL: config.baseUrl,
-      apiKey: getRandomKey(config.apiKeys || []),
+      apiKey: this.keyManager.getRandomKey(config.apiKeys || []),
     });
   }
 
   async generate(prompt: string): Promise<GenerateResult> {
-    this.client.apiKey = getRandomKey(this.config.apiKeys || []);
+    this.client.apiKey = this.keyManager.getRandomKey(this.config.apiKeys || []);
     const completion = await this.client.completions.create({
       model: this.config.generateModel,
       prompt,
@@ -41,7 +56,7 @@ export class OpenAIProvider extends LLMProvider {
   }
 
   async *chat(messages: ChatMessage[]): AsyncGenerator<ChatResult, void, unknown> {
-    this.client.apiKey = getRandomKey(this.config.apiKeys || []);
+    this.client.apiKey = this.keyManager.getRandomKey(this.config.apiKeys || []);
     const completion = await this.client.chat.completions.create({
       model: this.config.chatModel,
       messages,
