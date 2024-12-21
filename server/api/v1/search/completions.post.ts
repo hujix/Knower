@@ -1,3 +1,4 @@
+import type { H3Event } from "h3";
 import type { ApiResponse, CheckResult, SearchResult } from "~/server/types/model.type";
 import type { ChatParams } from "~/types/chat.type";
 
@@ -7,91 +8,101 @@ import formatMessages, { sendSSEMessage } from "~/server/utils/utils";
 import { MessageType } from "~/types/chat.type";
 import generateId from "~/utils/generateId";
 
-const config = useRuntimeConfig();
-const { getTitleGenPrompt, getCheckPrompt } = usePrompt();
+// 将处理函数拆分为更小的函数
+async function handleSearch(queries: string[], urls: string[]): Promise<SearchResult[]> {
+  const config = useRuntimeConfig();
+  try {
+    const response = await $fetch<ApiResponse>("/api/v1/search", {
+      baseURL: config.private.apiBaseUrl,
+      method: "POST",
+      body: { urls, queries },
+    });
 
-const llmProvider = createLLMProvider();
+    if (response.code !== 200) {
+      console.error(`Search error: ${JSON.stringify(response)}`);
+      return [];
+    }
+    return response.data;
+  } catch (error) {
+    console.error("Search error:", error);
+    return [];
+  }
+}
 
-// 辅助函数：发送 SSE 消息
-export default defineEventHandler(async (event) => {
+async function handleTitleGeneration(llmProvider: any, query: string) {
+  const { getTitleGenPrompt } = usePrompt();
+  try {
+    const titleGenResponse = await llmProvider.generate(getTitleGenPrompt(query));
+    console.error("current title", titleGenResponse);
+  } catch (error) {
+    console.error("Error generating title:", error);
+  }
+}
+
+export default defineEventHandler(async (event: H3Event) => {
   const body = await readBody<ChatParams>(event);
+  const llmProvider = createLLMProvider();
+  const { getCheckPrompt } = usePrompt();
 
-  if (!body.query || body.query.trim().length === 0) {
+  // 验证输入
+  if (!body.query?.trim()) {
     return {
       code: 400,
-      message: "Bad Request: messages array cannot be empty!",
+      message: "Bad Request: query cannot be empty",
     };
   }
 
+  // 初始化会话信息
   const isNewConversation = !body.cid;
-  body.cid = body.cid || generateId();
+  const cid = body.cid || generateId();
+  const mid = generateId();
+  const parentId = body.messages.length > 0 ? body.messages[body.messages.length - 1].mid : cid;
 
+  // 设置 SSE 响应头
   setResponseHeaders(event, {
     "Content-Type": "text/event-stream",
     "Cache-Control": "no-cache",
     "Connection": "keep-alive",
   });
 
-  const mid = generateId();
-  const parentId =
-    body.messages.length > 0 ? body.messages[body.messages.length - 1].mid : body.cid;
-
   const writer = event.node.res;
 
   // 发送连接消息
-  sendSSEMessage(writer, MessageType.CONNECT, {
-    cid: body.cid,
-    mid,
-    parentId,
-  });
+  sendSSEMessage(writer, MessageType.CONNECT, { cid, mid, parentId });
 
-  // 分析用户输入
-  const checkResponse = await llmProvider.generate(getCheckPrompt(body.query));
-
-  const checkResult = JSON.parse(checkResponse.content) as CheckResult;
-  console.error("checkResult", JSON.stringify(checkResult, null, 4));
-
-  // 发送意图分析结果
-  sendSSEMessage(writer, MessageType.INTENT, {
-    cid: body.cid,
-    mid,
-    parentId,
-    content: JSON.stringify(checkResult.intent),
-  });
-
-  // 发送查询结果
-  sendSSEMessage(writer, MessageType.QUERIES, {
-    cid: body.cid,
-    mid,
-    parentId,
-    content: JSON.stringify(checkResult.queries),
-  });
-
-  let searchResultItems: SearchResult[] = [];
-  if (checkResult.queries.length > 0 || checkResult.urls.length > 0) {
-    const response = (await $fetch("/api/v1/search", {
-      baseURL: config.private.apiBaseUrl,
-      method: "POST",
-      body: {
-        urls: checkResult.urls,
-        queries: checkResult.queries,
-      },
-    })) as ApiResponse;
-    if (response.code !== 200) {
-      console.error(`Search error : ${JSON.stringify(response)}`);
-    }
-    searchResultItems = response.data;
-  }
-
-  const currentMessage = formatMessages(body.messages, checkResult.questions, searchResultItems);
-  // 调用 Ollama API 进行对话
   try {
+    // 分析用户输入
+    const checkResponse = await llmProvider.generate(getCheckPrompt(body.query));
+    const checkResult = JSON.parse(checkResponse.content) as CheckResult;
+
+    // 发送意图和查询
+    sendSSEMessage(writer, MessageType.INTENT, {
+      cid,
+      mid,
+      parentId,
+      content: JSON.stringify(checkResult.intent),
+    });
+
+    sendSSEMessage(writer, MessageType.QUERIES, {
+      cid,
+      mid,
+      parentId,
+      content: JSON.stringify(checkResult.queries),
+    });
+
+    // 处理搜索
+    const searchResultItems =
+      checkResult.queries.length || checkResult.urls.length ?
+        await handleSearch(checkResult.queries, checkResult.urls) :
+          [];
+
+    // 处理聊天
+    const currentMessage = formatMessages(body.messages, checkResult.questions, searchResultItems);
     const response = llmProvider.chat(currentMessage);
 
-    // 处理流式响应
     for await (const res of response) {
       sendSSEMessage(writer, MessageType.CHUNK, {
-        cid: body.cid,
+        cid,
         mid,
         parentId,
         content: res.chunk,
@@ -99,28 +110,19 @@ export default defineEventHandler(async (event) => {
     }
 
     // 发送完成消息
-    sendSSEMessage(writer, MessageType.DONE, {
-      cid: body.cid,
-      mid,
-      parentId,
-    });
+    sendSSEMessage(writer, MessageType.DONE, { cid, mid, parentId });
+
+    // 处理新对话的标题生成
+    if (isNewConversation) {
+      await handleTitleGeneration(llmProvider, body.query);
+    }
 
     writer.end();
   } catch (error) {
-    console.error("Error getting chat reader:", error);
+    console.error("Error in chat completion:", error);
     return {
       code: 500,
-      message: "Search error, please try again later",
+      message: "Internal server error, please try again later",
     };
-  }
-
-  // 处理新对话的标题生成
-  if (isNewConversation) {
-    try {
-      const titleGenResponse = await llmProvider.generate(getTitleGenPrompt(body.query));
-      console.error("current title", titleGenResponse);
-    } catch (error) {
-      console.error("Error generating title:", error);
-    }
   }
 });
