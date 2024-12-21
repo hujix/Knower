@@ -1,4 +1,10 @@
-import type { ChatParams, ChatResponse, Conversation, Message } from "~/types/chat.type";
+import type {
+  ChatParams,
+  ChatResponse,
+  Conversation,
+  Message,
+  SearchResult,
+} from "~/types/chat.type";
 import { defineStore } from "pinia";
 import { parse, stringify } from "zipson";
 import { useChat } from "~/composables/useChat";
@@ -28,13 +34,14 @@ export const useChatStore = defineStore(
     }
 
     // 辅助函数：创建新消息
-    function createMessage(cid: string, mid: string, query: string, parentId: string): Message {
+    function createMessage(mid: string, query: string, parentId: string): Message {
       return {
         mid,
         query,
         answer: "",
         steps: [],
         parentId,
+        searchResults: [],
       };
     }
 
@@ -49,12 +56,12 @@ export const useChatStore = defineStore(
             // 新对话
             messages.value[response.cid] = {
               query,
-              messages: [createMessage(response.cid, response.mid, query, response.cid)],
+              messages: [createMessage(response.mid, query, response.cid)],
             };
           } else {
             // 已存在的对话
             messages.value[response.cid].messages.push(
-              createMessage(response.cid, response.mid, query, response.parentId)
+              createMessage(response.mid, query, response.parentId)
             );
             scrollHandler.value?.();
           }
@@ -90,6 +97,20 @@ export const useChatStore = defineStore(
               title: "回答问题",
               content: JSON.parse(response.content),
             });
+          }
+        },
+
+        [MessageType.SEARCH]: (response) => {
+          const currentMessage = getCurrentMessage(response.cid);
+          if (currentMessage) {
+            const results = JSON.parse(response.content) as SearchResult[];
+            currentMessage.steps.push({
+              type: MessageType.SEARCH,
+              title: "外部搜索结果",
+              content:
+                results.length > 0 ? `共搜索到 ${results.length} 条外部结果` : "未搜索到相关的结果",
+            });
+            currentMessage.searchResults = results;
           }
         },
 

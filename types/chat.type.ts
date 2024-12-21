@@ -1,14 +1,8 @@
-export interface Reference {
-  icon: string;
-  title: string;
-  url: string;
-  snippet: string;
-}
-
 export enum MessageType {
   CONNECT = "connect",
   QUERIES = "queries",
   ANSWER = "answer",
+  SEARCH = "search",
   INTENT = "intent",
   CHUNK = "chunk",
   ERROR = "error",
@@ -24,10 +18,23 @@ export interface ChatResponse {
   created_at: string;
 }
 
+export interface SearchResult {
+  title: string;
+  link: string;
+  date: string;
+  text: string;
+}
+
+export interface ApiResponse {
+  code: number;
+  msg: string;
+  data: SearchResult[];
+}
+
 export interface SearchStep {
   type: MessageType;
   title: string;
-  content: string;
+  content: string | string[];
 }
 
 export interface Message {
@@ -36,7 +43,7 @@ export interface Message {
   steps: SearchStep[];
   answer: string;
   parentId: string;
-  reference?: Reference[];
+  searchResults: SearchResult[];
 }
 
 export interface Conversation {

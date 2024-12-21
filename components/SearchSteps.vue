@@ -76,19 +76,26 @@ onBeforeUnmount(() => {
             </div>
             <div class="text-muted-foreground ml-5">
               <span
-                v-if="[MessageType.CHUNK, MessageType.INTENT].includes(step.type)"
+                v-if="
+                  [MessageType.CHUNK, MessageType.INTENT, MessageType.SEARCH].includes(step.type)
+                "
                 class="text-sm bg-muted rounded-lg w-fit py-1 px-2"
               >
                 {{ step.content }}
               </span>
-              <template v-else-if="step.type === MessageType.QUERIES">
+              <template v-else-if="[MessageType.QUERIES, MessageType.ANSWER].includes(step.type)">
                 <div v-if="step.content.length > 0" class="flex flex-row gap-2">
                   <Badge v-for="(query, _idx) in step.content" :key="_idx" variant="secondary">
                     {{ query }}
                   </Badge>
                 </div>
                 <span v-else variant="secondary" class="text-sm bg-muted rounded-lg w-fit p-1">
-                  {{ $t("search.emptyQuery") }}
+                  <template v-if="step.type === MessageType.QUERIES">
+                    {{ $t("search.emptyQuery") }}
+                  </template>
+                  <template v-else>
+                    {{ $t("search.emptyAnswer") }}
+                  </template>
                 </span>
               </template>
             </div>

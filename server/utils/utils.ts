@@ -1,6 +1,6 @@
 import type { ChatMessage, ChatResponse, Message, MessageType } from "@/types/chat.type";
 
-import type { SearchResult } from "../types/model.type";
+import type { SearchResult } from "~/types/chat.type";
 import { usePrompt } from "../prompts";
 
 const { getSystemPrompt, getChatPrompt } = usePrompt();
