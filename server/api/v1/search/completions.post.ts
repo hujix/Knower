@@ -96,6 +96,13 @@ export default defineEventHandler(async (event: H3Event) => {
         await handleSearch(checkResult.queries, checkResult.urls) :
           [];
 
+    sendSSEMessage(writer, MessageType.ANSWER, {
+      cid,
+      mid,
+      parentId,
+      content: JSON.stringify(checkResult.questions),
+    });
+
     // 处理聊天
     const currentMessage = formatMessages(body.messages, checkResult.questions, searchResultItems);
     const response = llmProvider.chat(currentMessage);

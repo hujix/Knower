@@ -82,6 +82,17 @@ export const useChatStore = defineStore(
           }
         },
 
+        [MessageType.ANSWER]: (response) => {
+          const currentMessage = getCurrentMessage(response.cid);
+          if (currentMessage) {
+            currentMessage.steps.push({
+              type: MessageType.ANSWER,
+              title: "回答问题",
+              content: JSON.parse(response.content),
+            });
+          }
+        },
+
         [MessageType.CHUNK]: (response) => {
           const currentMessage = getCurrentMessage(response.cid);
           if (currentMessage) {

@@ -10,7 +10,7 @@ export function createLLMProvider(): LLMProvider {
   const llmConfig = {
     baseUrl: config.private.llmBaseUrl,
     model: config.private.llmModel,
-    apiKey: config.private.openaiApiKey,
+    apiKeys: config.private.openaiApiKey.split(","),
     generateModel: config.private.llmGenerateModel || config.private.llmModel,
     chatModel: config.private.llmChatModel || config.private.llmModel,
     temperature: config.private.llmTemperature || 0.7,
@@ -21,7 +21,8 @@ export function createLLMProvider(): LLMProvider {
     case "openai":
       return new OpenAIProvider(llmConfig);
     case "ollama":
-    default:
       return new OllamaProvider(llmConfig);
+    default:
+      throw new Error(`Unsupported LLM provider: ${config.provider}`);
   }
 }

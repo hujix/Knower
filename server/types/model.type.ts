@@ -31,7 +31,7 @@ export interface ApiResponse {
 
 export interface LLMConfig {
   baseUrl: string;
-  apiKey?: string;
+  apiKeys?: string[];
   generateModel: string;
   chatModel: string;
   temperature: number;
