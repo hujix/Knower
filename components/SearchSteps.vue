@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import type { Message } from "~/types/chat.type";
-import { CheckCheck, CheckCircle, Dot, LifeBuoy, Search } from "lucide-vue-next";
+import { CheckCheck, CheckCircle, Dot, LifeBuoy, Sparkles } from "lucide-vue-next";
 
 import { MessageType } from "~/types/chat.type";
 
@@ -40,7 +40,7 @@ onBeforeUnmount(() => {
       class="flex z-10 flex-row items-center w-full hover:bg-muted p-1 rounded-md"
     >
       <div class="flex flex-row items-center">
-        <Search class="mr-1 size-4 text-primary" />
+        <Sparkles class="mr-1 size-4 text-primary" />
         <Transition name="fade" mode="out-in">
           <span v-if="chatLoading" class="text-muted-foreground transition-all duration-300">
             {{ $t("search.analyze", { query: message.query }) }}
@@ -70,7 +70,7 @@ onBeforeUnmount(() => {
                 class="mr-2 size-4 text-primary animate-ping"
               />
               <CheckCircle v-else class="mr-2 size-4 text-primary" />
-              <span class="text-muted-foreground text-base">
+              <span class="text-muted-foreground text-sm">
                 {{ step.title }}
               </span>
             </div>
@@ -79,7 +79,7 @@ onBeforeUnmount(() => {
                 v-if="
                   [MessageType.CHUNK, MessageType.INTENT, MessageType.SEARCH].includes(step.type)
                 "
-                class="text-sm bg-muted rounded-lg w-fit py-1 px-2"
+                class="text-xs bg-muted rounded-lg py-1 px-2"
               >
                 {{ step.content }}
               </span>
@@ -89,7 +89,7 @@ onBeforeUnmount(() => {
                     {{ query }}
                   </Badge>
                 </div>
-                <span v-else variant="secondary" class="text-sm bg-muted rounded-lg w-fit p-1">
+                <span v-else variant="secondary" class="text-xs bg-muted rounded-lg p-1">
                   <template v-if="step.type === MessageType.QUERIES">
                     {{ $t("search.emptyQuery") }}
                   </template>
