@@ -1,6 +1,6 @@
 import type { H3Event } from "h3";
-import type { ApiResponse, CheckResult, SearchResult } from "~/server/types/model.type";
-import type { ChatParams } from "~/types/chat.type";
+import type { CheckResult } from "~/server/types/model.type";
+import type { ApiResponse, ChatParams, SearchResult } from "~/types/chat.type";
 
 import { createLLMProvider } from "~/server/llm";
 import { usePrompt } from "~/server/prompts";
@@ -87,14 +87,21 @@ export default defineEventHandler(async (event: H3Event) => {
       cid,
       mid,
       parentId,
-      content: JSON.stringify(checkResult.queries),
+      content: JSON.stringify([...checkResult.urls, ...checkResult.queries]),
     });
 
     // 处理搜索
-    const searchResultItems =
-      checkResult.queries.length || checkResult.urls.length ?
-        await handleSearch(checkResult.queries, checkResult.urls) :
-          [];
+    let searchResultItems: SearchResult[] = [];
+
+    if (checkResult.queries.length || checkResult.urls.length) {
+      searchResultItems = await handleSearch(checkResult.queries, checkResult.urls);
+      sendSSEMessage(writer, MessageType.SEARCH, {
+        cid,
+        mid,
+        parentId,
+        content: JSON.stringify(searchResultItems),
+      });
+    }
 
     sendSSEMessage(writer, MessageType.ANSWER, {
       cid,
@@ -104,7 +111,11 @@ export default defineEventHandler(async (event: H3Event) => {
     });
 
     // 处理聊天
-    const currentMessage = formatMessages(body.messages, checkResult.questions, searchResultItems);
+    const currentMessage = formatMessages(
+      body.messages,
+      checkResult.questions ?? [body.query],
+      searchResultItems
+    );
     const response = llmProvider.chat(currentMessage);
 
     for await (const res of response) {

@@ -14,6 +14,8 @@ const { t } = useI18n();
 
 const localPath = useLocalePath();
 
+const { chatLoading } = storeToRefs(chatStore);
+
 const messages = computed(() => {
   if (!conversationId) {
     return [];
@@ -70,12 +72,12 @@ onMounted(async () => {
 
 <template>
   <div class="max-w-3xl lg:max-w-4xl px-4 md:mx-auto md:px-0">
-    <div class="flex flex-col gap-24">
+    <div class="flex flex-col gap-24 mb-6">
       <div
         v-for="(message, index) in messages"
         :key="message.mid"
         class="flex flex-col gap-4 rounded-lg"
-        :class="{ 'min-h-[calc(100vh-115px)]': index === messages.length - 1 }"
+        :class="{ 'min-h-[calc(100vh-140px)]': index === messages.length - 1 }"
       >
         <div class="flex flex-row items-center text-2xl font-bold">
           <GripVertical class="mr-1 size-5 text-primary" />
@@ -90,6 +92,11 @@ onMounted(async () => {
           <Skeleton class="h-4 w-[200px]" />
           <Skeleton class="h-4 w-[280px]" />
         </div>
+        <SearchResult
+          v-if="!chatLoading && message.searchResults.length > 0"
+          :mid="message.mid"
+          :results="message.searchResults"
+        />
       </div>
     </div>
 
