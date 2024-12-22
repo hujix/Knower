@@ -14,8 +14,6 @@ const { t } = useI18n();
 
 const localPath = useLocalePath();
 
-const { chatLoading } = storeToRefs(chatStore);
-
 const messages = computed(() => {
   if (!conversationId) {
     return [];
@@ -80,7 +78,7 @@ onMounted(async () => {
         :class="{ 'min-h-[calc(100vh-140px)]': index === messages.length - 1 }"
       >
         <div class="flex flex-row items-center text-2xl font-bold">
-          <GripVertical class="mr-1 size-5 text-primary" />
+          <GripVertical class="mr-1 size-5 flex-none text-primary" />
           {{ message.query }}
         </div>
         <SearchSteps :message="message" />
@@ -92,11 +90,7 @@ onMounted(async () => {
           <Skeleton class="h-4 w-[200px]" />
           <Skeleton class="h-4 w-[280px]" />
         </div>
-        <SearchResult
-          v-if="!chatLoading && message.searchResults.length > 0"
-          :mid="message.mid"
-          :results="message.searchResults"
-        />
+        <SearchResult :mid="message.mid" :results="message.searchResults" />
       </div>
     </div>
 

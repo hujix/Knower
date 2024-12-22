@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { SearchResult } from "~/types/chat.type";
+import type { Message, SearchResult } from "~/types/chat.type";
 import { ChevronsUpDown, Link } from "lucide-vue-next";
 
 import { getDomain } from "tldts";
@@ -8,6 +8,22 @@ const props = defineProps<{
   mid: string;
   results: SearchResult[];
 }>();
+
+const chatStore = useChatStore();
+const route = useRoute();
+const { chatLoading } = storeToRefs(chatStore);
+
+const conversationId = route.params.id as string;
+
+const shouldShowReferences = computed(() => {
+  const conversation = chatStore.messages[conversationId];
+  const messages = conversation.messages as Message[];
+
+  if (props.mid !== messages[messages.length - 1].mid) {
+    return true;
+  }
+  return !chatLoading.value;
+});
 
 // 使用 Map 存储每个消息的展开状态
 const openStates = ref(new Map<string, boolean>());
@@ -27,7 +43,11 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <Collapsible v-model:open="isOpen" class="w-full space-y-2">
+  <Collapsible
+    v-if="results.length > 0 && shouldShowReferences"
+    v-model:open="isOpen"
+    class="w-full space-y-2"
+  >
     <div class="flex items-center justify-between space-x-4">
       <h4 class="text-lg font-semibold flex items-center gap-2">
         <Link class="size-5" />
@@ -49,13 +69,18 @@ onBeforeUnmount(() => {
           >
             <span class="line-clamp-2 text-wrap"> {{ idx + 1 }}. {{ result.title }} </span>
 
-            <div class="flex flex-row gap-2 items-center">
-              <img
-                :src="`https://favicon.cccyun.cc/${result.link}`"
-                alt="favicon"
-                class="size-4 rounded-md"
-              />
-              <span class="text-muted-foreground underline">{{ getDomain(result.link) }}</span>
+            <div class="flex flex-row justify-between items-center">
+              <div class="flex flex-row gap-2 items-center">
+                <img
+                  :src="`https://favicon.cccyun.cc/${result.link}`"
+                  alt="favicon"
+                  class="size-4 rounded-md"
+                />
+                <span class="text-muted-foreground underline">{{ getDomain(result.link) }}</span>
+              </div>
+              <span class="text-sm text-muted-foreground">
+                {{ result.date.split("-")[0] }}
+              </span>
             </div>
           </NuxtLink>
         </HoverCardTrigger>
@@ -96,14 +121,18 @@ onBeforeUnmount(() => {
               <span :href="result.link" class="line-clamp-2 text-wrap">
                 {{ idx + 5 }}. {{ result.title }}
               </span>
-
-              <div class="flex flex-row gap-2 items-center">
-                <img
-                  :src="`https://favicon.cccyun.cc/${result.link}`"
-                  alt="favicon"
-                  class="size-4 rounded-md"
-                />
-                <span class="text-muted-foreground underline">{{ getDomain(result.link) }}</span>
+              <div class="flex flex-row justify-between items-center">
+                <div class="flex flex-row gap-2 items-center">
+                  <img
+                    :src="`https://favicon.cccyun.cc/${result.link}`"
+                    alt="favicon"
+                    class="size-4 rounded-md"
+                  />
+                  <span class="text-muted-foreground underline">{{ getDomain(result.link) }}</span>
+                </div>
+                <span class="text-sm text-muted-foreground">
+                  {{ result.date.split("-")[0] }}
+                </span>
               </div>
             </NuxtLink>
           </HoverCardTrigger>

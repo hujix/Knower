@@ -201,10 +201,8 @@ function toggleColorMode() {
           <SidebarTrigger class="size-4" />
         </Button>
         <Button size="icon" variant="ghost" @click="toggleColorMode">
-          <Transition name="fade" mode="out-in">
-            <Sun v-if="colorMode.value === 'light'" class="size-4 transition-all duration-300" />
-            <Moon v-else class="size-4 transition-all duration-300" />
-          </Transition>
+          <Sun v-if="colorMode.value === 'light'" class="size-4 transition-all duration-300" />
+          <Moon v-else class="size-4 transition-all duration-300" />
         </Button>
       </header>
       <div class="flex-1">
