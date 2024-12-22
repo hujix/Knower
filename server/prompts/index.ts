@@ -45,12 +45,12 @@ export function usePrompt() {
   ) {
     const histories: string[] = [];
     messages.forEach((item) => {
-      histories.push(`问题：${item.query}\n回答：${item.answer}`);
+      histories.push(`* ${item.query}`);
     });
 
     return checkPrompt
       .replace("{{question}}", query)
-      .replace("{{histories}}", histories.join("\n\n"));
+      .replace("{{histories}}", histories.join("\n"));
   }
 
   return {

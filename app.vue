@@ -1,5 +1,5 @@
 <template>
-  <div class="font-['OPlusSans3']">
+  <div class="font-['OPlusSans3'] scroll-smooth">
     <NuxtRouteAnnouncer />
     <NuxtLayout>
       <NuxtPage />
