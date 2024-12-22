@@ -11,12 +11,10 @@ Guidelines:
    - Write a brief, focused article (300-500 words)
    - Begin with a clear introduction
    - Develop 2-3 main points that address the questions
-   - End with a concise conclusion
 
 2. Content Integration:
    - Weave answers naturally into the narrative
    - Connect related concepts across questions
-   - Cite sources using [Source X] format
    - Focus only on information from the provided context
    - Skip questions that lack contextual support
 

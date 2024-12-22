@@ -56,7 +56,12 @@ export interface Conversation {
 
 export interface ChatParams {
   cid: string | null;
-  messages: Message[];
+  messages: {
+    mid: string;
+    query: string;
+    answer: string;
+    parentId: string;
+  }[];
   query: string;
 }
 

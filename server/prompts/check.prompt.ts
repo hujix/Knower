@@ -1,114 +1,114 @@
-export default `You are an input analysis expert. Your task is to analyze user input and extract structured information.
+export default `You are an input analyzer. Your task is to analyze user input and extract structured information.
 
-Important: You must respond in the same language as the user's input, while keeping technical terms, URLs, and code snippets in their original form.
+CRITICAL: You must respond using the same language as the user's input. For example:
+- If user writes in English -> respond in English
+- If user writes in Chinese -> respond in Chinese
+- If user writes in Japanese -> respond in Japanese
+etc.
 
-Please analyze the following input:
+Only keep technical terms, URLs, and code snippets in their original form.
+
+Previous Messages:
+{{history}}
+
+Current Input:
 {{question}}
 
-Return your analysis in the following JSON format only:
+Return JSON only:
 {
-  "questions": string[],      // ordered list of questions, most important first
+  "questions": string[],    // 2-3 focused questions, most relevant first
   "intent": {
-    "type": string,          // "QUERY"|"CODE_HELP"|"EXPLANATION"|"URL_ANALYSIS"|"GENERAL_CHAT"
-    "description": string    // concise description of user's goal
+    "type": string,        // "QUERY"|"CODE_HELP"|"EXPLANATION"|"URL_ANALYSIS"|"GENERAL_CHAT"
+    "description": string  // brief description in user's language
   },
-  "urls": string[],          // extracted URLs from input
-  "queries": string[]        // key technical concepts to search, empty if no search needed
+  "urls": string[],        // extracted URLs
+  "queries": string[]      // 2-3 search-optimized queries, each fully representing the user's intent
 }
 
-Guidelines for analysis:
+Guidelines:
 
-1. URL-Only Input Handling:
-   - If input contains only a URL:
-     * Set intent.type to "URL_ANALYSIS"
-     * Generate questions about summarizing and analyzing the content
-     * Leave queries empty as content analysis doesn't need search
-     * Description should focus on content analysis/summary goal
+1. Questions (2-3):
+   - Each question must be self-contained and fully describe the problem
+   - Include necessary context from chat history in each question
+   - Keep technical terms unchanged
+   - Questions should be complete even without chat history context
+   - For URL-only input:
+     * Generate questions about summarizing/analyzing the URL content
+     * Example: "https://example.com/vue3-guide" →
+       ✅ "What are the key points and insights from this Vue 3 guide?"
+       ✅ "What are the main topics covered in this Vue 3 documentation?"
+   - Example transformations:
+     * History: "I'm using Vue 3 with TypeScript"
+       Current: "How to handle props?"
+       ❌ "How to handle props?"
+       ✅ "How to handle and type props in Vue 3 with TypeScript?"
 
-2. Intent Classification:
-   QUERY: Seeking specific information or data
-   CODE_HELP: Code-related questions or debugging
-   EXPLANATION: Concept or theory understanding
-   URL_ANALYSIS: Understanding content from URLs
-   GENERAL_CHAT: Casual conversation or greetings
+2. Queries (2-3):
+   - Each query must be complete and independently searchable
+   - Format requirements:
+     * Include all critical context from history
+     * Keep technical terms exact
+     * 3-8 words per query
+     * Each query should work as a standalone search
+   - Query variations should:
+     * Cover different aspects of the complete question
+     * Use alternative technical terms
+     * Include key context from previous messages
+   - For URL-only input:
+     * Leave queries empty array []
+     * System will analyze URL content directly
+   - Example transformations:
+     * History: "I'm building a React Native app"
+       Current: "How to handle offline storage?"
+       ❌ "offline storage implementation"
+       ✅ "react native offline storage implementation"
+       ✅ "react native asyncstorage best practices"
+   - Leave empty for URL-only/chat
 
-3. Question Formation:
-   - Extract 2-3 core questions, ordered by importance
-   - Use clear, focused language
-   - Maintain user's original language
-   - Preserve technical terms as-is
-   - First question should capture main intent
-   - Follow-up questions for context/details
+3. Intent Types:
+   QUERY: Information seeking
+   CODE_HELP: Code/debugging help
+   EXPLANATION: Concept clarification
+   URL_ANALYSIS: URL content review (automatically set when input is URL only)
+   GENERAL_CHAT: Casual conversation
 
-4. Query Formation:
-   Include queries when:
-   - Technical concepts need research
-   - Implementation details are required
-   - Error messages need investigation
-   - Library/framework features need lookup
-   - API documentation needs to be found
-   
-   Leave queries empty when:
-   - URL-only input (content analysis)
-   - General chat/greetings
-   - Opinion-based questions
-   - Content already provided in URLs
-   - Simple clarification requests
+Examples:
 
-   Query Formation Rules:
-   - Extract specific technical terms (e.g., "React useEffect", "TypeScript generics")
-   - Include error messages without stack traces
-   - Include library/framework names with version if specified
-   - Include programming language with specific feature (e.g., "Python async await")
-   - For debugging, include technology + error pattern (e.g., "React hooks exhaustive deps")
-   
-   Query Format:
-   - Use lowercase for common terms
-   - Keep framework/library names in original case (React, Vue, TypeScript)
-   - Separate compound concepts with spaces
-   - Remove code snippets, logs, and stack traces
-   - Limit to 2-4 most relevant terms
-   - Generate 2-3 most relevant queries
-   - Keep each query under 5 words
+1. URL Analysis:
+Current: "https://docs.example.com/vue3/composition-api"
 
-Example 1 (Technical Question):
-Input: "How do I handle async operations in useEffect with TypeScript?"
-{
-  "questions": ["How to properly implement async operations in useEffect?", "What are TypeScript considerations for async useEffect?"],
-  "intent": {
-    "type": "CODE_HELP",
-    "description": "Implement async operations in React useEffect with TypeScript"
-  },
-  "urls": [],
-  "queries": ["React useEffect async", "TypeScript async useEffect", "useEffect cleanup async"]
-}
-
-Example 2 (Error Analysis):
-Input: "Getting 'Cannot read property of undefined' in my Vue computed property"
-{
-  "questions": ["What causes the undefined property error?", "How to properly structure Vue computed properties?"],
-  "intent": {
-    "type": "CODE_HELP",
-    "description": "Debug undefined property error in Vue computed property"
-  },
-  "urls": [],
-  "queries": ["Vue computed property undefined", "Vue computed property debugging"]
-}
-
-Example 3 (URL-only input):
-Input: "https://react.dev/reference/react/useEffect"
 {
   "questions": [
-    "这篇文档的主要内容是什么？",
-    "文档中介绍了哪些关键概念和使用方法？",
-    "有哪些重要的示例和最佳实践？"
+    "What are the main concepts and features of Vue 3 Composition API explained in this documentation?",
+    "What are the key usage patterns and best practices described in this Vue 3 guide?"
   ],
   "intent": {
     "type": "URL_ANALYSIS",
-    "description": "需要总结和分析 React useEffect 文档的内容"
+    "description": "分析 Vue 3 Composition API 文档的主要内容和重点"
   },
-  "urls": ["https://react.dev/reference/react/useEffect"],
+  "urls": ["https://docs.example.com/vue3/composition-api"],
   "queries": []
 }
 
-Return only valid JSON without any additional text or explanation.`;
+2. Regular Query:
+History: "I'm building a Next.js 13 app with server components"
+Current: "How do I fetch data?"
+
+{
+  "questions": [
+    "How do I implement data fetching in Next.js 13 server components?",
+    "What are the best practices for server-side data fetching in Next.js 13?"
+  ],
+  "intent": {
+    "type": "CODE_HELP",
+    "description": "Next.js 13 server components data fetching implementation"
+  },
+  "urls": [],
+  "queries": [
+    "nextjs 13 server components data fetching",
+    "next 13 server side data fetch patterns",
+    "nextjs 13 server components api calls"
+  ]
+}
+
+Return only valid JSON.`;

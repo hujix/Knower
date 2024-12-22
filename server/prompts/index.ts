@@ -1,4 +1,4 @@
-import type { SearchResult } from "../types/model.type";
+import type { SearchResult } from "~/types/chat.type";
 import chatPrompt from "./chat.prompt";
 import checkPrompt from "./check.prompt";
 import systemPrompt from "./system.prompt";
@@ -25,7 +25,7 @@ export function usePrompt() {
     // 处理搜索结果作为上下文
     searchResult.forEach((result, index) => {
       contextParts.push(
-        `[Source ${index + 1}]\n标题: ${result.title}\n时间：${result.date}\n内容：${result.text}\n---\n`
+        `[#${index + 1}#] 标题: ${result.title}\n链接：${result.link}\n时间：${result.date}\n内容：${result.text}\n---\n`
       );
     });
 
@@ -34,8 +34,23 @@ export function usePrompt() {
       .replace("{{context}}", contextParts.join("\n"));
   }
 
-  function getCheckPrompt(question: string) {
-    return checkPrompt.replace("{{question}}", question);
+  function getCheckPrompt(
+    messages: {
+      mid: string;
+      query: string;
+      answer: string;
+      parentId: string;
+    }[],
+    query: string
+  ) {
+    const histories: string[] = [];
+    messages.forEach((item) => {
+      histories.push(`问题：${item.query}\n回答：${item.answer}`);
+    });
+
+    return checkPrompt
+      .replace("{{question}}", query)
+      .replace("{{histories}}", histories.join("\n\n"));
   }
 
   return {

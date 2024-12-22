@@ -72,7 +72,7 @@ export default defineEventHandler(async (event: H3Event) => {
 
   try {
     // 分析用户输入
-    const checkResponse = await llmProvider.generate(getCheckPrompt(body.query));
+    const checkResponse = await llmProvider.generate(getCheckPrompt(body.messages, body.query));
     const checkResult = JSON.parse(checkResponse.content) as CheckResult;
 
     // 发送意图和查询

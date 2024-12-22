@@ -1,4 +1,4 @@
-import type { ChatMessage, ChatResponse, Message, MessageType } from "@/types/chat.type";
+import type { ChatMessage, ChatResponse, MessageType } from "@/types/chat.type";
 
 import type { SearchResult } from "~/types/chat.type";
 import { usePrompt } from "../prompts";
@@ -12,7 +12,12 @@ const { getSystemPrompt, getChatPrompt } = usePrompt();
  * @returns 格式化后的message
  */
 export default function formatMessages(
-  messages: Message[],
+  messages: {
+    mid: string;
+    query: string;
+    answer: string;
+    parentId: string;
+  }[],
   questions: string[],
   searchResult: SearchResult[]
 ): ChatMessage[] {

@@ -137,9 +137,25 @@ export const useChatStore = defineStore(
     ) {
       console.error("chat", cid, query);
       try {
+        const messageParams: {
+          mid: string;
+          query: string;
+          answer: string;
+          parentId: string;
+        }[] = [];
+        if (cid) {
+          messages.value[cid].messages.forEach((message) => {
+            messageParams.push({
+              mid: message.mid,
+              query: message.query,
+              answer: message.answer,
+              parentId: message.parentId,
+            });
+          });
+        }
         const params: ChatParams = {
           cid,
-          messages: cid ? messages.value[cid].messages : [],
+          messages: messageParams,
           query,
         };
         const reader = await sendChatMessage(params);
