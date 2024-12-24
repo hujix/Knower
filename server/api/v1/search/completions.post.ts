@@ -2,8 +2,11 @@ import type { H3Event } from "h3";
 import type { CheckResult } from "~/server/types/model.type";
 import type { ApiResponse, ChatParams, SearchResult } from "~/types/chat.type";
 
+import type { Database } from "~/types/supabase.type";
+import { serverSupabaseClient, serverSupabaseUser } from "#supabase/server";
 import { createLLMProvider } from "~/server/llm";
 import { usePrompt } from "~/server/prompts";
+
 import formatMessages, { sendSSEMessage } from "~/server/utils/utils";
 import { MessageType } from "~/types/chat.type";
 import generateId from "~/utils/generateId";
@@ -33,7 +36,7 @@ async function handleTitleGeneration(llmProvider: any, query: string) {
   const { getTitleGenPrompt } = usePrompt();
   try {
     const titleGenResponse = await llmProvider.generate(getTitleGenPrompt(query));
-    console.error("current title", titleGenResponse);
+    return titleGenResponse.content;
   } catch (error) {
     console.error("Error generating title:", error);
   }
@@ -73,7 +76,17 @@ export default defineEventHandler(async (event: H3Event) => {
   try {
     // 分析用户输入
     const checkResponse = await llmProvider.generate(getCheckPrompt(body.messages, body.query));
-    const checkResult = JSON.parse(checkResponse.content) as CheckResult;
+    let checkResult: CheckResult;
+    try {
+      checkResult = JSON.parse(checkResponse.content) as CheckResult;
+    } catch (error) {
+      console.error("Error parsing check result:", error);
+      const checkResultString = JSON.parse(
+        checkResponse.content.match(/\{\n(.*)\n\}/s)?.[1] || "{}"
+      );
+      console.error("checkResultString", checkResultString);
+      checkResult = JSON.parse(checkResultString) as CheckResult;
+    }
 
     // 发送意图和查询
     sendSSEMessage(writer, MessageType.INTENT, {
@@ -118,7 +131,9 @@ export default defineEventHandler(async (event: H3Event) => {
     );
     const response = llmProvider.chat(currentMessage);
 
+    let finalFullAnswer = "";
     for await (const res of response) {
+      finalFullAnswer += res.chunk;
       sendSSEMessage(writer, MessageType.CHUNK, {
         cid,
         mid,
@@ -130,9 +145,24 @@ export default defineEventHandler(async (event: H3Event) => {
     // 发送完成消息
     sendSSEMessage(writer, MessageType.DONE, { cid, mid, parentId });
 
-    // 处理新对话的标题生成
-    if (isNewConversation) {
-      await handleTitleGeneration(llmProvider, body.query);
+    const user = await serverSupabaseUser(event);
+    if (user) {
+      const supabase = await serverSupabaseClient<Database>(event);
+      if (isNewConversation) {
+        const title = await handleTitleGeneration(llmProvider, body.query);
+        await supabase.from("conversations").insert({
+          cid,
+          title,
+        });
+      }
+
+      await supabase.from("messages").insert({
+        cid,
+        mid,
+        query: body.query,
+        answer: finalFullAnswer,
+        parentId,
+      });
     }
 
     writer.end();

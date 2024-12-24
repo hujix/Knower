@@ -16,10 +16,6 @@ export default defineNuxtConfig({
     "@nuxtjs/supabase",
   ],
   css: ["highlight.js/styles/atom-one-dark.min.css"],
-  app: {
-    layoutTransition: { name: "layout", mode: "out-in" },
-    pageTransition: { name: "page", mode: "out-in" },
-  },
   compatibilityDate: "2024-11-02",
 
   runtimeConfig: {
