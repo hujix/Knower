@@ -69,7 +69,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="max-w-3xl lg:max-w-4xl px-4 md:mx-auto md:px-0">
+  <div class="md:max-w-3xl lg:max-w-4xl md:mx-auto md:px-0">
     <div class="flex flex-col gap-24 mb-6">
       <div
         v-for="(message, index) in messages"

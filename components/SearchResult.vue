@@ -59,7 +59,7 @@ onBeforeUnmount(() => {
         </Button>
       </CollapsibleTrigger>
     </div>
-    <div class="text-sm grid grid-cols-4 gap-2">
+    <div class="text-sm grid grid-cols-1 md:grid-cols-4 gap-2">
       <HoverCard v-for="(result, idx) in results.slice(0, 4)" :key="result.link">
         <HoverCardTrigger as-child>
           <NuxtLink

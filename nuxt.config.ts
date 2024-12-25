@@ -47,7 +47,9 @@ export default defineNuxtConfig({
       standalone: false,
     },
   },
-
+  tailwindcss: {
+    viewer: false,
+  },
   postcss: {
     plugins: {
       tailwindcss: {},
@@ -114,7 +116,7 @@ export default defineNuxtConfig({
       httpOnly: true,
       sameSite: "strict",
     },
-    methodsToProtect: ["PUT", "PATCH"],
+    methodsToProtect: ["POST", "PUT", "PATCH"],
     encryptSecret: "uXvlFPqXgIRPU1HWohtd1eUFWJjEhqga",
     addCsrfTokenToEventCtx: true,
     headerName: "x-csrf-token",

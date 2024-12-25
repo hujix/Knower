@@ -3,9 +3,11 @@ import type { ChatParams, ChatResponse } from "~/types/chat.type";
 export function useChat() {
   const sendChatMessage = async (params: ChatParams) => {
     try {
+      const { csrf, headerName } = useCsrf();
       const response = await fetch("/api/v1/search/completions", {
         method: "POST",
         headers: {
+          [headerName]: csrf,
           "Content-Type": "application/json",
         },
         body: JSON.stringify(params),
@@ -24,7 +26,7 @@ export function useChat() {
 
   const processStreamResponse = async (
     reader: ReadableStreamDefaultReader<Uint8Array> | undefined,
-    onResponse: (response: ChatResponse) => void
+    onMessage: (response: ChatResponse) => void
   ) => {
     if (!reader) {
       return;
@@ -44,12 +46,8 @@ export function useChat() {
         for (const line of lines) {
           if (line.startsWith("data: ")) {
             const jsonStr = line.slice(5).trim();
-            if (jsonStr === "[DONE]") {
-              break;
-            }
-
             try {
-              onResponse(JSON.parse(jsonStr) as ChatResponse);
+              onMessage(JSON.parse(jsonStr) as ChatResponse);
             } catch (e) {
               console.error("Error parsing response:", e);
             }

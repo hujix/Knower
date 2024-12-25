@@ -12,7 +12,15 @@ export default withNuxt(
     formatters: true,
     typescript: true,
     vue: true,
-    ignores: ["**/node_modules/**", "**/dist/**", "**/public/**", "components/ui/**/*"],
+    ignores: [
+      "node_modules/**",
+      "dist/**",
+      ".output/**",
+      "public/**",
+      ".nuxt/**",
+      "pnpm-lock.yaml",
+      "components/ui/**",
+    ],
     plugins: {
       "@stylistic": stylistic,
     },

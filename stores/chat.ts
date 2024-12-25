@@ -1,5 +1,4 @@
 import type {
-  ChatParams,
   ChatResponse,
   Conversation,
   Message,
@@ -144,7 +143,7 @@ export const useChatStore = defineStore(
           parentId: string;
         }[] = [];
         if (cid) {
-          messages.value[cid].messages.forEach((message) => {
+          messages.value[cid].messages.forEach((message: Message) => {
             messageParams.push({
               mid: message.mid,
               query: message.query,
@@ -153,19 +152,16 @@ export const useChatStore = defineStore(
             });
           });
         }
-        const params: ChatParams = {
+        const reader = await sendChatMessage({
           cid,
           messages: messageParams,
           query,
-        };
-        const reader = await sendChatMessage(params);
+        });
         await processStreamResponse(reader, (response: ChatResponse) => {
           const handler = responseHandlers[response.type];
-          if (handler) {
-            handler(response, query);
-            if (response.type === MessageType.CONNECT) {
-              onCreateConversation?.(response.cid);
-            }
+          handler(response, query);
+          if (response.type === MessageType.CONNECT) {
+            onCreateConversation?.(response.cid);
           }
         });
       } catch (error) {

@@ -1,11 +1,11 @@
 import type { H3Event } from "h3";
-import type { CheckResult } from "~/server/types/model.type";
 import type { ApiResponse, ChatParams, SearchResult } from "~/types/chat.type";
-
 import type { Database } from "~/types/supabase.type";
+
 import { serverSupabaseClient, serverSupabaseUser } from "#supabase/server";
 import { createLLMProvider } from "~/server/llm";
 import { usePrompt } from "~/server/prompts";
+import { type CheckResult, IntentType } from "~/server/types/model.type";
 
 import formatMessages, { sendSSEMessage } from "~/server/utils/utils";
 import { MessageType } from "~/types/chat.type";
@@ -43,16 +43,22 @@ async function handleTitleGeneration(llmProvider: any, query: string) {
 }
 
 export default defineEventHandler(async (event: H3Event) => {
-  const body = await readBody<ChatParams>(event);
-  const llmProvider = createLLMProvider();
-  const { getCheckPrompt } = usePrompt();
-
+  const body: ChatParams = await readBody<ChatParams>(event);
   // 验证输入
-  if (!body.query?.trim()) {
+  if (body.query.trim().length === 0) {
     return {
       code: 400,
       message: "Bad Request: query cannot be empty",
     };
+  }
+
+  // 验证用户登录状态
+  const user = await serverSupabaseUser(event).catch(() => null);
+  if (body.messages.length > 0 && !user) {
+    return createError({
+      statusCode: 401,
+      message: "Login required for continued conversation",
+    });
   }
 
   // 初始化会话信息
@@ -69,6 +75,8 @@ export default defineEventHandler(async (event: H3Event) => {
   });
 
   const writer = event.node.res;
+  const llmProvider = createLLMProvider();
+  const { getCheckPrompt } = usePrompt();
 
   // 发送连接消息
   sendSSEMessage(writer, MessageType.CONNECT, { cid, mid, parentId });
@@ -76,16 +84,30 @@ export default defineEventHandler(async (event: H3Event) => {
   try {
     // 分析用户输入
     const checkResponse = await llmProvider.generate(getCheckPrompt(body.messages, body.query));
-    let checkResult: CheckResult;
+    let checkResult: CheckResult | null = null;
     try {
       checkResult = JSON.parse(checkResponse.content) as CheckResult;
     } catch (error) {
-      console.error("Error parsing check result:", error);
-      const checkResultString = JSON.parse(
-        checkResponse.content.match(/\{\n(.*)\n\}/s)?.[1] || "{}"
-      );
-      console.error("checkResultString", checkResultString);
-      checkResult = JSON.parse(checkResultString) as CheckResult;
+      console.error("Error parsing check result, Start match ", error);
+      const match = checkResponse.content.match(/\{[\s\S]*\}/);
+      if (match) {
+        try {
+          checkResult = JSON.parse(match[0]) as CheckResult;
+        } catch (error) {
+          console.error("Error parsing check result:", error);
+        }
+      }
+    }
+    if (checkResult === null) {
+      checkResult = {
+        intent: {
+          type: IntentType.GENERAL_CHAT,
+          description: "",
+        },
+        questions: [body.query],
+        urls: [],
+        queries: [],
+      };
     }
 
     // 发送意图和查询
@@ -145,6 +167,8 @@ export default defineEventHandler(async (event: H3Event) => {
     // 发送完成消息
     sendSSEMessage(writer, MessageType.DONE, { cid, mid, parentId });
 
+    writer.end();
+
     const user = await serverSupabaseUser(event);
     if (user) {
       const supabase = await serverSupabaseClient<Database>(event);
@@ -164,8 +188,6 @@ export default defineEventHandler(async (event: H3Event) => {
         parentId,
       });
     }
-
-    writer.end();
   } catch (error) {
     console.error("Error in chat completion:", error);
     return {
