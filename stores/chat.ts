@@ -116,7 +116,6 @@ export const useChatStore = defineStore(
           if (currentMessage) {
             currentMessage.answer += response.content;
           }
-          conversations.value[response.cid].updated_at = new Date().toISOString();
         },
 
         [MessageType.ERROR]: () => {
@@ -125,7 +124,11 @@ export const useChatStore = defineStore(
 
         [MessageType.DONE]: (response) => {
           // 处理完成
-          console.error("DONE", response);
+          if (response.content) {
+            conversations.value[response.cid].title = response.content;
+          } else {
+            chatLoading.value = false;
+          }
         },
       };
 
@@ -166,6 +169,7 @@ export const useChatStore = defineStore(
           if (response.type === MessageType.CONNECT) {
             onCreateConversation?.(response.cid);
           }
+          conversations.value[response.cid].updated_at = new Date().toISOString();
         });
       } catch (error) {
         console.error("Chat error:", error);

@@ -55,10 +55,10 @@ export default defineEventHandler(async (event: H3Event) => {
   // 验证用户登录状态
   const user = await serverSupabaseUser(event).catch(() => null);
   if (body.messages.length > 0 && !user) {
-    return createError({
-      statusCode: 401,
+    return {
+      code: 401,
       message: "Login required for continued conversation",
-    });
+    };
   }
 
   // 初始化会话信息
@@ -166,28 +166,34 @@ export default defineEventHandler(async (event: H3Event) => {
 
     // 发送完成消息
     sendSSEMessage(writer, MessageType.DONE, { cid, mid, parentId });
+    let title = body.query;
+    if (isNewConversation) {
+      title = await handleTitleGeneration(llmProvider, body.query);
+      sendSSEMessage(writer, MessageType.DONE, { cid, mid, parentId, content: title });
+    }
+    try {
+      if (await serverSupabaseUser(event)) {
+        const supabase = await serverSupabaseClient<Database>(event);
+        if (isNewConversation) {
+          await supabase.from("conversations").insert({
+            cid,
+            title,
+          });
+        }
 
-    writer.end();
-
-    const user = await serverSupabaseUser(event);
-    if (user) {
-      const supabase = await serverSupabaseClient<Database>(event);
-      if (isNewConversation) {
-        const title = await handleTitleGeneration(llmProvider, body.query);
-        await supabase.from("conversations").insert({
+        await supabase.from("messages").insert({
           cid,
-          title,
+          mid,
+          query: body.query,
+          answer: finalFullAnswer,
+          parentId,
         });
       }
-
-      await supabase.from("messages").insert({
-        cid,
-        mid,
-        query: body.query,
-        answer: finalFullAnswer,
-        parentId,
-      });
+    } catch (error) {
+      console.error("Error saving chat message:", error);
     }
+
+    writer.end();
   } catch (error) {
     console.error("Error in chat completion:", error);
     return {

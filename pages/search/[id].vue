@@ -24,12 +24,12 @@ const messages = computed(() => {
   return chatStore.conversations[conversationId].messages as Message[];
 });
 
-async function queryMessages(cId: string) {
-  const data = await $fetch(`/api/conversation/${cId}`, {
-    method: "GET",
-  });
-  console.error("data", data);
-}
+// async function queryMessages(cId: string) {
+//   const data = await $fetch(`/api/conversation/${cId}`, {
+//     method: "GET",
+//   });
+//   console.error("data", data);
+// }
 
 /**
  * 定义滚动方法
@@ -47,16 +47,16 @@ onMounted(async () => {
   chatStore.registerScrollHandler(scrollToBottom);
   const fromHome = query.from === "home";
 
-  if (messages.value.length === 0) {
-    await router.push({
-      path: localPath("/"),
-    });
-    return;
-  }
+  // if (messages.value.length === 0) {
+  //   await router.push({
+  //     path: localPath("/"),
+  //   });
+  //   return;
+  // }
 
   try {
     if (!fromHome && conversationId) {
-      await queryMessages(conversationId);
+      // await queryMessages(conversationId);
     } else {
       // toast.error("Conversation not found");
       // router.push({
@@ -78,32 +78,57 @@ onMounted(async () => {
 
 <template>
   <div class="md:max-w-3xl lg:max-w-4xl md:mx-auto md:px-0">
-    <div class="flex flex-col gap-24 mb-6">
-      <div
-        v-for="(message, index) in messages"
-        :key="message.mid"
-        class="flex flex-col gap-4 rounded-lg"
-        :class="{ 'min-h-[calc(100vh-140px)]': index === messages.length - 1 }"
-      >
-        <div class="flex flex-row items-center text-2xl font-bold">
-          <GripVertical class="mr-1 size-5 flex-none text-primary" />
-          {{ message.query }}
+    <template v-if="messages.length > 0">
+      <div class="flex flex-col gap-24 mb-6">
+        <div
+          v-for="(message, index) in messages"
+          :key="message.mid"
+          class="flex flex-col gap-4 rounded-lg"
+          :class="{ 'min-h-[calc(100vh-140px)]': index === messages.length - 1 }"
+        >
+          <div class="flex flex-row items-center text-2xl font-bold">
+            <GripVertical class="mr-1 size-5 flex-none text-primary" />
+            {{ message.query }}
+          </div>
+          <SearchSteps :message="message" />
+          <div v-if="message.answer">
+            <MarkdownRender :content="message.answer" />
+          </div>
+          <div v-else class="flex flex-col gap-2">
+            <Skeleton class="h-4 w-[250px]" />
+            <Skeleton class="h-4 w-[200px]" />
+            <Skeleton class="h-4 w-[280px]" />
+          </div>
+          <SearchResult :mid="message.mid" :results="message.searchResults" />
         </div>
-        <SearchSteps :message="message" />
-        <div v-if="message.answer">
-          <MarkdownRender :content="message.answer" />
-        </div>
-        <div v-else class="flex flex-col gap-2">
-          <Skeleton class="h-4 w-[250px]" />
-          <Skeleton class="h-4 w-[200px]" />
-          <Skeleton class="h-4 w-[280px]" />
-        </div>
-        <SearchResult :mid="message.mid" :results="message.searchResults" />
       </div>
-    </div>
-
-    <div class="sticky bottom-0 h-16 bg-background">
-      <InputBar mode="mini" class="mx-4 md:mx-1" />
+      <div class="sticky bottom-0 h-16 bg-background">
+        <InputBar mode="mini" class="mx-4 md:mx-1" />
+      </div>
+    </template>
+    <div v-else class="flex flex-col gap-4 text-muted">
+      <div class="flex flex-row items-center gap-2">
+        <Skeleton class="h-8 w-4" />
+        <Skeleton class="h-8 w-96" />
+      </div>
+      <div class="flex flex-col gap-2">
+        <div class="flex flex-row gap-2">
+          <Skeleton class="h-5 w-[250px]" />
+          <Skeleton class="h-5 w-80" />
+          <Skeleton class="h-5 w-96" />
+        </div>
+        <div class="flex flex-row gap-2">
+          <Skeleton class="h-5 w-2/3" />
+          <Skeleton class="h-5 w-1/3" />
+        </div>
+        <Skeleton class="h-5 w-[280px]" />
+        <div class="grid grid-cols-4 gap-2">
+          <Skeleton class="h-20 w-full" />
+          <Skeleton class="h-20 w-full" />
+          <Skeleton class="h-20 w-full" />
+          <Skeleton class="h-20 w-full" />
+        </div>
+      </div>
     </div>
   </div>
 </template>
