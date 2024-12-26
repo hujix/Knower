@@ -13,6 +13,7 @@ import {
   Settings2,
   Sparkles,
   Sun,
+  User,
 } from "lucide-vue-next";
 import { toast } from "vue-sonner";
 
@@ -52,13 +53,13 @@ function toggleColorMode() {
               class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
               <div
-                class="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground"
+                class="flex aspect-square size-8 items-center bg-muted justify-center rounded-lg text-sidebar-primary-foreground"
               >
-                <AudioWaveform class="size-4" />
+                <AudioWaveform class="size-4 text-primary" />
               </div>
               <div class="grid flex-1 text-left text-sm leading-tight">
-                <span class="font-semibold">{{ $t("layout.header.title") }}</span>
-                <span class="truncate text-xs">{{ $t("layout.header.subtitle") }}</span>
+                <span class="font-semibold">{{ $t("meta.title") }}</span>
+                <span class="truncate text-xs">{{ $t("meta.description") }}</span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -70,7 +71,7 @@ function toggleColorMode() {
             <Collapsible as-child :default-open="true" class="group/collapsible">
               <SidebarMenuItem>
                 <CollapsibleTrigger as-child>
-                  <SidebarMenuButton tooltip="搜索记录">
+                  <SidebarMenuButton :tooltip="$t('layout.sidebar.history')">
                     <History />
                     <span>{{ $t("layout.sidebar.history") }}</span>
                     <ChevronRight
@@ -107,10 +108,10 @@ function toggleColorMode() {
           </SidebarMenu>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton as-child>
+              <SidebarMenuButton as-child :tooltip="$t('layout.sidebar.setting')">
                 <a :href="localePath('/setting')">
                   <Settings2 />
-                  Setting
+                  <span>{{ $t("layout.sidebar.setting") }}</span>
                 </a>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -120,7 +121,7 @@ function toggleColorMode() {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <DropdownMenu>
+            <DropdownMenu v-if="user">
               <DropdownMenuTrigger as-child>
                 <SidebarMenuButton
                   size="lg"
@@ -188,6 +189,12 @@ function toggleColorMode() {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+            <SidebarMenuButton v-else as-child :tooltip="$t('layout.profile.login')">
+              <a :href="localePath('/login')">
+                <User class="size-4" />
+                <span>{{ $t("layout.profile.login") }}</span>
+              </a>
+            </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
@@ -201,8 +208,8 @@ function toggleColorMode() {
           <SidebarTrigger class="size-4" />
         </Button>
         <Button size="icon" variant="ghost" @click="toggleColorMode">
-          <Sun v-if="colorMode.value === 'light'" class="size-4 transition-all duration-300" />
-          <Moon v-else class="size-4 transition-all duration-300" />
+          <Sun v-if="colorMode.value === 'light'" class="size-4" />
+          <Moon v-else class="size-4" />
         </Button>
       </header>
       <div class="flex-1">

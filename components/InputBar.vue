@@ -98,20 +98,16 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
 </script>
 
 <template>
-  <div
-    :class="
-      cn('flex flex-col rounded-3xl border-2 border-gray-200 bg-muted px-4 md:px-0', props.class)
-    "
-  >
+  <div :class="cn('flex flex-col rounded-3xl border-2  bg-muted px-4 md:px-0', props.class)">
     <template v-if="props.mode === 'default'">
       <Textarea
         v-model="query"
         :autofocus="props.mode === 'default'"
-        :placeholder="$t('chat.input.placeholder')"
+        :placeholder="$t('layout.home.search.placeholder')"
         :disabled="chatLoading"
         :class="
           cn(
-            'h-9 resize-none rounded-3xl border-none bg-muted px-4 pt-1 text-base focus-visible:ring-transparent focus-visible:ring-offset-0 md:max-h-14 md:min-h-14 md:py-2',
+            'h-9 resize-none rounded-t-3xl border-none bg-muted px-4 pt-1 text-base focus-visible:ring-transparent focus-visible:ring-offset-0 md:max-h-14 md:min-h-14',
             props.textAreaClass
           )
         "
@@ -142,7 +138,7 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
           v-model="query"
           rel="askInput"
           :autofocus="props.mode === 'mini'"
-          :placeholder="$t('chat.input.placeholder')"
+          :placeholder="$t('layout.home.search.askPlaceholder')"
           :disabled="chatLoading"
           :class="
             cn(

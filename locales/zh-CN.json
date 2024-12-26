@@ -1,24 +1,27 @@
 {
+  "meta": {
+    "title": "知客",
+    "description": "知更多，成就更多。"
+  },
   "layout": {
-    "header": {
-      "title": "知客",
-      "subtitle": "知更多，成就更多。"
+    "home": {
+      "hello": "你好啊！亲爱的知客",
+      "greet": "这次是想要了解什么有意思的信息呢？",
+      "search": {
+        "placeholder": "请输入您想要了解的内容（回车发送，Shift+回车换行）",
+        "askPlaceholder": "追问"
+      }
     },
     "sidebar": {
       "history": "历史",
-      "noHistory": "暂无历史记录"
+      "noHistory": "暂无历史记录",
+      "setting": "设置"
     },
     "profile": {
       "subscribe": "订阅知客",
       "billing": "账单",
-      "logout": "退出登录"
-    }
-  },
-  "home": {
-    "hello": "你好！知客",
-    "description": "知更多，成就更多。",
-    "search": {
-      "placeholder": "请输入您想要了解的内容（回车发送，Shift+回车换行）"
+      "logout": "退出登录",
+      "login": "登录"
     }
   },
   "chat": {
