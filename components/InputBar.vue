@@ -98,7 +98,7 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
 </script>
 
 <template>
-  <div :class="cn('flex flex-col rounded-3xl border-2  bg-muted px-4 md:px-0', props.class)">
+  <div :class="cn('flex flex-col rounded-3xl border-2 bg-muted px-4 md:px-0', props.class)">
     <template v-if="props.mode === 'default'">
       <Textarea
         v-model="query"
@@ -107,7 +107,7 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
         :disabled="chatLoading"
         :class="
           cn(
-            'h-9 resize-none rounded-t-3xl border-none bg-muted px-4 pt-1 text-base focus-visible:ring-transparent focus-visible:ring-offset-0 md:max-h-14 md:min-h-14',
+            'resize-none rounded-t-3xl border-none bg-muted px-4 pt-4 text-base focus-visible:ring-transparent focus-visible:ring-offset-0 md:max-h-16',
             props.textAreaClass
           )
         "

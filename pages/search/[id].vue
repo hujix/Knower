@@ -18,10 +18,10 @@ const messages = computed(() => {
   if (!conversationId) {
     return [];
   }
-  if (!chatStore.messages[conversationId]) {
+  if (!chatStore.conversations[conversationId]) {
     return [];
   }
-  return chatStore.messages[conversationId].messages as Message[];
+  return chatStore.conversations[conversationId].messages as Message[];
 });
 
 async function queryMessages(cId: string) {
@@ -46,6 +46,14 @@ function scrollToBottom() {
 onMounted(async () => {
   chatStore.registerScrollHandler(scrollToBottom);
   const fromHome = query.from === "home";
+
+  if (messages.value.length === 0) {
+    await router.push({
+      path: localPath("/"),
+    });
+    return;
+  }
+
   try {
     if (!fromHome && conversationId) {
       await queryMessages(conversationId);

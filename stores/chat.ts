@@ -1,9 +1,4 @@
-import type {
-  ChatResponse,
-  Conversation,
-  Message,
-  SearchResult,
-} from "~/types/chat.type";
+import type { ChatResponse, Conversation, Message, SearchResult } from "~/types/chat.type";
 import { defineStore } from "pinia";
 import { parse, stringify } from "zipson";
 import { useChat } from "~/composables/useChat";
@@ -15,8 +10,7 @@ export const useChatStore = defineStore(
   "chat",
   () => {
     const chatLoading = ref(false);
-    const messages = ref<Record<string, { query: string; messages: Message[] }>>({});
-    const conversations = ref<Conversation[]>([]);
+    const conversations = ref<Record<string, Conversation>>({});
     const scrollHandler = ref<() => void>();
 
     function registerScrollHandler(handler: () => void) {
@@ -25,7 +19,7 @@ export const useChatStore = defineStore(
 
     // 辅助函数：获取当前消息
     function getCurrentMessage(cid: string) {
-      const conversation = messages.value[cid];
+      const conversation = conversations.value[cid];
       if (!conversation) {
         return null;
       }
@@ -51,15 +45,19 @@ export const useChatStore = defineStore(
           if (!query) {
             return;
           }
-          if (!messages.value[response.cid]) {
+          if (!conversations.value[response.cid]) {
             // 新对话
-            messages.value[response.cid] = {
+            conversations.value[response.cid] = {
+              cid: response.cid,
+              title: "新对话",
               query,
               messages: [createMessage(response.mid, query, response.cid)],
+              created_at: new Date().toISOString(),
+              updated_at: new Date().toISOString(),
             };
           } else {
             // 已存在的对话
-            messages.value[response.cid].messages.push(
+            conversations.value[response.cid].messages.push(
               createMessage(response.mid, query, response.parentId)
             );
             scrollHandler.value?.();
@@ -118,14 +116,16 @@ export const useChatStore = defineStore(
           if (currentMessage) {
             currentMessage.answer += response.content;
           }
+          conversations.value[response.cid].updated_at = new Date().toISOString();
         },
 
         [MessageType.ERROR]: () => {
           // 处理错误
         },
 
-        [MessageType.DONE]: () => {
+        [MessageType.DONE]: (response) => {
           // 处理完成
+          console.error("DONE", response);
         },
       };
 
@@ -143,7 +143,7 @@ export const useChatStore = defineStore(
           parentId: string;
         }[] = [];
         if (cid) {
-          messages.value[cid].messages.forEach((message: Message) => {
+          conversations.value[cid].messages.forEach((message: Message) => {
             messageParams.push({
               mid: message.mid,
               query: message.query,
@@ -157,6 +157,9 @@ export const useChatStore = defineStore(
           messages: messageParams,
           query,
         });
+        if (!reader) {
+          return;
+        }
         await processStreamResponse(reader, (response: ChatResponse) => {
           const handler = responseHandlers[response.type];
           handler(response, query);
@@ -172,7 +175,6 @@ export const useChatStore = defineStore(
 
     return {
       chatLoading,
-      messages,
       conversations,
       registerScrollHandler,
       chat,

@@ -16,7 +16,7 @@ const { chatLoading } = storeToRefs(chatStore);
 const conversationId = route.params.id as string;
 
 const shouldShowReferences = computed(() => {
-  const conversation = chatStore.messages[conversationId];
+  const conversation = chatStore.conversations[conversationId];
   const messages = conversation.messages as Message[];
 
   if (props.mid !== messages[messages.length - 1].mid) {

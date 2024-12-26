@@ -47,11 +47,12 @@ export interface Message {
 }
 
 export interface Conversation {
-  id: string;
+  cid: string;
+  title: string;
+  query: string;
+  messages: Message[];
   created_at: string;
   updated_at: string;
-  title: string | null;
-  user_id: string;
 }
 
 export interface ChatParams {

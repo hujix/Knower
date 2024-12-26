@@ -22,9 +22,9 @@ const isOpen = computed({
 });
 
 // 监听 chatLoading 变化，只更新未设置状态的消息
-watch(chatLoading, (value) => {
+watch(chatLoading, () => {
   if (!openStates.value.has(props.message.mid)) {
-    openStates.value.set(props.message.mid, value);
+    openStates.value.set(props.message.mid, false);
   }
 });
 
