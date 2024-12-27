@@ -50,8 +50,8 @@ onBeforeUnmount(() => {
   >
     <div class="flex items-center justify-between space-x-4">
       <h4 class="text-lg font-semibold flex items-center gap-2">
-        <Link class="size-5" />
-        来源（{{ results.length }}）
+        <Link class="size-4" />
+        来源
       </h4>
       <CollapsibleTrigger as-child>
         <Button variant="ghost" size="icon">
@@ -65,14 +65,14 @@ onBeforeUnmount(() => {
           <NuxtLink
             :to="result.link"
             target="_blank"
-            class="flex flex-col gap-2 justify-between rounded-md border p-2 cursor-pointer"
+            class="flex flex-col gap-2 justify-between hover:bg-muted rounded-md border p-2 cursor-pointer"
           >
             <span class="line-clamp-2 text-wrap"> {{ idx + 1 }}. {{ result.title }} </span>
 
             <div class="flex flex-row justify-between items-center">
               <div class="flex flex-row gap-2 items-center">
                 <img
-                  :src="`https://favicon.cccyun.cc/${result.link}`"
+                  :src="`https://favicon.cccyun.cc/${getDomain(result.link)}`"
                   alt="favicon"
                   class="size-4 rounded-md"
                 />
@@ -116,7 +116,7 @@ onBeforeUnmount(() => {
             <NuxtLink
               :to="result.link"
               target="_blank"
-              class="flex flex-col gap-2 justify-between rounded-md border p-2 cursor-pointer"
+              class="flex flex-col gap-2 justify-between hover:bg-muted rounded-md border p-2 cursor-pointer"
             >
               <span :href="result.link" class="line-clamp-2 text-wrap">
                 {{ idx + 5 }}. {{ result.title }}

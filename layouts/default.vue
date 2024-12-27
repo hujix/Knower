@@ -18,11 +18,9 @@ import {
 import { toast } from "vue-sonner";
 
 const colorMode = useColorMode();
-
 const localePath = useLocalePath();
 
 const user = useSupabaseUser();
-
 const chatStore = useChatStore();
 
 const conversations = computed(() =>
@@ -31,8 +29,8 @@ const conversations = computed(() =>
 
 onMounted(async () => {
   try {
-    const response = await $fetch("/api/v1/login");
-    console.error(response);
+    // const response = await $fetch("/api/v1/login");
+    // console.error(response);
   } catch (error: any) {
     toast.error(error.message);
   }
@@ -52,6 +50,7 @@ function toggleColorMode() {
             <SidebarMenuButton
               size="lg"
               class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+              @click="$router.push('/')"
             >
               <div
                 class="flex aspect-square size-8 items-center bg-muted justify-center rounded-lg text-sidebar-primary-foreground"
@@ -208,22 +207,20 @@ function toggleColorMode() {
       <SidebarRail />
     </Sidebar>
     <SidebarInset>
-      <ScrollArea class="h-screen">
-        <header
-          class="sticky top-0 z-10 flex h-12 w-full shrink-0 items-center justify-between gap-2 bg-background/50 px-2 backdrop-blur-lg transition-[width,height] ease-linear"
-        >
-          <Button size="icon" variant="ghost">
-            <SidebarTrigger class="size-4" />
-          </Button>
-          <Button size="icon" variant="ghost" @click="toggleColorMode">
-            <Sun v-if="colorMode.value === 'light'" class="size-4" />
-            <Moon v-else class="size-4" />
-          </Button>
-        </header>
-        <div class="flex-1">
-          <slot />
-        </div>
-      </ScrollArea>
+      <header
+        class="sticky top-0 z-10 flex h-12 w-full shrink-0 items-center justify-between gap-2 bg-background/50 px-2 backdrop-blur-lg transition-[width,height] ease-linear"
+      >
+        <Button size="icon" variant="ghost">
+          <SidebarTrigger class="size-4" />
+        </Button>
+        <Button size="icon" variant="ghost" @click="toggleColorMode">
+          <Sun v-if="colorMode.value === 'light'" class="size-4" />
+          <Moon v-else class="size-4" />
+        </Button>
+      </header>
+      <div class="flex-1">
+        <slot />
+      </div>
     </SidebarInset>
   </SidebarProvider>
 </template>

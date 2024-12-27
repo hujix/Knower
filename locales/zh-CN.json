@@ -9,7 +9,7 @@
       "greet": "这次是想要了解什么有意思的信息呢？",
       "search": {
         "placeholder": "请输入您想要了解的内容（回车发送，Shift+回车换行）",
-        "askPlaceholder": "追问"
+        "askPlaceholder": "对当前的回答进行追问"
       }
     },
     "sidebar": {

@@ -12,13 +12,17 @@ import { MessageType } from "~/types/chat.type";
 import generateId from "~/utils/generateId";
 
 // 将处理函数拆分为更小的函数
-async function handleSearch(queries: string[], urls: string[]): Promise<SearchResult[]> {
+async function handleSearch(
+  queries: string[],
+  urls: string[],
+  questions: string[]
+): Promise<SearchResult[]> {
   const config = useRuntimeConfig();
   try {
     const response = await $fetch<ApiResponse>("/api/v1/search", {
       baseURL: config.private.apiBaseUrl,
       method: "POST",
-      body: { urls, queries },
+      body: { urls, queries, questions },
     });
 
     if (response.code !== 200) {
@@ -53,13 +57,13 @@ export default defineEventHandler(async (event: H3Event) => {
   }
 
   // 验证用户登录状态
-  const user = await serverSupabaseUser(event).catch(() => null);
-  if (body.messages.length > 0 && !user) {
-    return {
-      code: 401,
-      message: "Login required for continued conversation",
-    };
-  }
+  // const user = await serverSupabaseUser(event).catch(() => null);
+  // if (body.messages.length > 0 && !user) {
+  //   return {
+  //     code: 401,
+  //     message: "Login required for continued conversation",
+  //   };
+  // }
 
   // 初始化会话信息
   const isNewConversation = !body.cid;
@@ -129,7 +133,11 @@ export default defineEventHandler(async (event: H3Event) => {
     let searchResultItems: SearchResult[] = [];
 
     if (checkResult.queries.length || checkResult.urls.length) {
-      searchResultItems = await handleSearch(checkResult.queries, checkResult.urls);
+      searchResultItems = await handleSearch(
+        checkResult.queries,
+        checkResult.urls,
+        checkResult.questions
+      );
       sendSSEMessage(writer, MessageType.SEARCH, {
         cid,
         mid,
