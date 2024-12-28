@@ -1,6 +1,7 @@
 <script setup lang="ts">
-const colorMode = useColorMode();
+import { Toaster } from "vue-sonner";
 
+const colorMode = useColorMode();
 const toasterTheme = computed(() => colorMode.value as "light" | "dark");
 
 const { t } = useI18n();
