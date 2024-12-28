@@ -49,7 +49,21 @@
     "password": "密码",
     "button": "登录/注册",
     "loginWithGoogle": "使用 Google 登录",
-    "loginWithGithub": "使用 Github 登录"
+    "loginWithGithub": "使用 Github 登录",
+    "toast": {
+      "invalidEmail": "邮箱格式错误",
+      "emptyEmailOrPassword": "邮箱或密码不能为空",
+      "invalidEmailOrPassword": "邮箱/密码错误或账号不存在",
+      "networkError": "网络错误，请检查网络后重试！",
+      "unknownError": "未知错误，请稍后重试或向我们反馈。",
+      "loginSuccess": "登录成功，正在跳转到主页...",
+      "alreadyLogin": "您已登录，正在跳转到主页..."
+    }
+  },
+  "profile": {
+    "upgrade": "升级到专业版",
+    "account": "个人中心",
+    "logout": "退出登录"
   },
   "toast": {
     "success": {

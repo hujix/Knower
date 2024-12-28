@@ -2,10 +2,8 @@
 import {
   AudioWaveform,
   BadgeCheck,
-  Bell,
   ChevronRight,
   ChevronsUpDown,
-  CreditCard,
   Ghost,
   History,
   LogOut,
@@ -15,7 +13,6 @@ import {
   Sun,
   User,
 } from "lucide-vue-next";
-import { toast } from "vue-sonner";
 
 const colorMode = useColorMode();
 const localePath = useLocalePath();
@@ -27,17 +24,18 @@ const conversations = computed(() =>
   Object.values(chatStore.conversations).sort((a, b) => b.updated_at.localeCompare(a.updated_at))
 );
 
-onMounted(async () => {
-  try {
-    // const response = await $fetch("/api/v1/login");
-    // console.error(response);
-  } catch (error: any) {
-    toast.error(error.message);
-  }
-});
-
 function toggleColorMode() {
   colorMode.preference = colorMode.value === "dark" ? "light" : "dark";
+}
+
+async function logout() {
+  const supabase = useSupabaseClient();
+  const { error } = await supabase.auth.signOut();
+  if (error) {
+    console.error(error);
+  }
+  chatStore.$reset();
+  navigateTo(localePath("/login"));
 }
 </script>
 
@@ -50,7 +48,7 @@ function toggleColorMode() {
             <SidebarMenuButton
               size="lg"
               class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
-              @click="$router.push('/')"
+              @click="$router.push(localePath('/'))"
             >
               <div
                 class="flex aspect-square size-8 items-center bg-muted justify-center rounded-lg text-sidebar-primary-foreground"
@@ -130,9 +128,9 @@ function toggleColorMode() {
                   class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
                 >
                   <Avatar class="h-8 w-8 rounded-lg">
-                    <AvatarImage :src="user.user_metadata.avatar || ''" :alt="user?.email" />
+                    <AvatarImage :src="user.user_metadata.avatar || ''" :alt="user!.email" />
                     <AvatarFallback class="rounded-lg">
-                      {{ user.user_metadata.display_name.slice(0, 2) || user.email?.slice(0, 2) }}
+                      {{ user.user_metadata.display_name?.slice(0, 2) || user.email?.slice(0, 2) }}
                     </AvatarFallback>
                   </Avatar>
                   <div class="grid flex-1 text-left text-sm leading-tight">
@@ -155,7 +153,9 @@ function toggleColorMode() {
                     <Avatar class="h-8 w-8 rounded-lg">
                       <AvatarImage :src="user.user_metadata.avatar || ''" :alt="user!.email" />
                       <AvatarFallback class="rounded-lg">
-                        {{ user.user_metadata.display_name.slice(0, 2) || user.email?.slice(0, 2) }}
+                        {{
+                          user.user_metadata.display_name?.slice(0, 2) || user.email?.slice(0, 2)
+                        }}
                       </AvatarFallback>
                     </Avatar>
                     <div class="grid flex-1 text-left text-sm leading-tight">
@@ -168,30 +168,22 @@ function toggleColorMode() {
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
-                  <DropdownMenuItem>
+                  <DropdownMenuItem class="text-primary cursor-pointer">
                     <Sparkles />
-                    Upgrade to Pro
+                    {{ $t("profile.upgrade") }}
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuGroup>
-                  <DropdownMenuItem>
+                  <DropdownMenuItem class="cursor-pointer">
                     <BadgeCheck />
-                    Account
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <CreditCard />
-                    Billing
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <Bell />
-                    Notifications
+                    {{ $t("profile.account") }}
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
+                <DropdownMenuItem class="text-red-500 cursor-pointer" @click="logout">
                   <LogOut />
-                  Log out
+                  {{ $t("profile.logout") }}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

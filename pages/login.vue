@@ -1,44 +1,72 @@
 <script setup lang="ts">
+import { LoaderCircle } from "lucide-vue-next";
 import { toast } from "vue-sonner";
 
 definePageMeta({
   layout: false,
 });
 
-const router = useRouter();
 const localePath = useLocalePath();
+const { t } = useI18n();
 
 const userEmail = ref("");
 const userPassword = ref("");
 
-const supabase = useSupabaseClient();
-const userStore = useUserStore();
+const isLoading = ref(false);
+
+const user = useSupabaseUser();
+
+onMounted(() => {
+  if (user.value) {
+    toast.success(t("login.toast.alreadyLogin"));
+    navigateTo(localePath("/login"));
+  }
+});
 
 async function loginWithEmail() {
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email: userEmail.value.trim(),
-    password: userPassword.value.trim(),
-  });
-  if (error) {
-    toast.error(error.message);
-  } else {
-    userStore.setUser(data.user);
-    router.push(localePath("/"));
+  isLoading.value = true;
+  try {
+    if (!userEmail.value.trim() || !userPassword.value.trim()) {
+      toast.error(t("login.toast.emptyEmailOrPassword"));
+      return;
+    }
+    if (!/^[\w.%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(userEmail.value.trim())) {
+      toast.error(t("login.toast.invalidEmail"));
+      return;
+    }
+    const { data, error } = await useCsrfFetch("/api/v1/auth/login", {
+      method: "POST",
+      body: {
+        provider: "password",
+        email: userEmail.value,
+        password: userPassword.value,
+      },
+    });
+    if (error.value) {
+      toast.error(t("login.toast.networkError"));
+      return;
+    }
+
+    if (data.value?.code === "invalid_credentials") {
+      toast.error(t("login.toast.invalidEmailOrPassword"));
+    } else if (data.value?.code === "account_required") {
+      toast.error(t("login.toast.emptyEmailOrPassword"));
+    } else if (data.value?.code === "invalid_email") {
+      toast.error(t("login.toast.invalidEmail"));
+    } else if (typeof data.value?.code === "string" && data.value.code.startsWith("user_")) {
+      toast.success(t("login.toast.loginSuccess"));
+      navigateTo(localePath("/login"));
+    } else {
+      toast.error(t("login.toast.unknownError"), {
+        action: {
+          // label: t("toast.error.unknown.action"),
+          // onClick: () => console.error(error),
+        },
+      });
+    }
+  } finally {
+    isLoading.value = false;
   }
-}
-
-async function loginWithGoogle() {
-  const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: "google",
-  });
-  console.error(data, error);
-}
-
-async function loginWithGithub() {
-  const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: "github",
-  });
-  console.error(data, error);
 }
 </script>
 
@@ -83,11 +111,12 @@ async function loginWithGithub() {
             </div>
             <Input id="password" v-model="userPassword" type="password" required />
           </div>
-          <Button type="submit" class="w-full" @click="loginWithEmail">
+          <Button type="submit" class="w-full" :disabled="isLoading" @click="loginWithEmail">
+            <LoaderCircle v-if="isLoading" class="size-4 mr-2 animate-spin" />
             {{ $t("login.title") }}
           </Button>
           <div class="flex flex-row gap-2">
-            <Button variant="outline" class="w-full" @click="loginWithGoogle">
+            <!-- <Button variant="outline" class="w-full" @click="loginWithGoogle">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 x="0px"
@@ -115,8 +144,8 @@ async function loginWithGithub() {
                 />
               </svg>
               {{ $t("login.loginWithGoogle") }}
-            </Button>
-            <Button variant="outline" class="w-full" @click="loginWithGithub">
+            </Button> -->
+            <Button variant="outline" class="w-full" :disabled="true">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 x="0px"
