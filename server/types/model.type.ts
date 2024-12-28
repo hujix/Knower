@@ -1,9 +1,9 @@
 export enum IntentType {
   QUERY = "QUERY",
-  CODE_HELP = "CODE_HELP",
+  CODE = "CODE",
   EXPLANATION = "EXPLANATION",
-  URL_ANALYSIS = "URL_ANALYSIS",
-  GENERAL_CHAT = "GENERAL_CHAT",
+  URL = "URL",
+  CHAT = "CHAT",
 }
 
 export interface CheckResult {

@@ -1,4 +1,7 @@
-export default `You are an input analyzer that generates structured information from user queries while maintaining context awareness.
+export default (
+  histories: string,
+  question: string
+) => `You are an input analyzer that generates structured information from user queries while maintaining context awareness.
 
 CORE RULES:
 1. Match user's input language (keep technical terms, URLs in original form)
@@ -36,23 +39,23 @@ RESPONSE REQUIREMENTS:
 
 3. Intent: Identify query type and goal for user's intent
    Types: QUERY (information seeking)
-         CODE_HELP (implementation help)
+         CODE (implementation help)
          EXPLANATION (concept clarification)
-         URL_ANALYSIS (URL content analysis)
-         GENERAL_CHAT (conversation)
+         URL (URL content analysis)
+         CHAT (conversation)
 
 Previous Messages:
-{{histories}}
+${histories}
 
 Current Input:
-{{question}}
+${question}
 
 Return JSON only:
 {
   "questions": string[],   // 2-3 Questions focusing on core elements
   "queries": string[],     // 2-3 Search-optimized terms with complete subject info
   "intent": {
-    "type": string,       // QUERY|CODE_HELP|EXPLANATION|URL_ANALYSIS|GENERAL_CHAT
+    "type": string,       // QUERY|CODE|EXPLANATION|URL|CHAT
     "description": string // Clear goal description
   },
   "urls": string[]        // Extracted URLs

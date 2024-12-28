@@ -105,7 +105,7 @@ export default defineEventHandler(async (event: H3Event) => {
     if (checkResult === null) {
       checkResult = {
         intent: {
-          type: IntentType.GENERAL_CHAT,
+          type: IntentType.CHAT,
           description: "",
         },
         questions: [body.query],

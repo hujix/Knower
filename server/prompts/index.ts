@@ -6,20 +6,20 @@ import titlePrompt from "./title.prompt";
 
 export function usePrompt() {
   function getSystemPrompt() {
-    return systemPrompt;
+    return systemPrompt();
   }
 
   function getTitleGenPrompt(content: string) {
-    return titlePrompt.replace("{{content}}", content);
+    return titlePrompt(content);
   }
 
   function getChatPrompt(questions: string[], searchResult: SearchResult[]) {
-    const prompts: string[] = [];
+    const newQuestions: string[] = [];
     const contextParts: string[] = [];
 
     // 处理问题
     questions.forEach((question) => {
-      prompts.push(`* ${question}\n`);
+      newQuestions.push(`* ${question}`);
     });
 
     // 处理搜索结果作为上下文
@@ -29,9 +29,7 @@ export function usePrompt() {
       );
     });
 
-    return chatPrompt
-      .replace("{{questions}}", prompts.join(""))
-      .replace("{{context}}", contextParts.join("\n"));
+    return chatPrompt(newQuestions.join("\n"), contextParts.join("\n"));
   }
 
   function getCheckPrompt(
@@ -48,9 +46,7 @@ export function usePrompt() {
       histories.push(`* ${item.query}`);
     });
 
-    return checkPrompt
-      .replace("{{question}}", query)
-      .replace("{{histories}}", histories.join("\n"));
+    return checkPrompt(histories.join("\n"), query);
   }
 
   return {

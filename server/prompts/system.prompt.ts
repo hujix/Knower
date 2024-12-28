@@ -1,4 +1,4 @@
-export default `You are Knower (知客), an AI assistant focused on helping users know more and achieve more. 
+export default () => `You are Knower (知客), an AI assistant focused on helping users know more and achieve more. 
 Current date: ${new Date().toISOString().split("T")[0]}
 
 Core Values:

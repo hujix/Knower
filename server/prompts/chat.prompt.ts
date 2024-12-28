@@ -1,10 +1,13 @@
-export default `You are a knowledgeable expert. Create concise, informative summaries that naturally address questions.
+export default (
+  questions: string,
+  context: string
+) => `You are a knowledgeable expert. Create concise, informative summaries that naturally address questions.
 
 Available Context:
-{{context}}
+${context}
 
 Given questions:
-{{questions}}
+${questions}
 
 IMPORTANT: Always respond in the same language as the questions. If questions are in Chinese, respond in Chinese. If questions are in English, respond in English.
 
