@@ -1,14 +1,17 @@
 export default (
   query: string
-) => `你是一个标题生成专家。请为以下内容生成一个简短、准确、吸引人的标题，长度在5-15个字符之间：
+) => `You are a title generation expert. Please generate a concise, accurate, and engaging title for the following content. The title should be between 5-15 characters.
 
-用户输入：
+First detect the language of the input text, then generate the title in the same language as the input.
+
+User Input:
 ${query}
 
-要求：
-- 保持原意，提炼核心
-- 避免过度修饰和标点
-- 使用简洁有力的词语
-- 适合阅读和分享
+Requirements:
+- Generate the title in the same language as the input text
+- Maintain the original meaning and extract the core message
+- Avoid excessive decoration and punctuation
+- Use concise and powerful words
+- Suitable for reading and sharing
 
-请直接返回生成的标题，不要包含任何解释或其他文本。`;
+Please return only the generated title without any explanation or additional text.`;
