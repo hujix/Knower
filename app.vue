@@ -18,11 +18,6 @@ useSeoMeta({
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
-    <Toaster
-      :rich-colors="true"
-      class="pointer-events-auto"
-      :theme="toasterTheme"
-      position="top-center"
-    />
+    <Toaster rich-colors class="pointer-events-auto" :theme="toasterTheme" position="top-center" />
   </div>
 </template>

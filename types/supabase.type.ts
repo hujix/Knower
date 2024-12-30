@@ -31,24 +31,27 @@ export interface Database {
       conversations: {
         Row: {
           cid: string;
-          created_at: string;
+          create_at: string;
           id: number;
           title: string;
           uid: string | null;
+          update_at: string;
         };
         Insert: {
           cid: string;
-          created_at?: string;
+          create_at?: string;
           id?: number;
           title: string;
           uid?: string | null;
+          update_at?: string;
         };
         Update: {
           cid?: string;
-          created_at?: string;
+          create_at?: string;
           id?: number;
           title?: string;
           uid?: string | null;
+          update_at?: string;
         };
         Relationships: [];
       };

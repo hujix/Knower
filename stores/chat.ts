@@ -13,8 +13,14 @@ export const useChatStore = defineStore(
     const conversations = ref<Record<string, Conversation>>({});
     const scrollHandler = ref<() => void>();
 
+    const { t } = useI18n();
     function registerScrollHandler(handler: () => void) {
       scrollHandler.value = handler;
+    }
+
+    function reset() {
+      conversations.value = {};
+      chatLoading.value = false;
     }
 
     // 辅助函数：获取当前消息
@@ -24,6 +30,30 @@ export const useChatStore = defineStore(
         return null;
       }
       return conversation.messages[conversation.messages.length - 1];
+    }
+
+    async function setConversations(
+      sourceConversations: {
+        cid: string;
+        title: string;
+        create_at: string;
+        update_at?: string;
+      }[]
+    ) {
+      if (sourceConversations.length === 0) {
+        conversations.value = {};
+        return;
+      }
+      conversations.value = {};
+      sourceConversations.forEach((item) => {
+        conversations.value[item.cid] = {
+          cid: item.cid,
+          title: item.title,
+          create_at: item.create_at,
+          update_at: item.update_at || new Date().toISOString(),
+          messages: [],
+        };
+      });
     }
 
     // 辅助函数：创建新消息
@@ -49,11 +79,10 @@ export const useChatStore = defineStore(
             // 新对话
             conversations.value[response.cid] = {
               cid: response.cid,
-              title: "新对话",
-              query,
+              title: t("search.step.newChat"),
               messages: [createMessage(response.mid, query, response.cid)],
-              created_at: new Date().toISOString(),
-              updated_at: new Date().toISOString(),
+              create_at: new Date().toISOString(),
+              update_at: new Date().toISOString(),
             };
           } else {
             // 已存在的对话
@@ -69,7 +98,7 @@ export const useChatStore = defineStore(
           if (currentMessage) {
             currentMessage.steps.push({
               type: MessageType.INTENT,
-              title: "用户意图",
+              title: t("search.step.intent"),
               content: JSON.parse(response.content).description,
             });
           }
@@ -80,7 +109,7 @@ export const useChatStore = defineStore(
           if (currentMessage) {
             currentMessage.steps.push({
               type: MessageType.QUERIES,
-              title: "外部搜索",
+              title: t("search.step.webSearch"),
               content: JSON.parse(response.content),
             });
           }
@@ -91,7 +120,7 @@ export const useChatStore = defineStore(
           if (currentMessage) {
             currentMessage.steps.push({
               type: MessageType.ANSWER,
-              title: "回答问题",
+              title: t("search.step.answer"),
               content: JSON.parse(response.content),
             });
           }
@@ -103,9 +132,11 @@ export const useChatStore = defineStore(
             const results = JSON.parse(response.content) as SearchResult[];
             currentMessage.steps.push({
               type: MessageType.SEARCH,
-              title: "外部搜索结果",
+              title: t("search.step.searchResultTitle"),
               content:
-                results.length > 0 ? `共搜索到 ${results.length} 条外部结果` : "未搜索到相关的结果",
+                results.length > 0 ?
+                    t("search.step.searchResult", { count: results.length }) :
+                    t("search.step.emptySearchResult"),
             });
             currentMessage.searchResults = results;
           }
@@ -169,7 +200,7 @@ export const useChatStore = defineStore(
           if (response.type === MessageType.CONNECT) {
             onCreateConversation?.(response.cid);
           }
-          conversations.value[response.cid].updated_at = new Date().toISOString();
+          conversations.value[response.cid].update_at = new Date().toISOString();
         });
       } catch (error) {
         console.error("Chat error:", error);
@@ -180,6 +211,8 @@ export const useChatStore = defineStore(
     return {
       chatLoading,
       conversations,
+      reset,
+      setConversations,
       registerScrollHandler,
       chat,
     };

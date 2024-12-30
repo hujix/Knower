@@ -1,8 +1,37 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { toast } from "vue-sonner";
+
+const chatStore = useChatStore();
+const { t } = useI18n();
+const router = useRouter();
+const localePath = useLocalePath();
+
+onMounted(async () => {
+  try {
+    const user = useSupabaseUser();
+    if (user.value) {
+      const { data, error } = await useCsrfFetch("/api/v1/search/conversation", {
+        method: "GET",
+      });
+      if (error.value) {
+        console.error(error.value);
+      }
+      if (data.value?.code === 200) {
+        await chatStore.setConversations(data.value?.data || []);
+      } else if (data.value?.code === 401) {
+        router.push(localePath("/login"));
+      } else {
+        toast.error(t("common.toast.networkError"));
+      }
+    }
+  } catch (error) {
+    console.error(error);
+  }
+});
+</script>
 
 <template>
   <div class="mx-auto mt-36 max-w-3xl">
-    <!-- 搜索区域 -->
     <div class="mb-8 text-center">
       <div class="flex flex-row items-center justify-center gap-2">
         <h1 class="mb-2 text-4xl font-bold">

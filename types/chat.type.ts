@@ -49,10 +49,10 @@ export interface Message {
 export interface Conversation {
   cid: string;
   title: string;
-  query: string;
+  // query: string;
   messages: Message[];
-  created_at: string;
-  updated_at: string;
+  create_at: string;
+  update_at: string;
 }
 
 export interface ChatParams {
