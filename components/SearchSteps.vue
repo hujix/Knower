@@ -43,10 +43,10 @@ onBeforeUnmount(() => {
         <Sparkles class="mr-1 size-4 text-primary" />
         <Transition name="fade" mode="out-in">
           <span v-if="chatLoading" class="text-muted-foreground transition-all duration-300">
-            {{ $t("search.analyze", { query: message.query }) }}
+            {{ $t("search.step.analyze", { query: message.query }) }}
           </span>
           <span v-else class="text-muted-foreground transition-all duration-300">
-            {{ $t("search.done") }}
+            {{ $t("search.step.done") }}
           </span>
         </Transition>
       </div>
@@ -91,10 +91,10 @@ onBeforeUnmount(() => {
                 </div>
                 <span v-else variant="secondary" class="text-xs bg-muted rounded-lg p-1">
                   <template v-if="step.type === MessageType.QUERIES">
-                    {{ $t("search.emptyQuery") }}
+                    {{ $t("search.step.emptyQuery") }}
                   </template>
                   <template v-else>
-                    {{ $t("search.emptyAnswer") }}
+                    {{ $t("search.step.emptyAnswer") }}
                   </template>
                 </span>
               </template>

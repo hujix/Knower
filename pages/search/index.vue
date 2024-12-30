@@ -1,10 +1,12 @@
 <script lang="ts" setup>
+import { GripVertical } from "lucide-vue-next";
 import { toast } from "vue-sonner";
 
 const route = useRoute();
 const router = useRouter();
 const query = route.query as { query: string; from?: string };
 
+const { t } = useI18n();
 const localPath = useLocalePath();
 
 const chatStore = useChatStore();
@@ -27,7 +29,7 @@ onMounted(async () => {
       });
     }
   } catch (error) {
-    toast.error("Search failed, please try again.");
+    toast.error(t("common.toast.searchError"));
     console.error(error);
     router.push({
       path: localPath("/"),
@@ -40,6 +42,7 @@ onMounted(async () => {
   <div class="flex h-full max-w-4xl flex-col px-4 md:mx-auto md:px-0">
     <!-- 问题 -->
     <div v-if="query.query" class="col-span-3 text-2xl font-bold">
+      <GripVertical class="mr-1 size-5 flex-none text-primary" />
       {{ query.query }}
     </div>
     <div class="flex flex-col gap-2">

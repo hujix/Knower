@@ -15,7 +15,7 @@ const { t } = useI18n();
 const localPath = useLocalePath();
 
 useSeoMeta({
-  title: `${chatStore.conversations[conversationId]?.title ?? "新对话"} - Knower`,
+  title: `${chatStore.conversations[conversationId]?.title ?? t("search.step.newChat")} - Knower`,
 });
 
 const messages = computed(() => {

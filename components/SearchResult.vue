@@ -51,7 +51,7 @@ onBeforeUnmount(() => {
     <div class="flex items-center justify-between space-x-4">
       <h4 class="text-lg font-semibold flex items-center gap-2">
         <Link class="size-4" />
-        来源
+        {{ $t("search.search.source") }}
       </h4>
       <CollapsibleTrigger as-child>
         <Button variant="ghost" size="icon">

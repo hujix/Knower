@@ -47,9 +47,7 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
 
     try {
       if (!query.value.trim()) {
-        toast.error(t("toast.error.empty.title"), {
-          description: t("toast.error.empty.description"),
-        });
+        toast.error(t("common.toast.inputEmpty"));
         chatLoading.value = false;
       }
       await chatStore.chat(conversationId ?? null, tmpQuery, (cid: string) => {
@@ -68,25 +66,23 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
     } catch (error) {
       query.value = tmpQuery;
       if (error instanceof TypeError) {
-        toast.error(t("toast.error.network.title"), {
-          description: t("toast.error.network.description"),
+        toast.error(t("common.toast.networkError"), {
           action: {
-            label: t("toast.error.network.action"),
-            onClick: () =>
-              handleSubmit(
-                new KeyboardEvent("keydown", {
-                  key: "Enter",
-                  shiftKey: false,
-                })
-              ),
+            // label: t("toast.error.network.action"),
+            // onClick: () =>
+            //   handleSubmit(
+            //     new KeyboardEvent("keydown", {
+            //       key: "Enter",
+            //       shiftKey: false,
+            //     })
+            //   ),
           },
         });
       } else {
-        toast.error(t("toast.error.unknown.title"), {
-          description: t("toast.error.unknown.description"),
+        toast.error(t("common.toast.unknownError"), {
           action: {
-            label: t("toast.error.unknown.action"),
-            onClick: () => console.error(error),
+            // label: t("toast.error.unknown.action"),
+            // onClick: () => console.error(error),
           },
         });
       }

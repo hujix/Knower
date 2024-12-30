@@ -31,15 +31,25 @@
     "blankAnswer": "很抱歉！暂时无法回答这个问题，请稍后再试。"
   },
   "search": {
-    "analyze": "分析问题：{query}",
-    "searching": "搜索中…",
-    "result": "搜索结果",
-    "noResult": "未找到相关结果",
-    "done": "分析完成",
-    "emptyQuery": "无需外部搜索",
-    "emptyAnswer": "无法进一步确认相关问题",
-    "emptySearch": "未搜索到相关的结果",
-    "searchResult": "搜索到 {count} 个结果。"
+    "step": {
+      "analyze": "分析问题：{query}",
+      "newChat": "新对话",
+      "intent": "用户意图",
+      "webSearch": "外部搜索",
+      "answer": "回答问题",
+
+      "emptyQuery": "无需外部搜索",
+      "emptyAnswer": "无法进一步确认相关问题",
+
+      "searchResultTitle": "搜索结果",
+      "searchResult": "搜索到 {count} 个相关信息",
+      "emptySearchResult": "未搜索到相关的结果",
+
+      "done": "分析完成"
+    },
+    "search": {
+      "source": "来源"
+    }
   },
   "login": {
     "title": "登录",
@@ -65,30 +75,12 @@
     "account": "个人中心",
     "logout": "退出登录"
   },
-  "toast": {
-    "success": {
-      "title": "搜索成功",
-      "description": "正在跳转到结果页面..."
-    },
-    "error": {
-      "base": {
-        "title": "搜索失败",
-        "description": "{action}失败，请稍后重试"
-      },
-      "empty": {
-        "title": "请输入搜索内容",
-        "description": "搜索内容不能为空"
-      },
-      "network": {
-        "title": "网络错误",
-        "description": "网络错误，请检查网络后重试！",
-        "action": "重试"
-      },
-      "unknown": {
-        "title": "未知错误",
-        "description": "发生了未知错误，请稍后重试或向我们反馈。",
-        "action": "反馈"
-      }
+  "common": {
+    "toast": {
+      "inputEmpty": "搜索内容不能为空",
+      "searchError": "搜索失败，请稍后重试！",
+      "networkError": "网络错误，请检查网络后重试！",
+      "unknownError": "未知错误，请稍后重试或向我们反馈。"
     }
   }
 }
