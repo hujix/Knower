@@ -5,7 +5,12 @@ import type { Database } from "~/types/supabase.type";
 import { serverSupabaseClient, serverSupabaseUser } from "#supabase/server";
 import { createLLMProvider } from "~/server/llm";
 import { usePrompt } from "~/server/prompts";
-import { type CheckResult, IntentType } from "~/server/types/model.type";
+import {
+  type CheckResult,
+  IntentType,
+  ResponseMode,
+  SituationType,
+} from "~/server/types/model.type";
 
 import formatMessages, { sendSSEMessage } from "~/server/utils/utils";
 import { MessageType } from "~/types/chat.type";
@@ -107,6 +112,10 @@ export default defineEventHandler(async (event: H3Event) => {
         intent: {
           type: IntentType.CHAT,
           description: "",
+          context: {
+            situation: SituationType.CASUAL,
+            mode: ResponseMode.STANDARD,
+          },
         },
         questions: [body.query],
         urls: [],
@@ -157,6 +166,7 @@ export default defineEventHandler(async (event: H3Event) => {
     const currentMessage = formatMessages(
       body.messages,
       checkResult.questions ?? [body.query],
+      checkResult.intent,
       searchResultItems
     );
     const response = llmProvider.chat(currentMessage);

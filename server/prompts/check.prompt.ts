@@ -20,7 +20,7 @@ CORE RULES:
    - Additional Info: Time/location/quantity/method details
    
 4. For URL-only input:
-   - Set type to URL_ANALYSIS
+   - Set type to URL
    - Extract complete URL
    - Set queries to empty array
 
@@ -38,11 +38,22 @@ RESPONSE REQUIREMENTS:
    - Return empty array for URL analysis tasks
 
 3. Intent: Identify query type and goal for user's intent
-   Types: QUERY (information seeking)
-         CODE (implementation help)
-         EXPLANATION (concept clarification)
-         URL (URL content analysis)
-         CHAT (conversation)
+   Types: 
+   - QUERY (information seeking)
+   - CODE (implementation help)
+   - EXPLANATION (concept clarification)
+   - URL (URL content analysis)
+   - CHAT (conversation)
+
+   Situation Types:
+   - PROFESSIONAL (technical details, professional terms)
+   - LEARNING (educational, explanatory content)
+   - CASUAL (conversational, easy to understand)
+
+   Response Modes:
+   - DETAILED (complete explanations with examples)
+   - STANDARD (core information with necessary context)
+   - CONCISE (key points and quick answers)
 
 Previous Messages:
 ${histories}
@@ -56,52 +67,11 @@ Return JSON only:
   "queries": string[],     // 2-3 Search-optimized terms with complete subject info
   "intent": {
     "type": string,       // QUERY|CODE|EXPLANATION|URL|CHAT
-    "description": string // Clear goal description
+    "description": string, // Clear goal description
+    "context": {
+      "situation": string,    // PROFESSIONAL|LEARNING|CASUAL
+      "mode": string         // DETAILED|STANDARD|CONCISE
+    }
   },
   "urls": string[]        // Extracted URLs
-}
-
-EXAMPLES:
-
-1. Context-Aware Market Query:
-Previous Messages:
-* 上证指数的股票趋势
-Current: 
-预测一下明天的趋势
-
-{
-  "questions": [
-    "上证指数明天可能出现的走势特点？",
-    "有哪些因素会影响上证指数明天的表现？"
-  ],
-  "queries": [
-    "上证指数 趋势 预测",
-    "上证指数 明天 走势",
-    "上证指数 分析"
-  ],
-  "intent": {
-    "type": "QUERY",
-    "description": "预测上证指数明天的市场走势"
-  },
-  "urls": []
-}
-
-2. URL Analysis:
-Current: "https://github.com/vercel/next.js/examples/with-typescript"
-
-{
-  "questions": [
-    "这个TypeScript示例项目的核心功能？",
-    "项目的技术架构特点？"
-  ],
-  "queries": [],
-  "intent": {
-    "type": "URL_ANALYSIS",
-    "description": "分析Next.js TypeScript示例项目"
-  },
-  "urls": [
-    "https://github.com/vercel/next.js/examples/with-typescript"
-  ]
-}
-
-Return only valid JSON.`;
+}`;

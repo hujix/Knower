@@ -66,25 +66,9 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
     } catch (error) {
       query.value = tmpQuery;
       if (error instanceof TypeError) {
-        toast.error(t("common.toast.networkError"), {
-          action: {
-            // label: t("toast.error.network.action"),
-            // onClick: () =>
-            //   handleSubmit(
-            //     new KeyboardEvent("keydown", {
-            //       key: "Enter",
-            //       shiftKey: false,
-            //     })
-            //   ),
-          },
-        });
+        toast.error(t("common.toast.networkError"));
       } else {
-        toast.error(t("common.toast.unknownError"), {
-          action: {
-            // label: t("toast.error.unknown.action"),
-            // onClick: () => console.error(error),
-          },
-        });
+        toast.error(t("common.toast.unknownError"));
       }
     } finally {
       chatLoading.value = false;

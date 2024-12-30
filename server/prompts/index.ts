@@ -1,3 +1,4 @@
+import type { Intent } from "../types/model.type";
 import type { SearchResult } from "~/types/chat.type";
 import chatPrompt from "./chat.prompt";
 import checkPrompt from "./check.prompt";
@@ -13,7 +14,7 @@ export function usePrompt() {
     return titlePrompt(content);
   }
 
-  function getChatPrompt(questions: string[], searchResult: SearchResult[]) {
+  function getChatPrompt(questions: string[], searchResult: SearchResult[], intent: Intent) {
     const newQuestions: string[] = [];
     const contextParts: string[] = [];
 
@@ -29,7 +30,7 @@ export function usePrompt() {
       );
     });
 
-    return chatPrompt(newQuestions.join("\n"), contextParts.join("\n"));
+    return chatPrompt(newQuestions.join("\n"), contextParts.join("\n"), intent);
   }
 
   function getCheckPrompt(

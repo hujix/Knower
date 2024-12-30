@@ -1,5 +1,6 @@
 import type { ChatMessage, ChatResponse, MessageType } from "@/types/chat.type";
 
+import type { Intent } from "../types/model.type";
 import type { SearchResult } from "~/types/chat.type";
 import { usePrompt } from "../prompts";
 
@@ -19,6 +20,7 @@ export default function formatMessages(
     parentId: string;
   }[],
   questions: string[],
+  intent: Intent,
   searchResult: SearchResult[]
 ): ChatMessage[] {
   const currentMessage: ChatMessage[] = [
@@ -40,7 +42,7 @@ export default function formatMessages(
   });
   currentMessage.push({
     role: "user",
-    content: getChatPrompt(questions, searchResult),
+    content: getChatPrompt(questions, searchResult, intent),
   });
   return currentMessage;
 }
