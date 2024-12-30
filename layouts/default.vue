@@ -17,11 +17,12 @@ import {
 const colorMode = useColorMode();
 const localePath = useLocalePath();
 
+const router = useRouter();
 const user = useSupabaseUser();
 const chatStore = useChatStore();
 
 const conversations = computed(() =>
-  Object.values(chatStore.conversations).sort((a, b) => b.updated_at.localeCompare(a.updated_at))
+  Object.values(chatStore.conversations).sort((a, b) => b.update_at.localeCompare(a.update_at))
 );
 
 function toggleColorMode() {
@@ -34,8 +35,8 @@ async function logout() {
   if (error) {
     console.error(error);
   }
-  chatStore.$reset();
-  navigateTo(localePath("/login"));
+  chatStore.reset();
+  router.replace(localePath("/login"));
 }
 </script>
 

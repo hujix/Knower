@@ -6,6 +6,7 @@ definePageMeta({
   layout: false,
 });
 
+const router = useRouter();
 const localePath = useLocalePath();
 const { t } = useI18n();
 
@@ -18,8 +19,9 @@ const user = useSupabaseUser();
 
 onMounted(() => {
   if (user.value) {
+    isLoading.value = true;
     toast.success(t("login.toast.alreadyLogin"));
-    navigateTo(localePath("/login"));
+    router.replace(localePath("/"));
   }
 });
 
@@ -55,7 +57,7 @@ async function loginWithEmail() {
       toast.error(t("login.toast.invalidEmail"));
     } else if (typeof data.value?.code === "string" && data.value.code.startsWith("user_")) {
       toast.success(t("login.toast.loginSuccess"));
-      navigateTo(localePath("/login"));
+      await router.replace(localePath("/"));
     } else {
       toast.error(t("login.toast.unknownError"), {
         action: {
