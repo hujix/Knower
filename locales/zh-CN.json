@@ -17,11 +17,21 @@
       "noHistory": "暂无历史记录",
       "setting": "设置"
     },
-    "profile": {
-      "subscribe": "订阅知客",
-      "billing": "账单",
-      "logout": "退出登录",
-      "login": "登录"
+    "setting": {
+      "title": "设置",
+      "system": {
+        "title": "系统设置",
+        "language": "语言",
+        "theme": "主题"
+      },
+      "profile": {
+        "title": "个人中心",
+        "subscribe": "订阅知客",
+        "billing": "账单",
+        "login": "登录",
+        "logout": "退出登录",
+        "upgrade": "升级到专业版"
+      }
     }
   },
   "chat": {
@@ -69,11 +79,6 @@
       "loginSuccess": "登录成功，正在跳转到主页...",
       "alreadyLogin": "您已登录，正在跳转到主页..."
     }
-  },
-  "profile": {
-    "upgrade": "升级到专业版",
-    "account": "个人中心",
-    "logout": "退出登录"
   },
   "common": {
     "toast": {
