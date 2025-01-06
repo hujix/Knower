@@ -1,15 +1,11 @@
 <script setup lang="ts">
 import {
   AudioWaveform,
-  BadgeCheck,
   ChevronRight,
-  ChevronsUpDown,
   Ghost,
   History,
-  LogOut,
   Moon,
   Settings2,
-  Sparkles,
   Sun,
   User,
 } from "lucide-vue-next";
@@ -17,7 +13,6 @@ import {
 const colorMode = useColorMode();
 const localePath = useLocalePath();
 
-const router = useRouter();
 const user = useSupabaseUser();
 const chatStore = useChatStore();
 
@@ -29,19 +24,19 @@ function toggleColorMode() {
   colorMode.preference = colorMode.value === "dark" ? "light" : "dark";
 }
 
-async function logout() {
-  const supabase = useSupabaseClient();
-  const { error } = await supabase.auth.signOut();
-  if (error) {
-    console.error(error);
-  }
-  chatStore.reset();
-  router.replace(localePath("/login"));
-}
+// async function logout() {
+//   const supabase = useSupabaseClient();
+//   const { error } = await supabase.auth.signOut();
+//   if (error) {
+//     console.error(error);
+//   }
+//   chatStore.reset();
+//   router.replace(localePath("/login"));
+// }
 </script>
 
 <template>
-  <SidebarProvider :default-open="false">
+  <SidebarProvider :default-open="true">
     <Sidebar collapsible="icon">
       <SidebarHeader>
         <SidebarMenu>
@@ -80,7 +75,7 @@ async function logout() {
                 </CollapsibleTrigger>
                 <CollapsibleContent>
                   <SidebarMenuSub>
-                    <ScrollArea class="max-h-52" :class="{ 'h-44': conversations.length > 5 }">
+                    <ScrollArea :class="{ 'h-52': conversations.length > 5 }">
                       <template v-if="conversations.length > 0">
                         <SidebarMenuSubItem
                           v-for="conversation in conversations"
@@ -122,76 +117,28 @@ async function logout() {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <DropdownMenu v-if="user">
-              <DropdownMenuTrigger as-child>
-                <SidebarMenuButton
-                  size="lg"
-                  class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
-                >
-                  <Avatar class="h-8 w-8 rounded-lg">
-                    <AvatarImage :src="user.user_metadata.avatar || ''" :alt="user!.email" />
-                    <AvatarFallback class="rounded-lg">
-                      {{ user.user_metadata.display_name?.slice(0, 2) || user.email?.slice(0, 2) }}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div class="grid flex-1 text-left text-sm leading-tight">
-                    <span class="truncate font-semibold">
-                      {{ user.user_metadata.display_name }}
-                    </span>
-                    <span class="truncate text-xs">{{ user.email }}</span>
-                  </div>
-                  <ChevronsUpDown class="ml-auto size-4" />
-                </SidebarMenuButton>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                class="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
-                side="bottom"
-                align="end"
-                :side-offset="4"
-              >
-                <DropdownMenuLabel class="p-0 font-normal">
-                  <div class="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                    <Avatar class="h-8 w-8 rounded-lg">
-                      <AvatarImage :src="user.user_metadata.avatar || ''" :alt="user!.email" />
-                      <AvatarFallback class="rounded-lg">
-                        {{
-                          user.user_metadata.display_name?.slice(0, 2) || user.email?.slice(0, 2)
-                        }}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div class="grid flex-1 text-left text-sm leading-tight">
-                      <span class="truncate font-semibold">
-                        {{ user.user_metadata.display_name }}
-                      </span>
-                      <span class="truncate text-xs">{{ user.email }}</span>
-                    </div>
-                  </div>
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuGroup>
-                  <DropdownMenuItem class="text-primary cursor-pointer">
-                    <Sparkles />
-                    {{ $t("profile.upgrade") }}
-                  </DropdownMenuItem>
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-                <DropdownMenuGroup>
-                  <DropdownMenuItem class="cursor-pointer">
-                    <BadgeCheck />
-                    {{ $t("profile.account") }}
-                  </DropdownMenuItem>
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem class="text-red-500 cursor-pointer" @click="logout">
-                  <LogOut />
-                  {{ $t("profile.logout") }}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <SidebarMenuButton v-else as-child :tooltip="$t('layout.profile.login')">
+            <SidebarMenuButton
+              v-if="user"
+              size="lg"
+              class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+            >
+              <Avatar class="h-8 w-8 rounded-lg">
+                <AvatarImage :src="user.user_metadata.avatar || ''" :alt="user!.email" />
+                <AvatarFallback class="rounded-lg">
+                  {{ user.user_metadata.display_name?.slice(0, 2) || user.email?.slice(0, 2) }}
+                </AvatarFallback>
+              </Avatar>
+              <div class="grid flex-1 text-left text-sm leading-tight">
+                <span class="truncate font-semibold">
+                  {{ user.user_metadata.display_name }}
+                </span>
+                <span class="truncate text-xs">{{ user.email }}</span>
+              </div>
+            </SidebarMenuButton>
+            <SidebarMenuButton v-else as-child :tooltip="$t('layout.setting.profile.login')">
               <a :href="localePath('/login')">
                 <User class="size-4" />
-                <span>{{ $t("layout.profile.login") }}</span>
+                <span>{{ $t("layout.setting.profile.login") }}</span>
               </a>
             </SidebarMenuButton>
           </SidebarMenuItem>

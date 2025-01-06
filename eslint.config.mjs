@@ -19,7 +19,7 @@ export default withNuxt(
       "public/**",
       ".nuxt/**",
       "pnpm-lock.yaml",
-      "components/ui/**",
+      // "components/ui/**",
     ],
     plugins: {
       "@stylistic": stylistic,
