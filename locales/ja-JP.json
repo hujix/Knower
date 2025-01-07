@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "title": "Knower",
+    "description": "もっと知って、もっと成し遂げよう。"
+  },
+  "layout": {
+    "home": {
+      "hello": "こんにちは、親愛なるKnower！",
+      "greet": "今日はどんな面白い情報を知りたいですか？",
+      "search": {
+        "placeholder": "知りたい情報を入力してください（Enterキーで送信、Shift+Enterで改行）",
+        "askPlaceholder": "現在の回答に追問する"
+      }
+    },
+    "sidebar": {
+      "history": "履歴",
+      "noHistory": "履歴はありません",
+      "setting": "設定"
+    },
+    "setting": {
+      "title": "設定",
+      "system": {
+        "title": "システム設定",
+        "language": "言語",
+        "theme": "テーマ"
+      },
+      "profile": {
+        "title": "プロフィール",
+        "subscribe": "Knowerを購読",
+        "billing": "請求書",
+        "login": "ログイン",
+        "logout": "ログアウト",
+        "upgrade": "プロ版にアップグレード"
+      }
+    }
+  },
+  "chat": {
+    "input": {
+      "placeholder": "質問を入力してください..."
+    },
+    "blankAnswer": "申し訳ありません！現在この質問にはお答えできません。後で再試行してください。"
+  },
+  "search": {
+    "step": {
+      "analyze": "質問を分析中：{query}",
+      "newChat": "新しい会話",
+      "intent": "ユーザーの意図",
+      "webSearch": "外部検索",
+      "answer": "質問に回答",
+
+      "emptyQuery": "外部検索は不要です",
+      "emptyAnswer": "関連する質問を確認できません",
+
+      "searchResultTitle": "検索結果",
+      "searchResult": "{count} 件の関連情報が見つかりました",
+      "emptySearchResult": "関連する結果は見つかりませんでした",
+
+      "done": "分析完了"
+    },
+    "search": {
+      "source": "ソース"
+    }
+  },
+  "login": {
+    "title": "ログイン",
+    "description": "アカウントにログインするために、メールアドレスを入力してください",
+    "forgotPassword": "パスワードを忘れた場合",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "button": "ログイン/登録",
+    "loginWithGoogle": "Googleでログイン",
+    "loginWithGithub": "Githubでログイン",
+    "toast": {
+      "invalidEmail": "無効なメール形式",
+      "emptyEmailOrPassword": "メールアドレスまたはパスワードは空にできません",
+      "invalidEmailOrPassword": "メールアドレス/パスワードが間違っているか、アカウントが存在しません",
+      "networkError": "ネットワークエラーです。ネットワーク接続を確認して再試行してください。",
+      "unknownError": "不明なエラーです。後でもう一度試すか、フィードバックをお願いします。",
+      "loginSuccess": "ログインに成功しました。ホームページにリダイレクトしています...",
+      "alreadyLogin": "すでにログインしています。ホームページにリダイレクトしています..."
+    }
+  },
+  "common": {
+    "toast": {
+      "inputEmpty": "検索内容を入力してください",
+      "searchError": "検索に失敗しました。後で再試行してください！",
+      "networkError": "ネットワークエラーです。ネットワーク接続を確認して再試行してください！",
+      "unknownError": "不明なエラーです。後でもう一度試すか、フィードバックをお願いします。"
+    }
+  }
+}

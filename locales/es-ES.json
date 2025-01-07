@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "title": "Knower",
+    "description": "Saber más, lograr más."
+  },
+  "layout": {
+    "home": {
+      "hello": "¡Hola, querido Knower!",
+      "greet": "¿Qué información interesante te gustaría aprender hoy?",
+      "search": {
+        "placeholder": "Ingresa la información que deseas conocer (presiona Enter para enviar, Shift+Enter para un salto de línea)",
+        "askPlaceholder": "Haz una pregunta adicional sobre la respuesta actual"
+      }
+    },
+    "sidebar": {
+      "history": "Historial",
+      "noHistory": "No hay registros de historial",
+      "setting": "Configuración"
+    },
+    "setting": {
+      "title": "Configuración",
+      "system": {
+        "title": "Configuración del sistema",
+        "language": "Idioma",
+        "theme": "Tema"
+      },
+      "profile": {
+        "title": "Centro de perfil",
+        "subscribe": "Suscribirse a Knower",
+        "billing": "Facturación",
+        "login": "Iniciar sesión",
+        "logout": "Cerrar sesión",
+        "upgrade": "Actualizar a la versión Pro"
+      }
+    }
+  },
+  "chat": {
+    "input": {
+      "placeholder": "Ingresa tu pregunta..."
+    },
+    "blankAnswer": "¡Lo siento! No podemos responder a esta pregunta por el momento, por favor inténtalo más tarde."
+  },
+  "search": {
+    "step": {
+      "analyze": "Analizando pregunta: {query}",
+      "newChat": "Nueva conversación",
+      "intent": "Intención del usuario",
+      "webSearch": "Búsqueda externa",
+      "answer": "Responder la pregunta",
+
+      "emptyQuery": "No se necesita búsqueda externa",
+      "emptyAnswer": "No se puede confirmar preguntas relacionadas",
+
+      "searchResultTitle": "Resultados de búsqueda",
+      "searchResult": "Se encontraron {count} información relacionada",
+      "emptySearchResult": "No se encontraron resultados relacionados",
+
+      "done": "Análisis completo"
+    },
+    "search": {
+      "source": "Fuente"
+    }
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "description": "Ingresa tu dirección de correo electrónico para acceder a tu cuenta",
+    "forgotPassword": "¿Olvidaste tu contraseña?",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "button": "Iniciar sesión/Registrarse",
+    "loginWithGoogle": "Iniciar sesión con Google",
+    "loginWithGithub": "Iniciar sesión con Github",
+    "toast": {
+      "invalidEmail": "Formato de correo electrónico inválido",
+      "emptyEmailOrPassword": "El correo electrónico o la contraseña no pueden estar vacíos",
+      "invalidEmailOrPassword": "Correo electrónico/contraseña incorrectos o cuenta inexistente",
+      "networkError": "Error de red, por favor revisa tu conexión y vuelve a intentarlo.",
+      "unknownError": "Error desconocido, por favor intenta nuevamente más tarde o danos tu feedback.",
+      "loginSuccess": "Inicio de sesión exitoso, redirigiendo a la página de inicio...",
+      "alreadyLogin": "Ya estás conectado, redirigiendo a la página de inicio..."
+    }
+  },
+  "common": {
+    "toast": {
+      "inputEmpty": "El contenido de búsqueda no puede estar vacío",
+      "searchError": "La búsqueda falló, por favor inténtalo más tarde.",
+      "networkError": "Error de red, por favor revisa tu conexión y vuelve a intentarlo.",
+      "unknownError": "Error desconocido, por favor intenta nuevamente más tarde o danos tu feedback."
+    }
+  }
+}

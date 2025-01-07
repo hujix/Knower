@@ -93,11 +93,26 @@ export default defineNuxtConfig({
         name: "简体中文",
         file: "zh-CN.json",
       },
-      // {
-      //   code: "en",
-      //   name: "English",
-      //   file: "en-US.json",
-      // },
+      {
+        code: "en",
+        name: "English",
+        file: "en-US.json",
+      },
+      {
+        code: "ja",
+        name: "日本語",
+        file: "ja-JP.json",
+      },
+      {
+        code: "ko",
+        name: "한국어",
+        file: "ko-KR.json",
+      },
+      {
+        code: "es",
+        name: "Español",
+        file: "es-ES.json",
+      },
     ],
   },
   security: {

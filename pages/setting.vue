@@ -4,7 +4,7 @@ import { Monitor, Moon, Sun } from "lucide-vue-next";
 const { locale, locales } = useI18n();
 
 const colorMode = useColorMode();
-const localePath = useLocalePath();
+const { setLocale } = useI18n();
 
 const themes = reactive([
   {
@@ -28,7 +28,7 @@ const themes = reactive([
       {{ $t("layout.setting.title") }}
     </h2>
     <Tabs default-value="system" class="flex flex-row gap-10">
-      <TabsList class="grid w-28 grid-cols-1 h-fit">
+      <TabsList class="grid w-40 grid-cols-1 h-fit">
         <TabsTrigger value="system">
           {{ $t("layout.setting.system.title") }}
         </TabsTrigger>
@@ -41,13 +41,18 @@ const themes = reactive([
           <h3 class="text-lg font-bold">
             {{ $t("layout.setting.system.language") }}
           </h3>
-          <ToggleGroup type="single" variant="outline" class="justify-start" :default-value="locale">
+          <ToggleGroup
+            type="single"
+            variant="outline"
+            class="justify-start"
+            :default-value="locale"
+          >
             <ToggleGroupItem
               v-for="loc in locales"
               :key="loc.code"
               :disabled="loc.code === locale"
               :value="loc.code"
-              @click="$router.replace(localePath(`/${loc.code}/setting`))"
+              @click="setLocale(loc.code)"
             >
               {{ loc.name ?? loc.code }}
             </ToggleGroupItem>

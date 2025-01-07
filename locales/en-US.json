@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "title": "Knower",
+    "description": "Know more, achieve more."
+  },
+  "layout": {
+    "home": {
+      "hello": "Hello, dear Knower!",
+      "greet": "What interesting information would you like to explore today?",
+      "search": {
+        "placeholder": "Enter the information you'd like to learn (press Enter to submit, Shift+Enter for a new line)",
+        "askPlaceholder": "Ask a follow-up question"
+      }
+    },
+    "sidebar": {
+      "history": "History",
+      "noHistory": "No history records",
+      "setting": "Settings"
+    },
+    "setting": {
+      "title": "Settings",
+      "system": {
+        "title": "System Settings",
+        "language": "Language",
+        "theme": "Theme"
+      },
+      "profile": {
+        "title": "Profile Center",
+        "subscribe": "Subscribe to Knower",
+        "billing": "Billing",
+        "login": "Login",
+        "logout": "Logout",
+        "upgrade": "Upgrade to Pro"
+      }
+    }
+  },
+  "chat": {
+    "input": {
+      "placeholder": "Enter your question..."
+    },
+    "blankAnswer": "Sorry! We cannot answer this question at the moment, please try again later."
+  },
+  "search": {
+    "step": {
+      "analyze": "Analyzing question: {query}",
+      "newChat": "New conversation",
+      "intent": "User intent",
+      "webSearch": "External search",
+      "answer": "Answer the question",
+
+      "emptyQuery": "No external search needed",
+      "emptyAnswer": "Cannot confirm related questions",
+
+      "searchResultTitle": "Search Results",
+      "searchResult": "{count} related information found",
+      "emptySearchResult": "No related results found",
+
+      "done": "Analysis complete"
+    },
+    "search": {
+      "source": "Source"
+    }
+  },
+  "login": {
+    "title": "Login",
+    "description": "Please enter your email address to log into your account",
+    "forgotPassword": "Forgot password?",
+    "email": "Email",
+    "password": "Password",
+    "button": "Login/Register",
+    "loginWithGoogle": "Login with Google",
+    "loginWithGithub": "Login with Github",
+    "toast": {
+      "invalidEmail": "Invalid email format",
+      "emptyEmailOrPassword": "Email or password cannot be empty",
+      "invalidEmailOrPassword": "Incorrect email/password or account does not exist",
+      "networkError": "Network error, please check your connection and try again!",
+      "unknownError": "Unknown error, please try again later or report to us.",
+      "loginSuccess": "Login successful, redirecting to the homepage...",
+      "alreadyLogin": "You are already logged in, redirecting to the homepage..."
+    }
+  },
+  "common": {
+    "toast": {
+      "inputEmpty": "Search content cannot be empty",
+      "searchError": "Search failed, please try again later!",
+      "networkError": "Network error, please check your connection and try again!",
+      "unknownError": "Unknown error, please try again later or report to us."
+    }
+  }
+}
