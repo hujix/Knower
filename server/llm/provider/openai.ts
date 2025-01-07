@@ -40,12 +40,17 @@ export class OpenAIProvider extends LLMProvider {
 
   async generate(prompt: string): Promise<GenerateResult> {
     this.client.apiKey = this.keyManager.getRandomKey(this.config.apiKeys || []);
-    const completion = await this.client.completions.create({
-      model: this.config.generateModel,
-      prompt,
-      temperature: this.config.temperature,
-      max_tokens: this.config.maxTokens,
-    });
+    const completion = await this.client.completions.create(
+      {
+        model: this.config.generateModel,
+        prompt,
+        temperature: this.config.temperature,
+        max_tokens: this.config.maxTokens,
+      },
+      {
+        signal: this.abortController?.signal,
+      }
+    );
     console.error("completion", completion);
     return {
       model: completion.model,
@@ -57,13 +62,18 @@ export class OpenAIProvider extends LLMProvider {
 
   async *chat(messages: ChatMessage[]): AsyncGenerator<ChatResult, void, unknown> {
     this.client.apiKey = this.keyManager.getRandomKey(this.config.apiKeys || []);
-    const completion = await this.client.chat.completions.create({
-      model: this.config.chatModel,
-      messages,
-      stream: true,
-      temperature: this.config.temperature,
-      max_tokens: this.config.maxTokens,
-    });
+    const completion = await this.client.chat.completions.create(
+      {
+        model: this.config.chatModel,
+        messages,
+        stream: true,
+        temperature: this.config.temperature,
+        max_tokens: this.config.maxTokens,
+      },
+      {
+        signal: this.abortController?.signal,
+      }
+    );
 
     for await (const chunk of completion) {
       yield {

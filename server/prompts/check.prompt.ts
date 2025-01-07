@@ -2,6 +2,7 @@ export default (
   histories: string,
   question: string
 ) => `You are an input analyzer that generates structured information from user queries while maintaining context awareness.
+Current date: ${new Date().toISOString().split("T")[0]}
 
 CORE RULES:
 1. Match user's input language (keep technical terms, URLs in original form)

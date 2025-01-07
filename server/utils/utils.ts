@@ -1,4 +1,4 @@
-import type { ChatMessage, ChatResponse, MessageType } from "@/types/chat.type";
+import type { ApiResponse, ChatMessage, ChatResponse, MessageType } from "@/types/chat.type";
 
 import type { Intent } from "../types/model.type";
 import type { SearchResult } from "~/types/chat.type";
@@ -78,4 +78,39 @@ export function sendSSEMessage(
     created_at: data.created_at || new Date().toISOString(),
   };
   writer.write(`data: ${JSON.stringify(message)}\n\n`);
+}
+
+// 将处理函数拆分为更小的函数
+export async function handleSearch(
+  queries: string[],
+  urls: string[],
+  questions: string[]
+): Promise<SearchResult[]> {
+  const config = useRuntimeConfig();
+  try {
+    const response = await $fetch<ApiResponse>("/api/v1/search", {
+      baseURL: config.private.apiBaseUrl,
+      method: "POST",
+      body: { urls, queries, questions },
+    });
+
+    if (response.code !== 200) {
+      console.error(`Search error: ${JSON.stringify(response)}`);
+      return [];
+    }
+    return response.data;
+  } catch (error) {
+    console.error("Search error:", error);
+    return [];
+  }
+}
+
+export async function handleTitleGeneration(llmProvider: any, query: string) {
+  const { getTitleGenPrompt } = usePrompt();
+  try {
+    const titleGenResponse = await llmProvider.generate(getTitleGenPrompt(query));
+    return titleGenResponse.content;
+  } catch (error) {
+    console.error("Error generating title:", error);
+  }
 }

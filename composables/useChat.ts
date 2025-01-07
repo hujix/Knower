@@ -1,7 +1,9 @@
 import type { ChatParams, ChatResponse } from "~/types/chat.type";
 
+import { toast } from "vue-sonner";
+
 export function useChat() {
-  const sendChatMessage = async (params: ChatParams) => {
+  const sendChatMessage = async (params: ChatParams, signal?: AbortSignal) => {
     try {
       const { csrf, headerName } = useCsrf();
       const response = await fetch("/api/v1/search/completions", {
@@ -11,10 +13,16 @@ export function useChat() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(params),
+        signal,
       });
 
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        if (response.status === 401) {
+          toast.error("Please login to continue");
+        } else {
+          toast.error("Something went wrong");
+        }
+        return;
       }
 
       return response.body?.getReader();

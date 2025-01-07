@@ -1,4 +1,10 @@
-import type { ChatResponse, Conversation, Message, SearchResult } from "~/types/chat.type";
+import type {
+  ChatParams,
+  ChatResponse,
+  Conversation,
+  Message,
+  SearchResult,
+} from "~/types/chat.type";
 import { defineStore } from "pinia";
 import { parse, stringify } from "zipson";
 import { useChat } from "~/composables/useChat";
@@ -12,6 +18,7 @@ export const useChatStore = defineStore(
     const chatLoading = ref(false);
     const conversations = ref<Record<string, Conversation>>({});
     const scrollHandler = ref<() => void>();
+    const abortController = ref<AbortController | null>(null);
 
     const { t } = useI18n();
     function registerScrollHandler(handler: () => void) {
@@ -163,48 +170,64 @@ export const useChatStore = defineStore(
         },
       };
 
+    function abortChat() {
+      console.error("abortChat");
+      if (abortController.value) {
+        abortController.value.abort();
+        abortController.value = null;
+        chatLoading.value = false;
+      }
+    }
+
     async function chat(
       cid: string | null,
       query: string,
       onCreateConversation?: (cid: string) => void
     ) {
       console.error("chat", cid, query);
+      chatLoading.value = true;
+
+      abortController.value = new AbortController();
       try {
-        const messageParams: {
-          mid: string;
-          query: string;
-          answer: string;
-          parentId: string;
-        }[] = [];
-        if (cid) {
-          conversations.value[cid].messages.forEach((message: Message) => {
-            messageParams.push({
+        const messageParams = cid ?
+            conversations.value[cid].messages.map(message => ({
               mid: message.mid,
               query: message.query,
               answer: message.answer,
               parentId: message.parentId,
-            });
-          });
-        }
-        const reader = await sendChatMessage({
-          cid,
-          messages: messageParams,
-          query,
-        });
-        if (!reader) {
-          return;
-        }
-        await processStreamResponse(reader, (response: ChatResponse) => {
+            })) :
+            [];
+
+        console.error("messageParams", messageParams);
+
+        const response = await sendChatMessage(
+          {
+            cid,
+            messages: messageParams,
+            query,
+          } as ChatParams,
+          abortController.value.signal
+        );
+
+        await processStreamResponse(response, (response: ChatResponse) => {
           const handler = responseHandlers[response.type];
           handler(response, query);
           if (response.type === MessageType.CONNECT) {
             onCreateConversation?.(response.cid);
           }
-          conversations.value[response.cid].update_at = new Date().toISOString();
+          if (cid) {
+            conversations.value[cid].update_at = new Date().toISOString();
+          }
         });
-      } catch (error) {
-        console.error("Chat error:", error);
-        throw error;
+      } catch (error: any) {
+        if (error.name === "AbortError") {
+          console.error("Chat aborted");
+        } else {
+          console.error("Chat error:", error);
+        }
+      } finally {
+        chatLoading.value = false;
+        abortController.value = null;
       }
     }
 
@@ -213,8 +236,9 @@ export const useChatStore = defineStore(
       conversations,
       reset,
       setConversations,
-      registerScrollHandler,
       chat,
+      abortChat,
+      registerScrollHandler,
     };
   },
   {

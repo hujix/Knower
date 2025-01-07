@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { HTMLAttributes } from "vue";
 import { cn } from "@/lib/utils";
-import { ArrowRight, ImageUp, Loader2 } from "lucide-vue-next";
+import { ArrowRight, ImageUp, Loader2, Squircle } from "lucide-vue-next";
 import { toast } from "vue-sonner";
 import { useChatStore } from "~/stores/chat";
 
@@ -131,13 +131,13 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
 
         <Button
           size="icon"
-          :variant="query.trim().length > 0 ? 'default' : 'outline'"
+          :variant="chatLoading ? 'destructive' : query.trim().length > 0 ? 'default' : 'outline'"
           class="rounded-xl"
-          :disabled="chatLoading || query.trim().length === 0"
-          @click="handleSubmit"
+          :disabled="query.trim().length === 0"
+          @click="chatLoading ? chatStore.abortChat() : handleSubmit"
         >
           <ArrowRight v-if="!chatLoading" class="size-5" />
-          <Loader2 v-else class="size-5 animate-spin" />
+          <Squircle v-else class="size-5" />
         </Button>
       </div>
     </template>

@@ -1,5 +1,5 @@
 import type { H3Event } from "h3";
-import type { ApiResponse, ChatParams, SearchResult } from "~/types/chat.type";
+import type { ChatParams, SearchResult } from "~/types/chat.type";
 import type { Database } from "~/types/supabase.type";
 
 import { serverSupabaseClient, serverSupabaseUser } from "#supabase/server";
@@ -12,44 +12,13 @@ import {
   SituationType,
 } from "~/server/types/model.type";
 
-import formatMessages, { sendSSEMessage } from "~/server/utils/utils";
+import formatMessages, {
+  handleSearch,
+  handleTitleGeneration,
+  sendSSEMessage,
+} from "~/server/utils/utils";
 import { MessageType } from "~/types/chat.type";
 import generateId from "~/utils/generateId";
-
-// 将处理函数拆分为更小的函数
-async function handleSearch(
-  queries: string[],
-  urls: string[],
-  questions: string[]
-): Promise<SearchResult[]> {
-  const config = useRuntimeConfig();
-  try {
-    const response = await $fetch<ApiResponse>("/api/v1/search", {
-      baseURL: config.private.apiBaseUrl,
-      method: "POST",
-      body: { urls, queries, questions },
-    });
-
-    if (response.code !== 200) {
-      console.error(`Search error: ${JSON.stringify(response)}`);
-      return [];
-    }
-    return response.data;
-  } catch (error) {
-    console.error("Search error:", error);
-    return [];
-  }
-}
-
-async function handleTitleGeneration(llmProvider: any, query: string) {
-  const { getTitleGenPrompt } = usePrompt();
-  try {
-    const titleGenResponse = await llmProvider.generate(getTitleGenPrompt(query));
-    return titleGenResponse.content;
-  } catch (error) {
-    console.error("Error generating title:", error);
-  }
-}
 
 export default defineEventHandler(async (event: H3Event) => {
   const body: ChatParams = await readBody<ChatParams>(event);
@@ -86,6 +55,11 @@ export default defineEventHandler(async (event: H3Event) => {
   const writer = event.node.res;
   const llmProvider = createLLMProvider();
   const { getCheckPrompt } = usePrompt();
+
+  // 监听客户端断开连接
+  event.node.req.on("close", () => {
+    llmProvider.abort();
+  });
 
   // 发送连接消息
   sendSSEMessage(writer, MessageType.CONNECT, { cid, mid, parentId });

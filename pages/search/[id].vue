@@ -18,6 +18,14 @@ useSeoMeta({
   title: `${chatStore.conversations[conversationId]?.title ?? t("search.step.newChat")} - Knower`,
 });
 
+// 监听路由变化，终止当前对话
+router.beforeEach((to, from, next) => {
+  if (chatStore.chatLoading) {
+    chatStore.abortChat();
+  }
+  next();
+});
+
 const messages = computed(() => {
   if (!conversationId) {
     return [];
