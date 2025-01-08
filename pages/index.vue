@@ -19,7 +19,7 @@ onMounted(async () => {
       if (data.value?.code === 200) {
         await chatStore.setConversations(data.value?.data || []);
       } else if (data.value?.code === 401) {
-        router.push(localePath("/login"));
+        router.replace(localePath("/login"));
       } else {
         toast.error(t("common.toast.networkError"));
       }

@@ -14,7 +14,6 @@ useSeoMeta({
 
 <template>
   <div class="font-['OPlusSans3'] scroll-smooth">
-    <NuxtRouteAnnouncer />
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>

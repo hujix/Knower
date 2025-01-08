@@ -179,6 +179,10 @@ export const useChatStore = defineStore(
       }
     }
 
+    async function deleteConversation(cid: string) {
+      delete conversations.value[cid];
+    }
+
     async function chat(
       cid: string | null,
       query: string,
@@ -238,6 +242,7 @@ export const useChatStore = defineStore(
       setConversations,
       chat,
       abortChat,
+      deleteConversation,
       registerScrollHandler,
     };
   },

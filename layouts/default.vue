@@ -5,10 +5,16 @@ import {
   Ghost,
   History,
   Moon,
+  MoreHorizontal,
   Settings2,
   Sun,
+  Trash2,
   User,
 } from "lucide-vue-next";
+
+import { toast } from "vue-sonner";
+
+const { t } = useI18n();
 
 const colorMode = useColorMode();
 const localePath = useLocalePath();
@@ -33,6 +39,29 @@ function toggleColorMode() {
 //   chatStore.reset();
 //   router.replace(localePath("/login"));
 // }
+
+async function deleteConversation(cid: string) {
+  const { data, error } = await useCsrfFetch(`/api/v1/search/conversation/${cid}`, {
+    method: "DELETE",
+    key: cid,
+    keepalive: false,
+  });
+  if (error.value) {
+    toast.error(t("common.toast.networkError"));
+    return;
+  }
+  if (data.value?.code === 200) {
+    toast.success(t("common.toast.deleteSuccess"));
+
+    chatStore.deleteConversation(cid);
+  } else if (data.value?.code === 401) {
+    toast.error(t("common.toast.unauthorized"));
+  } else if (data.value?.code === 400) {
+    toast.error(t("common.toast.paramError"));
+  } else {
+    toast.error(t("common.toast.unknownError"));
+  }
+}
 </script>
 
 <template>
@@ -75,16 +104,38 @@ function toggleColorMode() {
                 </CollapsibleTrigger>
                 <CollapsibleContent>
                   <SidebarMenuSub>
-                    <ScrollArea :class="{ 'h-52': conversations.length > 5 }">
+                    <ScrollArea class="h-60">
                       <template v-if="conversations.length > 0">
                         <SidebarMenuSubItem
                           v-for="conversation in conversations"
                           :key="conversation.cid"
                         >
-                          <SidebarMenuSubButton as-child>
-                            <a :href="localePath(`/search/${conversation.cid}`)">
-                              <span>{{ conversation.title }}</span>
+                          <SidebarMenuSubButton class="flex items-center flex-row group/menu-sub">
+                            <a :href="localePath(`/search/${conversation.cid}`)" class="w-10">
+                              <span class="truncate">{{ conversation.title }}</span>
                             </a>
+                            <DropdownMenu as-child>
+                              <DropdownMenuTrigger as-child>
+                                <SidebarMenuAction
+                                  class="opacity-0 group-hover/menu-sub:opacity-100 transition-opacity"
+                                >
+                                  <MoreHorizontal />
+                                </SidebarMenuAction>
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent
+                                class="w-16 rounded-lg"
+                                side="bottom"
+                                align="start"
+                              >
+                                <DropdownMenuItem
+                                  class="cursor-pointer"
+                                  @select="deleteConversation(conversation.cid)"
+                                >
+                                  <Trash2 class="text-red-500 size-4" />
+                                  <span>{{ $t("layout.sidebar.options.delete") }}</span>
+                                </DropdownMenuItem>
+                              </DropdownMenuContent>
+                            </DropdownMenu>
                           </SidebarMenuSubButton>
                         </SidebarMenuSubItem>
                       </template>
@@ -150,13 +201,15 @@ function toggleColorMode() {
       <header
         class="sticky top-0 z-10 flex h-12 w-full shrink-0 items-center justify-between gap-2 bg-background/50 px-2 backdrop-blur-lg transition-[width,height] ease-linear"
       >
-        <Button size="icon" variant="ghost">
-          <SidebarTrigger class="size-4" />
-        </Button>
-        <Button size="icon" variant="ghost" @click="toggleColorMode">
-          <Sun v-if="colorMode.value === 'light'" class="size-4" />
-          <Moon v-else class="size-4" />
-        </Button>
+        <ClientOnly>
+          <Button size="icon" variant="ghost">
+            <SidebarTrigger class="size-4" />
+          </Button>
+          <Button size="icon" variant="ghost" @click="toggleColorMode">
+            <Sun v-if="colorMode.value === 'light'" class="size-4" />
+            <Moon v-else class="size-4" />
+          </Button>
+        </ClientOnly>
       </header>
       <div class="flex-1">
         <slot />

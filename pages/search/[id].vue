@@ -78,9 +78,7 @@ onMounted(async () => {
     scrollToBottom();
   } catch (error) {
     console.error("Failed to load conversation:", error);
-    toast.error(t("toast.error.network.title"), {
-      description: t("toast.error.network.description"),
-    });
+    toast.error(t("common.toast.networkError"));
     router.push({
       path: localPath("/"),
     });
