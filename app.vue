@@ -13,7 +13,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="font-['OPlusSans3'] scroll-smooth">
+  <div>
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>

@@ -140,7 +140,7 @@ export default defineNuxtConfig({
     redirectOptions: {
       login: "/login",
       callback: "/",
-      exclude: ["/search/*", "/api/*/search"],
+      exclude: ["/search", "/search/*", "/api/*/search"],
     },
     cookieOptions: {
       maxAge: 60 * 60 * 8,

@@ -81,13 +81,6 @@
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
-
-  @font-face {
-    font-family: "OPlusSans3";
-    font-style: normal;
-    font-display: swap;
-    src: url(../fonts/OPlusSans3-Medium.woff2) format("woff2");
-  }
 }
 
 @layer base {

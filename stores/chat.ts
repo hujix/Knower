@@ -179,6 +179,40 @@ export const useChatStore = defineStore(
       }
     }
 
+    async function updateConversation(
+      cid: string,
+      messages: {
+        cid: string;
+        mid: string;
+        query: string;
+        answer: string;
+        parentId: string;
+        created_at: string;
+      }[]
+    ) {
+      let conversation = conversations.value[cid];
+      if (!conversation) {
+        conversation = {
+          cid,
+          title: t("search.step.newChat"),
+          messages: [],
+          create_at: new Date().toISOString(),
+          update_at: new Date().toISOString(),
+        };
+        conversations.value[cid] = conversation;
+      }
+
+      conversation.messages = messages.map(message => ({
+        mid: message.mid,
+        query: message.query,
+        answer: message.answer,
+        parentId: message.parentId,
+        searchResults: [],
+        steps: [],
+      }));
+      conversation.update_at = messages[messages.length - 1].created_at;
+    }
+
     async function deleteConversation(cid: string) {
       delete conversations.value[cid];
     }
@@ -242,6 +276,7 @@ export const useChatStore = defineStore(
       setConversations,
       chat,
       abortChat,
+      updateConversation,
       deleteConversation,
       registerScrollHandler,
     };

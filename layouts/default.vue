@@ -65,7 +65,7 @@ async function deleteConversation(cid: string) {
 </script>
 
 <template>
-  <SidebarProvider :default-open="true">
+  <SidebarProvider :default-open="false">
     <Sidebar collapsible="icon">
       <SidebarHeader>
         <SidebarMenu>
@@ -174,7 +174,10 @@ async function deleteConversation(cid: string) {
               class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
               <Avatar class="h-8 w-8 rounded-lg">
-                <AvatarImage :src="user.user_metadata.avatar || ''" :alt="user!.email" />
+                <AvatarImage
+                  :src="user.user_metadata.avatar || 'https://t.tutu.to/th/hmYqK'"
+                  :alt="user!.email"
+                />
                 <AvatarFallback class="rounded-lg">
                   {{ user.user_metadata.display_name?.slice(0, 2) || user.email?.slice(0, 2) }}
                 </AvatarFallback>

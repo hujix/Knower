@@ -67,19 +67,35 @@ onMounted(async () => {
   // }
 
   try {
-    if (!fromHome && conversationId) {
-      // await queryMessages(conversationId);
-    } else {
-      // toast.error("Conversation not found");
-      // router.push({
-      //   path: localPath("/"),
-      // });
+    if (!conversationId) {
+      navigateTo({
+        path: localPath("/"),
+      });
     }
+
+    if (!fromHome) {
+      const response = await $fetch(`/api/v1/search/conversation/${conversationId}`, {
+        method: "GET",
+        key: conversationId,
+        timeout: 10000,
+      });
+
+      if (response.code === 200) {
+        await chatStore.updateConversation(conversationId, response.data || []);
+      } else if (response.code === 400) {
+        toast.error(t("common.toast.paramError"));
+      } else if (response.code === 401) {
+        toast.error(t("common.toast.unauthorized"));
+      } else {
+        toast.error(t("common.toast.unknownError"));
+      }
+    }
+
     scrollToBottom();
   } catch (error) {
     console.error("Failed to load conversation:", error);
     toast.error(t("common.toast.networkError"));
-    router.push({
+    navigateTo({
       path: localPath("/"),
     });
   }
@@ -100,7 +116,7 @@ onMounted(async () => {
             <GripVertical class="mr-1 size-5 flex-none text-primary" />
             {{ message.query }}
           </div>
-          <SearchSteps :message="message" />
+          <SearchSteps v-if="message.steps.length > 0" :message="message" />
           <div v-if="message.answer">
             <MarkdownRender :content="message.answer" />
           </div>

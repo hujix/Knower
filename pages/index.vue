@@ -12,6 +12,7 @@ onMounted(async () => {
     if (user.value) {
       const { data, error } = await useCsrfFetch("/api/v1/search/conversation", {
         method: "GET",
+        key: `conversations:${new Date().getHours()}`,
       });
       if (error.value) {
         console.error(error.value);
