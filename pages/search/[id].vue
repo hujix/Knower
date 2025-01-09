@@ -6,7 +6,6 @@ import { toast } from "vue-sonner";
 const route = useRoute();
 const router = useRouter();
 const conversationId = route.params.id as string;
-const query = route.query as { query?: string; from?: string };
 
 const chatStore = useChatStore();
 
@@ -26,22 +25,21 @@ router.beforeEach((to, from, next) => {
   next();
 });
 
-const messages = computed(() => {
-  if (!conversationId) {
-    return [];
-  }
-  if (!chatStore.conversations[conversationId]) {
+// 用于显示的消息列表，会跟随 store 更新
+const storeMessages = computed(() => {
+  if (!conversationId || !chatStore.conversations[conversationId]) {
     return [];
   }
   return chatStore.conversations[conversationId].messages as Message[];
 });
 
-// async function queryMessages(cId: string) {
-//   const data = await $fetch(`/api/conversation/${cId}`, {
-//     method: "GET",
-//   });
-//   console.error("data", data);
-// }
+// 用于加载和临时存储 API 返回的消息
+const apiMessages = ref<Message[]>([]);
+
+// 合并两个来源的消息
+const messages = computed(() => {
+  return apiMessages.value.length > 0 ? apiMessages.value : storeMessages.value;
+});
 
 /**
  * 定义滚动方法
@@ -57,14 +55,15 @@ function scrollToBottom() {
 
 onMounted(async () => {
   chatStore.registerScrollHandler(scrollToBottom);
-  const fromHome = query.from === "home";
 
-  // if (messages.value.length === 0) {
-  //   await router.push({
-  //     path: localPath("/"),
-  //   });
-  //   return;
-  // }
+  // 如果是从首页来的，且store中已有数据，直接使用store中的数据，不需要重新请求API
+  if (
+    conversationId &&
+    chatStore.conversations[conversationId] &&
+    chatStore.conversations[conversationId].messages.length > 0
+  ) {
+    return;
+  }
 
   try {
     if (!conversationId) {
@@ -73,22 +72,31 @@ onMounted(async () => {
       });
     }
 
-    if (!fromHome) {
-      const response = await $fetch(`/api/v1/search/conversation/${conversationId}`, {
-        method: "GET",
-        key: conversationId,
-        timeout: 10000,
-      });
+    const response = await $fetch(`/api/v1/search/conversation/${conversationId}`, {
+      method: "GET",
+      key: conversationId,
+      timeout: 10000,
+    });
 
-      if (response.code === 200) {
-        await chatStore.updateConversation(conversationId, response.data || []);
-      } else if (response.code === 400) {
-        toast.error(t("common.toast.paramError"));
-      } else if (response.code === 401) {
-        toast.error(t("common.toast.unauthorized"));
-      } else {
-        toast.error(t("common.toast.unknownError"));
-      }
+    if (response.code === 200) {
+      apiMessages.value = response.data.map(msg => ({
+        ...msg,
+        steps: [],
+        searchResults: [],
+      }));
+    } else if (response.code === 400) {
+      toast.error(t("common.toast.paramError"));
+    } else if (response.code === 401) {
+      toast.error(t("common.toast.unauthorized"));
+    } else {
+      toast.error(t("common.toast.unknownError"));
+    }
+
+    if (apiMessages.value.length === 0) {
+      toast.error(t("common.toast.searchError"));
+      navigateTo({
+        path: localPath("/"),
+      });
     }
 
     scrollToBottom();

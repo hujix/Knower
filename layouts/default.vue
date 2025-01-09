@@ -41,25 +41,29 @@ function toggleColorMode() {
 // }
 
 async function deleteConversation(cid: string) {
-  const { data, error } = await useCsrfFetch(`/api/v1/search/conversation/${cid}`, {
-    method: "DELETE",
-    key: cid,
-    keepalive: false,
-  });
-  if (error.value) {
-    toast.error(t("common.toast.networkError"));
-    return;
-  }
-  if (data.value?.code === 200) {
-    toast.success(t("common.toast.deleteSuccess"));
-
-    chatStore.deleteConversation(cid);
-  } else if (data.value?.code === 401) {
-    toast.error(t("common.toast.unauthorized"));
-  } else if (data.value?.code === 400) {
-    toast.error(t("common.toast.paramError"));
+  const user = useSupabaseUser();
+  if (user.value) {
+    const { data, error } = await useCsrfFetch(`/api/v1/search/conversation/${cid}`, {
+      method: "DELETE",
+      key: cid,
+      keepalive: false,
+    });
+    if (error.value) {
+      toast.error(t("common.toast.networkError"));
+      return;
+    }
+    if (data.value?.code === 200) {
+      toast.success(t("common.toast.deleteSuccess"));
+      chatStore.deleteConversation(cid);
+    } else if (data.value?.code === 401) {
+      toast.error(t("common.toast.unauthorized"));
+    } else if (data.value?.code === 400) {
+      toast.error(t("common.toast.paramError"));
+    } else {
+      toast.error(t("common.toast.unknownError"));
+    }
   } else {
-    toast.error(t("common.toast.unknownError"));
+    chatStore.deleteConversation(cid);
   }
 }
 </script>

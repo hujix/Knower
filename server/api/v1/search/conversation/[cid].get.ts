@@ -8,7 +8,7 @@ export default defineEventHandler(async (event: H3Event) => {
     return {
       code: 400,
       message: "Bad Request: cid cannot be empty",
-      data: null,
+      data: [],
     };
   }
 
@@ -23,7 +23,7 @@ export default defineEventHandler(async (event: H3Event) => {
     return {
       code: 500,
       message: "Internal Server Error",
-      data: null,
+      data: [],
     };
   }
 
@@ -60,8 +60,10 @@ export default defineEventHandler(async (event: H3Event) => {
   while (currentMessage !== undefined) {
     sortedMessages.push(currentMessage);
     const nextMessage = messages.find(msg => msg.parentId === currentMessage!.mid);
-    if (!nextMessage)
+    if (!nextMessage) {
       break;
+    }
+
     currentMessage = nextMessage;
   }
   console.error(sortedMessages);
