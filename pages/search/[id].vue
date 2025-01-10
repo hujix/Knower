@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { Message } from "~/types/chat.type";
-import { GripVertical } from "lucide-vue-next";
 import { toast } from "vue-sonner";
 
 const route = useRoute();
@@ -114,55 +113,39 @@ onMounted(async () => {
   <div class="md:max-w-3xl lg:max-w-4xl md:mx-auto md:px-0">
     <template v-if="messages.length > 0">
       <div class="flex flex-col gap-24 mb-6">
-        <div
+        <AnswerCard
           v-for="(message, index) in messages"
           :key="message.mid"
-          class="flex flex-col gap-4 rounded-lg"
-          :class="{ 'min-h-[calc(100vh-140px)]': index === messages.length - 1 }"
-        >
-          <div class="flex flex-row items-center text-2xl font-bold">
-            <GripVertical class="mr-1 size-5 flex-none text-primary" />
-            {{ message.query }}
-          </div>
-          <SearchSteps v-if="message.steps.length > 0" :message="message" />
-          <div v-if="message.answer">
-            <MarkdownRender :content="message.answer" />
-          </div>
-          <div v-else class="flex flex-col gap-2">
-            <Skeleton class="h-4 w-[250px]" />
-            <Skeleton class="h-4 w-[200px]" />
-            <Skeleton class="h-4 w-[280px]" />
-          </div>
-          <SearchResult :mid="message.mid" :results="message.searchResults" />
+          :message="message"
+          :last="index === messages.length - 1"
+        />
+        <div class="sticky bottom-0 h-16 bg-background">
+          <InputBar mode="mini" class="mx-4 md:mx-1" />
         </div>
-      </div>
-      <div class="sticky bottom-0 h-16 bg-background">
-        <InputBar mode="mini" class="mx-4 md:mx-1" />
       </div>
     </template>
-    <div v-else class="flex flex-col gap-4 text-muted">
-      <div class="flex flex-row items-center gap-2">
-        <Skeleton class="h-8 w-4" />
-        <Skeleton class="h-8 w-96" />
-      </div>
-      <div class="flex flex-col gap-2">
-        <div class="flex flex-row gap-2">
-          <Skeleton class="h-5 w-[250px]" />
-          <Skeleton class="h-5 w-80" />
-          <Skeleton class="h-5 w-96" />
+    <ClientOnly v-else>
+      <template #fallback>
+        <div class="flex flex-col gap-2">
+          <Skeleton class="h-8 w-96" />
+          <div class="flex flex-row gap-2">
+            <Skeleton class="h-5 w-[250px]" />
+            <Skeleton class="h-5 w-80" />
+            <Skeleton class="h-5 w-96" />
+          </div>
+          <div class="flex flex-row gap-2">
+            <Skeleton class="h-5 w-2/3" />
+            <Skeleton class="h-5 w-1/3" />
+          </div>
+          <Skeleton class="h-5 w-[280px]" />
+          <div class="grid grid-cols-4 gap-2">
+            <Skeleton class="h-20 w-full" />
+            <Skeleton class="h-20 w-full" />
+            <Skeleton class="h-20 w-full" />
+            <Skeleton class="h-20 w-full" />
+          </div>
         </div>
-        <div class="flex flex-row gap-2">
-          <Skeleton class="h-5 w-2/3" />
-          <Skeleton class="h-5 w-1/3" />
-        </div>
-        <Skeleton class="h-5 w-[280px]" />
-        <div class="grid grid-cols-4 gap-2">
-          <Skeleton class="h-20 w-full" />
-          <Skeleton class="h-20 w-full" />
-          <Skeleton class="h-20 w-full" />
-          <Skeleton class="h-20 w-full" />
-        </div>
-      </div>
-    </div>
+      </template>
+    </ClientOnly>
   </div>
 </template>

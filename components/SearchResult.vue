@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { Message, SearchResult } from "~/types/chat.type";
+import type { SearchResult } from "~/types/chat.type";
 import { ChevronsUpDown, Link } from "lucide-vue-next";
 
 import { getDomain } from "tldts";
@@ -8,22 +8,6 @@ const props = defineProps<{
   mid: string;
   results: SearchResult[];
 }>();
-
-const chatStore = useChatStore();
-const route = useRoute();
-const { chatLoading } = storeToRefs(chatStore);
-
-const conversationId = route.params.id as string;
-
-const shouldShowReferences = computed(() => {
-  const conversation = chatStore.conversations[conversationId];
-  const messages = conversation.messages as Message[];
-
-  if (props.mid !== messages[messages.length - 1].mid) {
-    return true;
-  }
-  return !chatLoading.value;
-});
 
 // 使用 Map 存储每个消息的展开状态
 const openStates = ref(new Map<string, boolean>());
@@ -43,11 +27,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <Collapsible
-    v-if="results.length > 0 && shouldShowReferences"
-    v-model:open="isOpen"
-    class="w-full space-y-2"
-  >
+  <Collapsible v-model:open="isOpen" class="w-full space-y-2">
     <div class="flex items-center justify-between space-x-4">
       <h4 class="text-lg font-semibold flex items-center gap-2">
         <Link class="size-4" />

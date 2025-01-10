@@ -63,7 +63,8 @@
       "done": "分析完成"
     },
     "search": {
-      "source": "来源"
+      "source": "来源",
+      "rewrite": "改写"
     }
   },
   "login": {
@@ -93,7 +94,8 @@
       "unknownError": "未知错误，请稍后重试或向我们反馈。",
       "deleteSuccess": "删除成功",
       "unauthorized": "未授权",
-      "paramError": "参数错误"
+      "paramError": "参数错误",
+      "copySuccess": "复制成功"
     }
   }
 }
