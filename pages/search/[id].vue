@@ -119,33 +119,31 @@ onMounted(async () => {
           :message="message"
           :last="index === messages.length - 1"
         />
-        <div class="sticky bottom-0 h-16 bg-background">
-          <InputBar mode="mini" class="mx-4 md:mx-1" />
-        </div>
+      </div>
+      <div class="sticky bottom-0 h-16 bg-background">
+        <InputBar mode="mini" class="mx-4 md:mx-1" />
       </div>
     </template>
     <ClientOnly v-else>
-      <template #fallback>
-        <div class="flex flex-col gap-2">
-          <Skeleton class="h-8 w-96" />
-          <div class="flex flex-row gap-2">
-            <Skeleton class="h-5 w-[250px]" />
-            <Skeleton class="h-5 w-80" />
-            <Skeleton class="h-5 w-96" />
-          </div>
-          <div class="flex flex-row gap-2">
-            <Skeleton class="h-5 w-2/3" />
-            <Skeleton class="h-5 w-1/3" />
-          </div>
-          <Skeleton class="h-5 w-[280px]" />
-          <div class="grid grid-cols-4 gap-2">
-            <Skeleton class="h-20 w-full" />
-            <Skeleton class="h-20 w-full" />
-            <Skeleton class="h-20 w-full" />
-            <Skeleton class="h-20 w-full" />
-          </div>
+      <div class="flex flex-col gap-2">
+        <Skeleton class="h-8 w-96" />
+        <div class="flex flex-row gap-2">
+          <Skeleton class="h-5 w-[250px]" />
+          <Skeleton class="h-5 w-80" />
+          <Skeleton class="h-5 w-96" />
         </div>
-      </template>
+        <div class="flex flex-row gap-2">
+          <Skeleton class="h-5 w-2/3" />
+          <Skeleton class="h-5 w-1/3" />
+        </div>
+        <Skeleton class="h-5 w-[280px]" />
+        <div class="grid grid-cols-4 gap-2">
+          <Skeleton class="h-20 w-full" />
+          <Skeleton class="h-20 w-full" />
+          <Skeleton class="h-20 w-full" />
+          <Skeleton class="h-20 w-full" />
+        </div>
+      </div>
     </ClientOnly>
   </div>
 </template>
