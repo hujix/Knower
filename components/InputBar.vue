@@ -78,7 +78,7 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
 </script>
 
 <template>
-  <div :class="cn('flex flex-col rounded-3xl border-2 bg-muted px-4 md:px-0', props.class)">
+  <div :class="cn('flex flex-col rounded-3xl border-2 bg-muted', props.class)">
     <template v-if="props.mode === 'default'">
       <Textarea
         v-model="query"
@@ -94,7 +94,7 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
         @keydown="handleSubmit"
       />
       <div class="justify flex items-center justify-between gap-2 p-2">
-        <Button size="icon" variant="ghost" class="rounded-xl" :disabled="chatLoading">
+        <Button size="icon" variant="ghost" class="rounded-xl" :disabled="true">
           <ImageUp class="size-5" />
         </Button>
         <Button
@@ -110,8 +110,8 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
       </div>
     </template>
     <template v-else-if="props.mode === 'mini'">
-      <div class="flex items-center justify-between gap-1 p-2">
-        <Button size="icon" variant="ghost" class="rounded-xl" :disabled="chatLoading">
+      <div class="flex items-center justify-between p-2">
+        <Button size="icon" variant="ghost" class="rounded-xl" :disabled="true">
           <ImageUp class="size-5" />
         </Button>
         <Input
@@ -122,7 +122,7 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
           :disabled="chatLoading"
           :class="
             cn(
-              'border-none px-4 pt-1 text-base shadow-none focus-visible:ring-transparent focus-visible:ring-offset-0',
+              'border-none px-1 text-base shadow-none focus-visible:ring-transparent focus-visible:ring-offset-0',
               props.textAreaClass
             )
           "
@@ -134,7 +134,7 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
           :variant="chatLoading ? 'destructive' : query.trim().length > 0 ? 'default' : 'outline'"
           class="rounded-xl"
           :disabled="query.trim().length === 0"
-          @click="chatLoading ? chatStore.abortChat() : handleSubmit"
+          @click="chatLoading ? chatStore.abortChat() : handleSubmit($event)"
         >
           <ArrowRight v-if="!chatLoading" class="size-5" />
           <Squircle v-else class="size-5" />

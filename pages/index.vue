@@ -32,20 +32,22 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="mx-auto mt-[10%] max-w-3xl">
-    <div class="mb-8 text-center">
+  <div class="mx-auto mt-[40%] md:mt-[10%] max-w-3xl">
+    <div class="mb-4 md:mb-8 text-center">
       <div class="flex flex-row items-center justify-center gap-2">
-        <h1 class="mb-2 text-4xl font-bold">
+        <h1 class="mb-2 text-3xl md:text-4xl font-bold">
           <span class="text-primary">
             {{ $t("layout.home.hello") }}
           </span>
         </h1>
-        <img alt="hand" src="~/assets/images/hand.png" class="size-10" />
+        <img alt="hand" src="~/assets/images/hand.png" class="size-8 md:size-10" />
       </div>
-      <p class="text-lg text-gray-400">
+      <p class="text-base md:text-lg text-gray-400">
         {{ $t("layout.home.greet") }}
       </p>
     </div>
-    <InputBar class="mx-auto" />
+    <div class="px-4">
+      <InputBar class="mx-auto" />
+    </div>
   </div>
 </template>

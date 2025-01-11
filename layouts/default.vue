@@ -210,6 +210,10 @@ async function deleteConversation(cid: string) {
           <Button size="icon" variant="ghost">
             <SidebarTrigger class="size-4" />
           </Button>
+          <NuxtLink :to="localePath('/')" class="md:hidden flex items-center gap-2">
+            <AudioWaveform class="size-5 text-primary" />
+            <span class="font-semibold">{{ $t("meta.title") }}</span>
+          </NuxtLink>
           <Button size="icon" variant="ghost" @click="toggleColorMode">
             <Sun v-if="colorMode.value === 'light'" class="size-4" />
             <Moon v-else class="size-4" />

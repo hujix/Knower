@@ -114,7 +114,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="md:max-w-3xl lg:max-w-4xl md:mx-auto md:px-0">
+  <div class="px-4 md:max-w-3xl lg:max-w-4xl mx-auto lg:px-0">
     <template v-if="messages.length > 0">
       <div class="flex flex-col gap-24 mb-6">
         <AnswerCard
@@ -125,7 +125,7 @@ onMounted(async () => {
         />
       </div>
       <div class="sticky bottom-0 h-16 bg-background">
-        <InputBar mode="mini" class="mx-4 md:mx-1" />
+        <InputBar mode="mini" />
       </div>
     </template>
     <ClientOnly v-else>

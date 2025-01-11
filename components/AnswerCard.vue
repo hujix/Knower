@@ -37,12 +37,14 @@ const shouldShowReferences = computed(() => {
 
 <template>
   <div class="flex flex-col gap-4" :class="{ 'min-h-[calc(100vh-140px)]': last }">
-    <div class="flex flex-row items-center text-2xl font-bold">
-      <GripVertical class="mr-1 size-5 flex-none text-primary" />
+    <div
+      class="flex flex-row items-center gap-1 text-xl md:text-2xl font-bold text-ellipsis line-clamp-2"
+    >
+      <GripVertical class="size-5 flex-none text-primary" />
       {{ message.query }}
     </div>
     <SearchSteps v-if="chatLoading || message.steps.length > 0" :message="message" />
-    <div
+    <article
       v-if="message.answer"
       class="prose prose-stone max-w-full text-justify dark:prose-invert"
       v-html="render(message.answer)"

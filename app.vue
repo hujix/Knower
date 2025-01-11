@@ -13,10 +13,8 @@ useSeoMeta({
 </script>
 
 <template>
-  <div>
-    <NuxtLayout>
-      <NuxtPage />
-    </NuxtLayout>
-    <Toaster rich-colors class="pointer-events-auto" :theme="toasterTheme" position="top-center" />
-  </div>
+  <NuxtLayout>
+    <NuxtPage />
+  </NuxtLayout>
+  <Toaster rich-colors class="pointer-events-auto" :theme="toasterTheme" position="top-center" />
 </template>
