@@ -41,7 +41,7 @@ const shouldShowReferences = computed(() => {
       <GripVertical class="mr-1 size-5 flex-none text-primary" />
       {{ message.query }}
     </div>
-    <SearchSteps :message="message" />
+    <SearchSteps v-if="chatLoading || message.steps.length > 0" :message="message" />
     <div
       v-if="message.answer"
       class="prose prose-stone max-w-full text-justify dark:prose-invert"
@@ -59,8 +59,6 @@ const shouldShowReferences = computed(() => {
       v-if="message.searchResults.length > 0 && shouldShowReferences"
       :mid="message.mid"
       :results="message.searchResults"
-      class="opacity-0 transition-opacity duration-300"
-      :class="{ 'opacity-100': !chatStore.chatLoading }"
     />
   </div>
 </template>

@@ -20,6 +20,11 @@ export const useChatStore = defineStore(
     const scrollHandler = ref<() => void>();
     const abortController = ref<AbortController | null>(null);
 
+    // 添加计算属性来缓存排序后的会话列表
+    const sortedConversations = computed(() =>
+      Object.values(conversations.value).sort((a, b) => b.update_at.localeCompare(a.update_at))
+    );
+
     const { t } = useI18n();
     function registerScrollHandler(handler: () => void) {
       scrollHandler.value = handler;
@@ -272,6 +277,8 @@ export const useChatStore = defineStore(
     return {
       chatLoading,
       conversations,
+      scrollHandler,
+      sortedConversations,
       reset,
       setConversations,
       chat,
@@ -284,7 +291,7 @@ export const useChatStore = defineStore(
   {
     persist: {
       storage: piniaPluginPersistedstate.localStorage(),
-      omit: ["chatLoading", "registerScrollHandler"],
+      omit: ["chatLoading", "scrollHandler", "registerScrollHandler"],
       serializer: {
         deserialize: parse,
         serialize: stringify,

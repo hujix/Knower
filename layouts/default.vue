@@ -22,10 +22,6 @@ const localePath = useLocalePath();
 const user = useSupabaseUser();
 const chatStore = useChatStore();
 
-const conversations = computed(() =>
-  Object.values(chatStore.conversations).sort((a, b) => b.update_at.localeCompare(a.update_at))
-);
-
 function toggleColorMode() {
   colorMode.preference = colorMode.value === "dark" ? "light" : "dark";
 }
@@ -41,7 +37,6 @@ function toggleColorMode() {
 // }
 
 async function deleteConversation(cid: string) {
-  const user = useSupabaseUser();
   if (user.value) {
     const { data, error } = await useCsrfFetch(`/api/v1/search/conversation/${cid}`, {
       method: "DELETE",
@@ -109,15 +104,18 @@ async function deleteConversation(cid: string) {
                 <CollapsibleContent>
                   <SidebarMenuSub>
                     <ScrollArea class="h-60">
-                      <template v-if="conversations.length > 0">
+                      <template v-if="chatStore.sortedConversations.length > 0">
                         <SidebarMenuSubItem
-                          v-for="conversation in conversations"
+                          v-for="conversation in chatStore.sortedConversations"
                           :key="conversation.cid"
                         >
                           <SidebarMenuSubButton class="flex items-center flex-row group/menu-sub">
-                            <a :href="localePath(`/search/${conversation.cid}`)" class="w-10">
-                              <span class="truncate">{{ conversation.title }}</span>
-                            </a>
+                            <NuxtLink
+                              :to="localePath(`/search/${conversation.cid}?from=history`)"
+                              class="w-full text-nowrap truncate cursor-pointer"
+                            >
+                              <span>{{ conversation.title }}</span>
+                            </NuxtLink>
                             <DropdownMenu as-child>
                               <DropdownMenuTrigger as-child>
                                 <SidebarMenuAction

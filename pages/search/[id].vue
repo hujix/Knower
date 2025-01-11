@@ -44,23 +44,29 @@ const messages = computed(() => {
  * 定义滚动方法
  */
 function scrollToBottom() {
-  nextTick(() => {
+  // 添加一个小延时确保 DOM 完全渲染
+  setTimeout(() => {
     window.scrollTo({
       top: document.documentElement.scrollHeight,
       behavior: "smooth",
     });
-  });
+  }, 100);
 }
 
 onMounted(async () => {
-  chatStore.registerScrollHandler(scrollToBottom);
-
+  if (chatStore.scrollHandler === undefined || chatStore.scrollHandler === null) {
+    chatStore.registerScrollHandler(scrollToBottom);
+  }
   // 如果是从首页来的，且store中已有数据，直接使用store中的数据，不需要重新请求API
   if (
     conversationId &&
     chatStore.conversations[conversationId] &&
     chatStore.conversations[conversationId].messages.length > 0
   ) {
+    // 使用 nextTick 确保在数据渲染后执行滚动
+    nextTick(() => {
+      scrollToBottom();
+    });
     return;
   }
 
@@ -97,8 +103,6 @@ onMounted(async () => {
         path: localPath("/"),
       });
     }
-
-    scrollToBottom();
   } catch (error) {
     console.error("Failed to load conversation:", error);
     toast.error(t("common.toast.networkError"));
