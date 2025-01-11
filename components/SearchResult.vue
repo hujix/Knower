@@ -9,6 +9,7 @@ const props = defineProps<{
 }>();
 
 const isMobile = useMediaQuery("(max-width: 768px)");
+const isLarge = useMediaQuery("(min-width: 1024px)");
 
 // 使用 Map 存储每个消息的展开状态
 const openStates = ref(new Map<string, boolean>());
@@ -19,6 +20,17 @@ const isOpen = computed({
   set: (value) => {
     openStates.value.set(props.mid, value);
   },
+});
+
+// 根据屏幕尺寸确定显示数量
+const displayCount = computed(() => {
+  if (isLarge.value) {
+    return 4;
+  }
+  if (!isMobile.value) {
+    return 3;
+  }
+  return 2; // default/mobile
 });
 
 // 组件卸载时清理该消息的状态
@@ -42,7 +54,7 @@ onBeforeUnmount(() => {
     </div>
     <div class="text-sm grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
       <SearchResultCard
-        v-for="(result, idx) in results.slice(0, isMobile ? 2 : 4)"
+        v-for="(result, idx) in results.slice(0, displayCount)"
         :key="result.link"
         :result="result"
         :idx="idx"
@@ -51,10 +63,10 @@ onBeforeUnmount(() => {
     <CollapsibleContent>
       <div class="text-sm grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
         <SearchResultCard
-          v-for="(result, idx) in results.slice(isMobile ? 2 : 4)"
+          v-for="(result, idx) in results.slice(displayCount)"
           :key="result.link"
           :result="result"
-          :idx="idx + (isMobile ? 2 : 4)"
+          :idx="idx + displayCount"
         />
       </div>
     </CollapsibleContent>
