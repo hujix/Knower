@@ -12,7 +12,6 @@ export default defineNuxtConfig({
     "@nuxtjs/color-mode",
     "@nuxtjs/i18n",
     "nuxt-security",
-    "nuxt-csurf",
     "@nuxtjs/supabase",
   ],
   css: ["highlight.js/styles/atom-one-dark.min.css"],
@@ -116,6 +115,7 @@ export default defineNuxtConfig({
     ],
   },
   security: {
+    csrf: true,
     headers: {
       referrerPolicy: "strict-origin-when-cross-origin",
       crossOriginResourcePolicy: "cross-origin",
@@ -123,24 +123,24 @@ export default defineNuxtConfig({
       xXSSProtection: "1",
     },
   },
-  csurf: {
-    https: false,
-    cookieKey: "csrf-token",
-    cookie: {
-      path: "/",
-      httpOnly: true,
-      sameSite: "strict",
-    },
-    methodsToProtect: ["POST", "PUT", "PATCH"],
-    encryptSecret: "uXvlFPqXgIRPU1HWohtd1eUFWJjEhqga",
-    addCsrfTokenToEventCtx: true,
-    headerName: "x-csrf-token",
-  },
+  // csurf: {
+  //   https: false,
+  //   cookieKey: "csrf-token",
+  //   cookie: {
+  //     path: "/",
+  //     httpOnly: true,
+  //     sameSite: "strict",
+  //   },
+  //   methodsToProtect: ["POST", "PUT", "PATCH"],
+  //   encryptSecret: "uXvlFPqXgIRPU1HWohtd1eUFWJjEhqga",
+  //   addCsrfTokenToEventCtx: true,
+  //   headerName: "x-csrf-token",
+  // },
   supabase: {
     redirectOptions: {
       login: "/login",
       callback: "/",
-      exclude: ["/search", "/search/*", "/api/*/search"],
+      exclude: ["/search", "/search/*", "/api/*/search", "/setting"],
     },
     cookieOptions: {
       maxAge: 60 * 60 * 8,
