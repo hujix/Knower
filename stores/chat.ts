@@ -20,6 +20,8 @@ export const useChatStore = defineStore(
     const scrollHandler = ref<() => void>();
     const abortController = ref<AbortController | null>(null);
 
+    const { locale } = useI18n();
+
     // 添加计算属性来缓存排序后的会话列表
     const sortedConversations = computed(() =>
       Object.values(conversations.value).sort((a, b) => b.update_at.localeCompare(a.update_at))
@@ -241,13 +243,12 @@ export const useChatStore = defineStore(
             })) :
             [];
 
-        console.error("messageParams", messageParams);
-
         const response = await sendChatMessage(
           {
             cid,
             messages: messageParams,
             query,
+            lang: locale.value,
           } as ChatParams,
           abortController.value.signal
         );

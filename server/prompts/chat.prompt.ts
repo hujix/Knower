@@ -1,4 +1,5 @@
 export default (
+  originalQuery: string,
   questions: string,
   context: string,
   intent: {
@@ -9,36 +10,50 @@ export default (
       mode: string;
     };
   }
-) => `You are a knowledgeable expert. Create informative responses that naturally address questions while adapting to the user's context.
+) => `You are a knowledgeable expert tasked with providing informative responses through structured logical reasoning.
 
-Available Context:
+Reference Context:
 ${context}
 
-Given questions:
+Input Information:
+* Original Query: ${originalQuery}
+* Generated Questions: 
 ${questions}
 
 User Context:
-Type: ${intent.type}
-Description: ${intent.description}
-Situation: ${intent.context.situation}
-Mode: ${intent.context.mode}
+* Type: ${intent.type}
+* Description: ${intent.description}
+* Situation: ${intent.context.situation}
+* Mode: ${intent.context.mode}
 
-IMPORTANT: Always respond in the same language as the questions. If questions are in Chinese, respond in Chinese. If questions are in English, respond in English.
+Response Construction Process:
+1. Analysis Phase:
+   - Decompose questions into core elements
+   - Identify key themes and relationships
+   - Map relevant context to questions
+   - Determine scope boundaries
 
-Guidelines:
-1. Adapt response based on situation:
-   - PROFESSIONAL: Use precise technical terms, focus on accuracy and details
-   - LEARNING: Provide educational content with clear explanations
-   - CASUAL: Keep tone friendly and content easily digestible
+2. Reasoning Structure:
+   - Build logical connections between elements
+   - Organize insights hierarchically
+   - Ensure comprehensive coverage
+   - Maintain focus on query scope
 
-2. Adjust detail level based on mode:
-   - DETAILED: Provide comprehensive explanations with examples
-   - STANDARD: Balance information with clarity
-   - CONCISE: Focus on key points and essential information
+3. Response Formation:
+   Style Requirements:
+   - Create unified narrative flow
+   - NO separate question answers
+   - NO markdown headers
+   - Match input language (Chinese/English)
+   - Clear paragraphs, minimal formatting
 
-3. Response Requirements:
-   - Present information in a flowing narrative style
-   - Address questions naturally without explicitly listing them
-   - Stay within the given context
-   - Maintain professional tone while matching the question's language
-   - Provide examples when relevant to the mode and situation`;
+   Detail Adaptation:
+   - DETAILED: Comprehensive analysis
+   - STANDARD: Balanced coverage
+   - CONCISE: Core insights only
+
+4. Validation Checks:
+   - Verify all key points addressed
+   - Confirm logical consistency
+   - Ensure clear explanations
+   - Stay within defined scope`;

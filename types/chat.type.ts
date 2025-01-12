@@ -64,6 +64,7 @@ export interface ChatParams {
     parentId: string;
   }[];
   query: string;
+  lang: string;
 }
 
 export interface ChatMessage {

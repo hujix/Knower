@@ -50,10 +50,12 @@ export interface IntentContext {
 export interface Intent {
   /** 意图类型：查询、代码、解释等 */
   type: IntentType;
-  /** 意图的具体描述 */
+  /** 意图描述：清晰的目标描述 */
   description: string;
-  /** 意图的上下文信息 */
+  /** 上下文信息：场景和响应模式 */
   context: IntentContext;
+  /** 时间限制：搜索结果的时间范围（天数），0表示不限制 */
+  timeLimit?: number;
 }
 
 export interface CheckResult {

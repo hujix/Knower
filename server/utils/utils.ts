@@ -1,6 +1,12 @@
-import type { ApiResponse, ChatMessage, ChatResponse, MessageType } from "@/types/chat.type";
+import type {
+  ApiResponse,
+  ChatMessage,
+  ChatParams,
+  ChatResponse,
+  MessageType,
+} from "@/types/chat.type";
 
-import type { Intent } from "../types/model.type";
+import type { CheckResult } from "../types/model.type";
 import type { SearchResult } from "~/types/chat.type";
 import { usePrompt } from "../prompts";
 
@@ -8,19 +14,13 @@ const { getSystemPrompt, getChatPrompt } = usePrompt();
 
 /**
  * 将历史消息和当前问题格式化为ChatMessage类型
- * @param messages 历史消息
- * @param questions 当前的问题列表
- * @returns 格式化后的message
+ * @param params
+ * @param checkResult
+ * @param searchResult
  */
 export default function formatMessages(
-  messages: {
-    mid: string;
-    query: string;
-    answer: string;
-    parentId: string;
-  }[],
-  questions: string[],
-  intent: Intent,
+  params: ChatParams,
+  checkResult: CheckResult,
   searchResult: SearchResult[]
 ): ChatMessage[] {
   const currentMessage: ChatMessage[] = [
@@ -30,7 +30,7 @@ export default function formatMessages(
     },
   ];
 
-  messages.forEach((message) => {
+  params.messages.forEach((message) => {
     currentMessage.push({
       role: "user",
       content: message.query,
@@ -42,7 +42,7 @@ export default function formatMessages(
   });
   currentMessage.push({
     role: "user",
-    content: getChatPrompt(questions, searchResult, intent),
+    content: getChatPrompt(params.query, checkResult.questions, searchResult, checkResult.intent),
   });
   return currentMessage;
 }

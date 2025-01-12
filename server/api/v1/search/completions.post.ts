@@ -20,6 +20,9 @@ import formatMessages, {
 import { MessageType } from "~/types/chat.type";
 import generateId from "~/utils/generateId";
 
+const llmProvider = createLLMProvider();
+const { getCheckPrompt } = usePrompt();
+
 export default defineEventHandler(async (event: H3Event) => {
   const body: ChatParams = await readBody<ChatParams>(event);
   // 验证输入
@@ -53,8 +56,6 @@ export default defineEventHandler(async (event: H3Event) => {
   });
 
   const writer = event.node.res;
-  const llmProvider = createLLMProvider();
-  const { getCheckPrompt } = usePrompt();
 
   // 监听客户端断开连接
   event.node.req.on("close", () => {
@@ -66,7 +67,7 @@ export default defineEventHandler(async (event: H3Event) => {
 
   try {
     // 分析用户输入
-    const checkResponse = await llmProvider.generate(getCheckPrompt(body.messages, body.query));
+    const checkResponse = await llmProvider.generate(getCheckPrompt(body));
     let checkResult: CheckResult | null = null;
     try {
       checkResult = JSON.parse(checkResponse.content) as CheckResult;
@@ -137,12 +138,7 @@ export default defineEventHandler(async (event: H3Event) => {
     });
 
     // 处理聊天
-    const currentMessage = formatMessages(
-      body.messages,
-      checkResult.questions ?? [body.query],
-      checkResult.intent,
-      searchResultItems
-    );
+    const currentMessage = formatMessages(body, checkResult, searchResultItems);
     const response = llmProvider.chat(currentMessage);
 
     let finalFullAnswer = "";
