@@ -147,6 +147,9 @@ export default defineEventHandler(async (event: H3Event) => {
 
     let finalFullAnswer = "";
     for await (const res of response) {
+      if (res.chunk.length === 0) {
+        continue;
+      }
       finalFullAnswer += res.chunk;
       sendSSEMessage(writer, MessageType.CHUNK, {
         cid,
@@ -182,7 +185,7 @@ export default defineEventHandler(async (event: H3Event) => {
         });
       }
     } catch (error) {
-      console.error("Error saving chat message:", error);
+      console.error("User not logged in or error saving conversation", error);
     }
 
     writer.end();

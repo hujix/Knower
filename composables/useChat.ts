@@ -40,27 +40,49 @@ export function useChat() {
       return;
     }
 
+    const decoder = new TextDecoder();
+    let buffer = ""; // 添加缓冲区存储不完整的消息
+
+    const processBuffer = (): string => {
+      const lines = buffer.split("\n");
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line || !line.startsWith("data: ")) {
+          continue;
+        }
+
+        try {
+          const jsonStr = line.slice(5).trim();
+          onMessage(JSON.parse(jsonStr) as ChatResponse);
+          // eslint-disable-next-line unused-imports/no-unused-vars
+        } catch (e) {
+          // JSON解析失败，将当前行及后续所有行作为新的buffer
+          return lines.slice(i).join("\n");
+        }
+      }
+      return "";
+    };
+
     try {
       while (true) {
         const { done, value } = await reader.read();
         if (done) {
+          // 处理缓冲区中剩余的数据
+          if (buffer.trim()) {
+            buffer = processBuffer();
+          }
           break;
         }
 
-        // 解析返回的数据
-        const text = new TextDecoder().decode(value);
-        const lines = text.split("\n").filter(line => line.trim());
+        // 将新数据添加到缓冲区
+        const text = decoder.decode(value, { stream: true });
+        buffer += text;
 
-        for (const line of lines) {
-          if (line.startsWith("data: ")) {
-            const jsonStr = line.slice(5).trim();
-            try {
-              onMessage(JSON.parse(jsonStr) as ChatResponse);
-            } catch (e) {
-              console.error("Error parsing response:", e);
-            }
-          }
-        }
+        // 处理buffer中的数据
+        buffer = processBuffer();
+
+        console.error("buffer", buffer);
       }
     } finally {
       reader.releaseLock();

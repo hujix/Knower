@@ -91,7 +91,7 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
             props.textAreaClass
           )
         "
-        @keydown="handleSubmit"
+        @keydown="handleSubmit($event)"
       />
       <div class="justify flex items-center justify-between gap-2 p-2">
         <Button size="icon" variant="ghost" class="rounded-xl" :disabled="true">
@@ -102,7 +102,7 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
           :variant="query.trim().length > 0 ? 'default' : 'outline'"
           class="rounded-xl"
           :disabled="chatLoading || query.trim().length === 0"
-          @click="handleSubmit"
+          @click="handleSubmit($event)"
         >
           <ArrowRight v-if="!chatLoading" class="size-5" />
           <Loader2 v-else class="h-5 w-5 animate-spin" />
@@ -126,7 +126,7 @@ async function handleSubmit(event: KeyboardEvent | PointerEvent) {
               props.textAreaClass
             )
           "
-          @keydown="handleSubmit"
+          @keydown="handleSubmit($event)"
         />
 
         <Button
