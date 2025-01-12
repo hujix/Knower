@@ -81,8 +81,6 @@ export function useChat() {
 
         // 处理buffer中的数据
         buffer = processBuffer();
-
-        console.error("buffer", buffer);
       }
     } finally {
       reader.releaseLock();

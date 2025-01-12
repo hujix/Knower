@@ -114,7 +114,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="px-4 md:max-w-3xl lg:max-w-4xl mx-auto lg:px-0">
+  <div class="px-4 lg:px-0">
     <template v-if="messages.length > 0">
       <div class="flex flex-col gap-24 mb-6">
         <AnswerCard

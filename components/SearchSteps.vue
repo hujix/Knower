@@ -39,17 +39,17 @@ onBeforeUnmount(() => {
     <CollapsibleTrigger
       class="flex z-10 flex-row w-full items-center justify-between text-muted-foreground gap-2 hover:bg-muted p-1 rounded-md"
     >
-      <div class="flex flex-row gap-2 items-center">
-        <Sparkles class="size-4 text-primary" />
-        <span v-if="chatLoading" class="text-ellipsis line-clamp-1">
+      <div class="flex flex-row gap-2 items-center w-[92%]">
+        <Sparkles class="size-4 flex-none text-primary" />
+        <span v-if="chatLoading" class="truncate">
           {{ $t("search.step.analyze", { query: message.query }) }}
         </span>
         <span v-else>
           {{ $t("search.step.done") }}
         </span>
       </div>
-      <LifeBuoy v-if="chatLoading" class="animate-spin size-4 text-muted-foreground" />
-      <CheckCheck v-else class="size-4 text-primary" />
+      <LifeBuoy v-if="chatLoading" class="animate-spin flex-none size-4 text-muted-foreground" />
+      <CheckCheck v-else class="size-4 text-primary flex-none" />
     </CollapsibleTrigger>
     <CollapsibleContent class="p-1">
       <div class="flex flex-col gap-2">
@@ -70,7 +70,7 @@ onBeforeUnmount(() => {
                 v-if="
                   [MessageType.CHUNK, MessageType.INTENT, MessageType.SEARCH].includes(step.type)
                 "
-                class="text-ellipsis line-clamp-1 w-fit text-muted-foreground"
+                class="text-muted-foreground text-nowrap"
                 variant="secondary"
               >
                 {{ step.content }}
@@ -80,7 +80,7 @@ onBeforeUnmount(() => {
                   <Badge
                     v-for="(query, _idx) in step.content"
                     :key="_idx"
-                    class="text-ellipsis line-clamp-1"
+                    class="text-nowrap"
                     variant="secondary"
                   >
                     {{ query }}

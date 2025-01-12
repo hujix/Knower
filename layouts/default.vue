@@ -220,7 +220,7 @@ async function deleteConversation(cid: string) {
           </Button>
         </ClientOnly>
       </header>
-      <div class="flex-1">
+      <div class="w-screen md:max-w-3xl lg:max-w-4xl mx-auto">
         <slot />
       </div>
     </SidebarInset>

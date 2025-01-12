@@ -39,7 +39,7 @@ const shouldShowReferences = computed(() => {
   <div class="flex flex-col gap-4" :class="{ 'min-h-[calc(100vh-140px)]': last }">
     <div class="flex flex-row items-center gap-1 text-xl md:text-2xl font-bold">
       <GripVertical class="size-5 flex-none text-primary" />
-      <span class="max-w-[calc(100vw-4rem)] overflow-hidden text-ellipsis line-clamp-2">
+      <span class="text-ellipsis line-clamp-2">
         {{ message.query }}
       </span>
     </div>
