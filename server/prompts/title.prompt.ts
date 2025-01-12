@@ -1,11 +1,17 @@
 export default (
-  query: string
+  query: string,
+  answer: string,
+  lang: string
 ) => `You are a title generation expert. Please generate a concise, accurate, and engaging title for the following content. The title should be between 5-15 characters.
 
 First detect the language of the input text, then generate the title in the same language as the input.
+UI Language: ${lang}
 
 User Input:
 ${query}
+
+Answer:
+${answer}
 
 Requirements:
 - Generate the title in the same language as the input text

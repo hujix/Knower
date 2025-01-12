@@ -105,10 +105,10 @@ export async function handleSearch(
   }
 }
 
-export async function handleTitleGeneration(llmProvider: any, query: string) {
+export async function handleTitleGeneration(llmProvider: any, params: ChatParams, answer: string) {
   const { getTitleGenPrompt } = usePrompt();
   try {
-    const titleGenResponse = await llmProvider.generate(getTitleGenPrompt(query));
+    const titleGenResponse = await llmProvider.generate(getTitleGenPrompt(params, answer));
     return titleGenResponse.content;
   } catch (error) {
     console.error("Error generating title:", error);

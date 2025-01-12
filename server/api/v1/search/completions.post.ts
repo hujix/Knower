@@ -159,7 +159,7 @@ export default defineEventHandler(async (event: H3Event) => {
     sendSSEMessage(writer, MessageType.DONE, { cid, mid, parentId });
     let title = body.query;
     if (isNewConversation) {
-      title = await handleTitleGeneration(llmProvider, body.query);
+      title = await handleTitleGeneration(llmProvider, body, finalFullAnswer);
       sendSSEMessage(writer, MessageType.DONE, { cid, mid, parentId, content: title });
     }
     try {

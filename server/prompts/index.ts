@@ -10,8 +10,8 @@ export function usePrompt() {
     return systemPrompt();
   }
 
-  function getTitleGenPrompt(content: string) {
-    return titlePrompt(content);
+  function getTitleGenPrompt(params: ChatParams, answer: string) {
+    return titlePrompt(params.query, answer, params.lang);
   }
 
   function getChatPrompt(

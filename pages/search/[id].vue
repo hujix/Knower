@@ -18,7 +18,7 @@ useSeoMeta({
 
 // 监听路由变化，终止当前对话
 router.beforeEach((to, from, next) => {
-  if (chatStore.chatLoading) {
+  if (chatStore.chatLoading && !from.name?.toString().startsWith("index")) {
     chatStore.abortChat();
   }
   next();

@@ -9,9 +9,11 @@ UI Language: ${lang}
 RULES:
 1. Analysis:
    Language:
-   - Match input or UI language (${lang})
-   - Keep technical terms original
-   - UI language for neutral content
+   - First detect and match the query language
+   - If query language is unclear, use UI language (${lang})
+   - Keep technical terms in their original form
+   - All generated content (descriptions, questions) must match the detected language
+   - For URL-only input, MUST use UI language (${lang}) for all generated content
 
    Context & Time:
    - Use message history for context
@@ -22,17 +24,24 @@ RULES:
    URLs:
    - Valid: domain.com, https://domain.com
    - Invalid: /path, relative/path
-   - URL-only → type:URL, queries:[]
+   - URL-only inputs are treated as content summarization requests
+   - For URL-only input, generate in UI language:
+     * type: URL
+     * description: Use UI language to describe: "Summarize the content of this webpage"
+     * situation: LEARNING
+     * mode: DETAILED
+     * questions: Use UI language to ask:
+       - What is the main content about?
 
 2. Generation:
    Intent Description:
    Format: [Action][Subject][Event][Purpose]
    Rules:
-   - Include primary action (查询/了解/分析等)
+   - Include primary action (in detected language)
    - Specify main subject
    - Describe event/situation
    - State purpose/goal
-   - Keep technical terms
+   - Keep technical terms original
 
    Questions by Intent:
    QUERY:
@@ -48,9 +57,7 @@ RULES:
    - Comparison questions
    - Use case scenarios
    URL:
-   - Content reliability
-   - Source authority
-   - Related resources
+   - Content summary
    CHAT:
    - Follow-up details
    - Opinion exploration
@@ -101,15 +108,20 @@ EXAMPLES:
    Description: "了解React Hooks组件的性能优化方法和最佳实践"
    Q: ["如何测量hooks性能?", "有哪些常见的性能问题?"]
 
-2. "最近React更新"
-   → 7d, QUERY, ["React 更新 最新", "React 更新 功能"]
-   Description: "查询React框架最近一周的更新内容和变化"
-   Q: ["更新了哪些主要功能?", "对开发者有何影响?"]
+2. "Recent React updates" + UI:zh
+   → en, QUERY, ["React update latest", "React update feature"]
+   Description: "Query React framework's updates and changes in the past week"
+   Q: ["What major features were updated?", "How does it impact developers?"]
 
-3. "总结讨论"
-   → EXPLANATION, [], CONCISE
-   Description: "总结之前讨论内容的核心观点和关键结论"
-   Q: ["核心观点是什么?", "有哪些具体论据?"]
+3. "https://example.com/article" + UI:zh
+   → URL, [], LEARNING
+   Description: "总结该网页的内容要点"
+   Q: ["这篇内容主要讲了什么?"]
+
+4. "https://example.com/article" + UI:en
+   → URL, [], LEARNING
+   Description: "Summarize the content of this webpage"
+   Q: ["What is this content about?"]
 
 Context: ${histories}
 Input: ${question}
