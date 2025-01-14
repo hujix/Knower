@@ -152,8 +152,7 @@ async function handleSubmit(event: Event) {
           :variant="chatLoading ? 'destructive' : query.trim().length > 0 ? 'default' : 'outline'"
           class="rounded-xl"
           :disabled="query.trim().length === 0"
-          @click="chatLoading ? chatStore.abortChat() : handleSubmit($event)"
-          @touchend="chatLoading ? chatStore.abortChat() : handleSubmit($event)"
+          @click.prevent="chatLoading ? chatStore.abortChat() : handleSubmit($event)"
         >
           <ArrowRight v-if="!chatLoading" class="size-5" />
           <Squircle v-else class="size-5" />
