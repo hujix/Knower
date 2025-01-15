@@ -14,7 +14,9 @@ import {
 import { toast } from "vue-sonner";
 
 const { t } = useI18n();
+const route = useRoute();
 
+const conversationId = route.params.id as string;
 const colorMode = useColorMode();
 const localePath = useLocalePath();
 
@@ -199,6 +201,9 @@ async function deleteConversation(cid: string) {
             <AudioWaveform class="size-5 text-primary" />
             <span class="font-semibold">{{ $t("meta.title") }}</span>
           </NuxtLink>
+          <span class="hidden md:block flex-1 text-center text-sm">
+            {{ chatStore.conversations[conversationId]?.title || "" }}
+          </span>
           <Button size="icon" variant="ghost" @click="toggleColorMode">
             <Sun v-if="colorMode.value === 'light'" class="size-4" />
             <Moon v-else class="size-4" />
