@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Database } from "~/types/supabase.type";
 import { LoaderCircle } from "lucide-vue-next";
 import { toast } from "vue-sonner";
 
@@ -66,6 +67,22 @@ async function loginWithEmail() {
         },
       });
     }
+  } finally {
+    isLoading.value = false;
+  }
+}
+
+const supabase = useSupabaseClient<Database>();
+
+async function loginWithGithub() {
+  isLoading.value = true;
+  try {
+    await supabase.auth.signInWithOAuth({
+      provider: "github",
+      options: {
+        redirectTo: localePath("/"),
+      },
+    });
   } finally {
     isLoading.value = false;
   }
@@ -147,7 +164,7 @@ async function loginWithEmail() {
               </svg>
               {{ $t("login.loginWithGoogle") }}
             </Button> -->
-            <Button variant="outline" class="w-full" :disabled="true">
+            <Button variant="outline" class="w-full" @click="loginWithGithub">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 x="0px"

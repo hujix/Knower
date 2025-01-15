@@ -46,7 +46,7 @@ const shouldShowReferences = computed(() => {
     <SearchSteps v-if="chatLoading || message.steps.length > 0" :message="message" />
     <article
       v-if="message.answer"
-      class="prose whitespace-normal prose-stone max-w-full text-justify dark:prose-invert"
+      class="prose whitespace-normal prose-img:mx-auto prose-img:my-0 prose-img:rounded-md prose-stone max-w-full text-justify dark:prose-invert"
       v-html="render(message.answer)"
     />
     <div v-else-if="!message.answer && !chatStore.chatLoading">

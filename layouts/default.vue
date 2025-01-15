@@ -6,7 +6,6 @@ import {
   History,
   Moon,
   MoreHorizontal,
-  Settings2,
   Sun,
   Trash2,
   User,
@@ -21,20 +20,9 @@ const localePath = useLocalePath();
 
 const user = useSupabaseUser();
 const chatStore = useChatStore();
-
 function toggleColorMode() {
   colorMode.preference = colorMode.value === "dark" ? "light" : "dark";
 }
-
-// async function logout() {
-//   const supabase = useSupabaseClient();
-//   const { error } = await supabase.auth.signOut();
-//   if (error) {
-//     console.error(error);
-//   }
-//   chatStore.reset();
-//   router.replace(localePath("/login"));
-// }
 
 async function deleteConversation(cid: string) {
   if (user.value) {
@@ -155,16 +143,16 @@ async function deleteConversation(cid: string) {
               </SidebarMenuItem>
             </Collapsible>
           </SidebarMenu>
-          <SidebarMenu>
+          <!-- <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton as-child :tooltip="$t('layout.sidebar.setting')">
-                <a :href="localePath('/setting')">
+                <a :href="localePath('/profile')">
                   <Settings2 />
                   <span>{{ $t("layout.sidebar.setting") }}</span>
                 </a>
               </SidebarMenuButton>
             </SidebarMenuItem>
-          </SidebarMenu>
+          </SidebarMenu> -->
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
@@ -176,17 +164,14 @@ async function deleteConversation(cid: string) {
               class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
               <Avatar class="h-8 w-8 rounded-lg">
-                <AvatarImage
-                  :src="user.user_metadata.avatar || 'https://t.tutu.to/th/hmYqK'"
-                  :alt="user!.email"
-                />
+                <AvatarImage :src="user.user_metadata.avatar_url || ''" :alt="user.email" />
                 <AvatarFallback class="rounded-lg">
                   {{ user.user_metadata.display_name?.slice(0, 2) || user.email?.slice(0, 2) }}
                 </AvatarFallback>
               </Avatar>
               <div class="grid flex-1 text-left text-sm leading-tight">
                 <span class="truncate font-semibold">
-                  {{ user.user_metadata.display_name }}
+                  {{ user.user_metadata.name }}
                 </span>
                 <span class="truncate text-xs">{{ user.email }}</span>
               </div>
