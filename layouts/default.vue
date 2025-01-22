@@ -6,6 +6,8 @@ import {
   History,
   Moon,
   MoreHorizontal,
+  Paperclip,
+  Settings2,
   Sun,
   Trash2,
   User,
@@ -67,7 +69,7 @@ async function deleteConversation(cid: string) {
               <div
                 class="flex aspect-square size-8 items-center bg-muted justify-center rounded-lg text-sidebar-primary-foreground"
               >
-                <AudioWaveform class="size-4 text-primary" />
+                <img src="/logo.webp" class="size-4" :alt="$t('meta.title')" />
               </div>
               <div class="grid flex-1 text-left text-sm leading-tight">
                 <span class="font-semibold">{{ $t("meta.title") }}</span>
@@ -145,7 +147,7 @@ async function deleteConversation(cid: string) {
               </SidebarMenuItem>
             </Collapsible>
           </SidebarMenu>
-          <!-- <SidebarMenu>
+          <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton as-child :tooltip="$t('layout.sidebar.setting')">
                 <a :href="localePath('/profile')">
@@ -154,7 +156,17 @@ async function deleteConversation(cid: string) {
                 </a>
               </SidebarMenuButton>
             </SidebarMenuItem>
-          </SidebarMenu> -->
+          </SidebarMenu>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton as-child :tooltip="$t('layout.sidebar.about')">
+                <a :href="localePath('/about')">
+                  <Paperclip />
+                  <span>{{ $t("layout.sidebar.about") }}</span>
+                </a>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
@@ -178,12 +190,13 @@ async function deleteConversation(cid: string) {
                 <span class="truncate text-xs">{{ user.email }}</span>
               </div>
             </SidebarMenuButton>
-            <SidebarMenuButton v-else as-child :tooltip="$t('layout.setting.profile.login')">
-              <a :href="localePath('/login')">
+
+            <LoginBar v-else>
+              <SidebarMenuButton :tooltip="$t('layout.setting.profile.login')">
                 <User class="size-4" />
                 <span>{{ $t("layout.setting.profile.login") }}</span>
-              </a>
-            </SidebarMenuButton>
+              </SidebarMenuButton>
+            </LoginBar>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>

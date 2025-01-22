@@ -16,7 +16,9 @@ export default defineNuxtConfig({
   ],
   css: ["highlight.js/styles/atom-one-dark.min.css"],
   compatibilityDate: "2024-11-02",
-
+  build: {
+    analyze: true,
+  },
   runtimeConfig: {
     supabaseUrl: "",
     supabaseKey: "",
@@ -123,24 +125,11 @@ export default defineNuxtConfig({
       xXSSProtection: "1",
     },
   },
-  // csurf: {
-  //   https: false,
-  //   cookieKey: "csrf-token",
-  //   cookie: {
-  //     path: "/",
-  //     httpOnly: true,
-  //     sameSite: "strict",
-  //   },
-  //   methodsToProtect: ["POST", "PUT", "PATCH"],
-  //   encryptSecret: "uXvlFPqXgIRPU1HWohtd1eUFWJjEhqga",
-  //   addCsrfTokenToEventCtx: true,
-  //   headerName: "x-csrf-token",
-  // },
   supabase: {
     redirectOptions: {
       login: "/login",
       callback: "/",
-      exclude: ["/search", "/search/*", "/api/*/search", "/profile"],
+      exclude: ["/**/search", "/**/search/*", "/api/*/search", "/**/profile"],
     },
     cookieOptions: {
       maxAge: 60 * 60 * 8,
