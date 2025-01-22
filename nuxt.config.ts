@@ -127,7 +127,7 @@ export default defineNuxtConfig({
   },
   supabase: {
     redirectOptions: {
-      login: "/login",
+      login: "/",
       callback: "/",
       exclude: ["/**/search", "/**/search/*", "/api/*/search", "/**/profile"],
     },
