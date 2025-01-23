@@ -1,7 +1,8 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import process from "node:process";
 
 export default defineNuxtConfig({
-  devtools: { enabled: true },
+  devtools: { enabled: process.env.NODE_ENV !== "production" },
   ssr: true,
   modules: [
     "@pinia/nuxt",
@@ -17,7 +18,7 @@ export default defineNuxtConfig({
   css: ["highlight.js/styles/atom-one-dark.min.css"],
   compatibilityDate: "2024-11-02",
   build: {
-    analyze: true,
+    analyze: process.env.NODE_ENV !== "production",
   },
   runtimeConfig: {
     supabaseUrl: "",
@@ -25,6 +26,7 @@ export default defineNuxtConfig({
     public: {},
     private: {
       apiBaseUrl: "",
+      apiToken: "",
 
       llmProvider: "",
       llmBaseUrl: "",
