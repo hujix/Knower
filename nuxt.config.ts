@@ -26,6 +26,7 @@ export default defineNuxtConfig({
     public: {},
     private: {
       apiBaseUrl: "",
+      apiToken: "",
 
       llmProvider: "",
       llmBaseUrl: "",

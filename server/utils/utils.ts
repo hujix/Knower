@@ -88,9 +88,13 @@ export async function handleSearch(
 ): Promise<SearchResult[]> {
   const config = useRuntimeConfig();
   try {
+    console.error(config.private.apiBaseUrl, config.private.apiToken);
     const response = await $fetch<ApiResponse>("/api/v1/search", {
       baseURL: config.private.apiBaseUrl,
       method: "POST",
+      headers: {
+        Authorization: config.private.apiToken,
+      },
       body: { urls, queries, questions },
     });
 
