@@ -4,6 +4,13 @@ import process from "node:process";
 export default defineNuxtConfig({
   devtools: { enabled: process.env.NODE_ENV !== "production" },
   ssr: true,
+  nitro: {
+    vercel: {
+      functions: {
+        maxDuration: 60,
+      },
+    },
+  },
   modules: [
     "@pinia/nuxt",
     "pinia-plugin-persistedstate/nuxt",
