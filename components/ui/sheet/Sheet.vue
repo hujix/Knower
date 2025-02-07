@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import type { DialogRootEmits, DialogRootProps } from "radix-vue";
 import {
   DialogRoot,
-  type DialogRootEmits,
-  type DialogRootProps,
-  useForwardPropsEmits,
+
+  useForwardPropsEmits
 } from "radix-vue";
 
 const props = defineProps<DialogRootProps>();

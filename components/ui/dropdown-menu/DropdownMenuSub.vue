@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import type { DropdownMenuSubEmits, DropdownMenuSubProps } from "radix-vue";
 import {
   DropdownMenuSub,
-  type DropdownMenuSubEmits,
-  type DropdownMenuSubProps,
-  useForwardPropsEmits,
+
+  useForwardPropsEmits
 } from "radix-vue";
 
 const props = defineProps<DropdownMenuSubProps>();

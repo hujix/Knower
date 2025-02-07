@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import type { TooltipRootEmits, TooltipRootProps } from "radix-vue";
 import {
   TooltipRoot,
-  type TooltipRootEmits,
-  type TooltipRootProps,
-  useForwardPropsEmits,
+
+  useForwardPropsEmits
 } from "radix-vue";
 
 const props = defineProps<TooltipRootProps>();

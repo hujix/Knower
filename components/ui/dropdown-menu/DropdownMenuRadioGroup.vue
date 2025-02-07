@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import type { DropdownMenuRadioGroupEmits, DropdownMenuRadioGroupProps } from "radix-vue";
 import {
   DropdownMenuRadioGroup,
-  type DropdownMenuRadioGroupEmits,
-  type DropdownMenuRadioGroupProps,
-  useForwardPropsEmits,
+
+  useForwardPropsEmits
 } from "radix-vue";
 
 const props = defineProps<DropdownMenuRadioGroupProps>();

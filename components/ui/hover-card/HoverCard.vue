@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import type { HoverCardRootEmits, HoverCardRootProps } from "radix-vue";
 import {
   HoverCardRoot,
-  type HoverCardRootEmits,
-  type HoverCardRootProps,
-  useForwardPropsEmits,
+
+  useForwardPropsEmits
 } from "radix-vue";
 
 const props = defineProps<HoverCardRootProps>();

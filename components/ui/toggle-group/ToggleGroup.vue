@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import type { toggleVariants } from "@/components/ui/toggle";
 import type { VariantProps } from "class-variance-authority";
+import type { ToggleGroupRootEmits, ToggleGroupRootProps } from "radix-vue";
+import type { HTMLAttributes } from "vue";
 import { cn } from "@/lib/utils";
 import {
   ToggleGroupRoot,
-  type ToggleGroupRootEmits,
-  type ToggleGroupRootProps,
-  useForwardPropsEmits,
+
+  useForwardPropsEmits
 } from "radix-vue";
-import { computed, type HTMLAttributes, provide } from "vue";
+import { computed, provide } from "vue";
 
 type ToggleGroupVariants = VariantProps<typeof toggleVariants>;
 
