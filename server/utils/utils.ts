@@ -113,8 +113,18 @@ export async function handleTitleGeneration(llmProvider: any, params: ChatParams
   const { getTitleGenPrompt } = usePrompt();
   try {
     const titleGenResponse = await llmProvider.generate(getTitleGenPrompt(params, answer));
-    return titleGenResponse.content;
+    const content = titleGenResponse.content;
+
+    // Extract title content using the new format ◈->title<-◈
+    const match = content.match(/◈->(.+?)<-◈/);
+    if (match && match[1]) {
+      return match[1].trim();
+    }
+
+    // Fallback: if no match found, return the original content
+    return content.trim();
   } catch (error) {
     console.error("Error generating title:", error);
+    return "Untitled";
   }
 }

@@ -51,7 +51,6 @@ export class OpenAIProvider extends LLMProvider {
         signal: this.abortController?.signal,
       }
     );
-    console.error("completion", completion);
     return {
       model: completion.model,
       content: completion.choices[0].text || "",
