@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { Analytics } from "@vercel/analytics/nuxt";
+import { SpeedInsights } from "@vercel/speed-insights/nuxt";
 import { Toaster } from "vue-sonner";
 
 const colorMode = useColorMode();
@@ -17,4 +19,6 @@ useSeoMeta({
     <NuxtPage />
   </NuxtLayout>
   <Toaster rich-colors class="pointer-events-auto" :theme="toasterTheme" position="top-center" />
+  <Analytics />
+  <SpeedInsights />
 </template>
