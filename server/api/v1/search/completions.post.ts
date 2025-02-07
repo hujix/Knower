@@ -1,16 +1,12 @@
 import type { H3Event } from "h3";
+import type { CheckResult } from "~/server/types/model.type";
 import type { ChatParams, SearchResult } from "~/types/chat.type";
-import type { Database } from "~/types/supabase.type";
 
+import type { Database } from "~/types/supabase.type";
 import { serverSupabaseClient, serverSupabaseUser } from "#supabase/server";
 import { createLLMProvider } from "~/server/llm";
 import { usePrompt } from "~/server/prompts";
-import {
-  type CheckResult,
-  IntentType,
-  ResponseMode,
-  SituationType,
-} from "~/server/types/model.type";
+import { IntentType, ResponseMode, SituationType } from "~/server/types/model.type";
 
 import formatMessages, {
   handleSearch,
@@ -118,7 +114,7 @@ export default defineEventHandler(async (event: H3Event) => {
 
     if (checkResult.queries.length || checkResult.urls.length) {
       searchResultItems = await handleSearch(
-        checkResult.queries,
+        checkResult.queries.length > 0 ? [...checkResult.queries, body.query.substring(0, 10)] : [],
         checkResult.urls,
         checkResult.questions
       );
@@ -136,6 +132,18 @@ export default defineEventHandler(async (event: H3Event) => {
       parentId,
       content: JSON.stringify(checkResult.questions),
     });
+
+    if (checkResult.urls.length > 0 && searchResultItems.length === 0) {
+      sendSSEMessage(writer, MessageType.ERROR, {
+        cid,
+        mid,
+        parentId,
+        content: "No search results found",
+      });
+      console.error("No search results found");
+      writer.end();
+      return;
+    }
 
     // 处理聊天
     const currentMessage = formatMessages(body, checkResult, searchResultItems);
