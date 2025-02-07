@@ -5,9 +5,8 @@ import { cn } from "@/lib/utils";
 import { Check } from "lucide-vue-next";
 import {
   DropdownMenuCheckboxItem,
-
   DropdownMenuItemIndicator,
-  useForwardPropsEmits
+  useForwardPropsEmits,
 } from "radix-vue";
 import { computed } from "vue";
 

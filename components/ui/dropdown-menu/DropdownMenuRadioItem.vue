@@ -3,12 +3,7 @@ import type { DropdownMenuRadioItemEmits, DropdownMenuRadioItemProps } from "rad
 import type { HTMLAttributes } from "vue";
 import { cn } from "@/lib/utils";
 import { Dot } from "lucide-vue-next";
-import {
-  DropdownMenuItemIndicator,
-  DropdownMenuRadioItem,
-
-  useForwardPropsEmits
-} from "radix-vue";
+import { DropdownMenuItemIndicator, DropdownMenuRadioItem, useForwardPropsEmits } from "radix-vue";
 import { computed } from "vue";
 
 const props = defineProps<DropdownMenuRadioItemProps & { class?: HTMLAttributes["class"] }>();

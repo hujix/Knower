@@ -2,12 +2,7 @@
 import type { DropdownMenuContentEmits, DropdownMenuContentProps } from "radix-vue";
 import type { HTMLAttributes } from "vue";
 import { cn } from "@/lib/utils";
-import {
-  DropdownMenuContent,
-
-  DropdownMenuPortal,
-  useForwardPropsEmits
-} from "radix-vue";
+import { DropdownMenuContent, DropdownMenuPortal, useForwardPropsEmits } from "radix-vue";
 import { computed } from "vue";
 
 const props = withDefaults(
