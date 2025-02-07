@@ -66,7 +66,6 @@ export default defineEventHandler(async (event: H3Event) => {
 
     currentMessage = nextMessage;
   }
-  console.error(sortedMessages);
   return {
     code: 200,
     message: "OK",

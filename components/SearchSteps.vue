@@ -6,7 +6,9 @@ import { MessageType } from "~/types/chat.type";
 
 const props = defineProps<{
   message: Message;
+  last: boolean;
 }>();
+
 const chatStore = useChatStore();
 const { chatLoading } = storeToRefs(chatStore);
 
@@ -41,7 +43,7 @@ onBeforeUnmount(() => {
     >
       <div class="flex flex-row gap-2 items-center w-[92%]">
         <Sparkles class="size-4 flex-none text-primary" />
-        <span v-if="chatLoading" class="truncate">
+        <span v-if="chatLoading && last" class="truncate">
           {{ $t("search.step.analyze", { query: message.query }) }}
         </span>
         <span v-else>

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {
-  AudioWaveform,
   ChevronRight,
   Ghost,
   History,
@@ -211,7 +210,7 @@ async function deleteConversation(cid: string) {
             <SidebarTrigger class="size-4" />
           </Button>
           <NuxtLink :to="localePath('/')" class="md:hidden flex items-center gap-2">
-            <AudioWaveform class="size-5 text-primary" />
+            <img src="/logo.webp" class="size-4" :alt="$t('meta.title')" />
             <span class="font-semibold">{{ $t("meta.title") }}</span>
           </NuxtLink>
           <span class="hidden md:block flex-1 text-center text-sm">

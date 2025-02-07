@@ -43,7 +43,7 @@ const shouldShowReferences = computed(() => {
         {{ message.query }}
       </span>
     </div>
-    <SearchSteps v-if="chatLoading || message.steps.length > 0" :message="message" />
+    <SearchSteps v-if="chatLoading || message.steps.length > 0" :message="message" :last="last" />
     <article
       v-if="message.answer"
       class="prose whitespace-normal prose-img:mx-auto prose-img:my-0 prose-img:rounded-md prose-stone max-w-full text-justify dark:prose-invert"
