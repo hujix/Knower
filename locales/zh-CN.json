@@ -65,6 +65,7 @@
     },
     "search": {
       "source": "来源",
+      "image": "图片",
       "rewrite": "改写"
     }
   },
