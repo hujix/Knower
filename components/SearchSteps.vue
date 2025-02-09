@@ -39,7 +39,7 @@ onBeforeUnmount(() => {
 <template>
   <Collapsible v-model:open="isOpen" class="border rounded-md p-1">
     <CollapsibleTrigger
-      class="flex z-10 flex-row w-full items-center justify-between text-muted-foreground gap-2 hover:bg-muted p-1 rounded-md"
+      class="flex z-10 flex-row w-full text-sm items-center justify-between text-muted-foreground gap-2 hover:bg-muted p-1 rounded-md"
     >
       <div class="flex flex-row gap-2 items-center w-[92%]">
         <Sparkles class="size-4 flex-none text-primary" />

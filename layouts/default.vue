@@ -27,6 +27,10 @@ function toggleColorMode() {
   colorMode.preference = colorMode.value === "dark" ? "light" : "dark";
 }
 
+const conversationTitle = computed(() => {
+  return chatStore.conversations[conversationId]?.title ?? t("search.step.newChat");
+});
+
 async function deleteConversation(cid: string) {
   if (user.value) {
     const { data, error } = await useCsrfFetch(`/api/v1/search/conversation/${cid}`, {
@@ -214,7 +218,7 @@ async function deleteConversation(cid: string) {
             <span class="font-semibold">{{ $t("meta.title") }}</span>
           </NuxtLink>
           <span class="hidden md:block flex-1 text-center text-sm">
-            {{ chatStore.conversations[conversationId]?.title || "" }}
+            {{ conversationTitle }}
           </span>
           <Button size="icon" variant="ghost" @click="toggleColorMode">
             <Sun v-if="colorMode.value === 'light'" class="size-4" />

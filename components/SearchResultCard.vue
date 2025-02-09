@@ -16,53 +16,29 @@ defineProps({
 </script>
 
 <template>
-  <HoverCard>
-    <HoverCardTrigger as-child>
-      <NuxtLink
-        :to="result.link"
-        target="_blank"
-        class="flex flex-col gap-2 justify-between hover:bg-muted rounded-md border p-2 cursor-pointer"
-      >
-        <span :href="result.link" class="line-clamp-2 text-wrap">
-          {{ idx + 1 }}. {{ result.title }}
-        </span>
-        <div class="flex flex-row justify-between items-center">
-          <div class="flex flex-row gap-2 items-center">
-            <img
-              :src="`https://favicon.cccyun.cc/${result.link}`"
-              alt="favicon"
-              class="size-4 rounded-md"
-            />
-            <span class="text-muted-foreground underline">{{ getDomain(result.link) }}</span>
-          </div>
-          <span class="text-sm text-muted-foreground">
-            {{ result.date.split("-")[0] }}
-          </span>
-        </div>
-      </NuxtLink>
-    </HoverCardTrigger>
-    <HoverCardContent class="w-96">
-      <div class="flex flex-col gap-2">
-        <span :href="result.link" class="line-clamp-2 text-wrap font-semibold">
-          {{ result.title }}
-        </span>
-        <p class="text-sm text-muted-foreground line-clamp-5">
-          {{ result.text }}
-        </p>
-        <div class="flex flex-row justify-between items-center">
-          <div class="flex flex-row gap-2 items-center">
-            <img
-              :src="`https://favicon.cccyun.cc/${result.link}`"
-              :alt="`favicon-${getDomain(result.link)}`"
-              class="size-4 rounded-md"
-            />
-            <span class="text-muted-foreground underline">{{ getDomain(result.link) }}</span>
-          </div>
-          <span class="text-sm text-muted-foreground">
-            {{ result.date }}
-          </span>
-        </div>
+  <NuxtLink
+    :to="result.link"
+    target="_blank"
+    class="flex flex-col gap-2 justify-between text-muted-foreground bg-muted/50 hover:bg-muted text-sm rounded-md p-2 cursor-pointer"
+  >
+    <span :href="result.link" class="line-clamp-2 text-wrap text-black/80 dark:text-white/80">
+      {{ idx + 1 }}. {{ result.title }}
+    </span>
+    <span class="line-clamp-3 text-xs text-wrap">
+      {{ result.text }}
+    </span>
+    <div class="flex flex-row justify-between items-center">
+      <div class="flex flex-row gap-2 items-center">
+        <img
+          :src="`https://favicon.cccyun.cc/${result.link}`"
+          alt="favicon"
+          class="size-4 rounded-md"
+        />
+        <span>{{ getDomain(result.link) }}</span>
       </div>
-    </HoverCardContent>
-  </HoverCard>
+      <span>
+        {{ result.date.split("-")[0] }}
+      </span>
+    </div>
+  </NuxtLink>
 </template>
