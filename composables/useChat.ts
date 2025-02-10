@@ -55,8 +55,8 @@ export function useChat() {
         try {
           const jsonStr = line.slice(5).trim();
           onMessage(JSON.parse(jsonStr) as ChatResponse);
-          // eslint-disable-next-line unused-imports/no-unused-vars
         } catch (e) {
+          console.error(e);
           // JSON解析失败，将当前行及后续所有行作为新的buffer
           return lines.slice(i).join("\n");
         }

@@ -17,7 +17,7 @@ import { toast } from "vue-sonner";
 const { t } = useI18n();
 const route = useRoute();
 
-const conversationId = route.params.id as string;
+const conversationId = computed(() => route.params.id as string);
 const colorMode = useColorMode();
 const localePath = useLocalePath();
 
@@ -28,7 +28,10 @@ function toggleColorMode() {
 }
 
 const conversationTitle = computed(() => {
-  return chatStore.conversations[conversationId]?.title ?? t("search.step.newChat");
+  if (conversationId.value === undefined) {
+    return "";
+  }
+  return chatStore.conversations[conversationId.value]?.title ?? t("search.step.newChat");
 });
 
 async function deleteConversation(cid: string) {
@@ -179,6 +182,7 @@ async function deleteConversation(cid: string) {
               v-if="user"
               size="lg"
               class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+              @click="$router.push(localePath('/profile'))"
             >
               <Avatar class="h-8 w-8 rounded-lg">
                 <AvatarImage :src="user.user_metadata.avatar_url || ''" :alt="user.email" />
