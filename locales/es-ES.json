@@ -15,14 +15,19 @@
     "sidebar": {
       "history": "Historial",
       "noHistory": "No hay registros de historial",
-      "setting": "Configuración"
+      "setting": "Configuración",
+      "about": "Acerca de",
+      "options": {
+        "delete": "Eliminar"
+      }
     },
     "setting": {
       "title": "Configuración",
       "system": {
         "title": "Configuración del sistema",
         "language": "Idioma",
-        "theme": "Tema"
+        "theme": "Tema",
+        "sidebar": "Barra lateral"
       },
       "profile": {
         "title": "Centro de perfil",
@@ -38,7 +43,8 @@
     "input": {
       "placeholder": "Ingresa tu pregunta..."
     },
-    "blankAnswer": "¡Lo siento! No podemos responder a esta pregunta por el momento, por favor inténtalo más tarde."
+    "blankAnswer": "¡Lo siento! No podemos responder a esta pregunta por el momento, por favor inténtalo más tarde.",
+    "stop": "Detener respuesta"
   },
   "search": {
     "step": {
@@ -58,7 +64,9 @@
       "done": "Análisis completo"
     },
     "search": {
-      "source": "Fuente"
+      "source": "Fuente",
+      "image": "Imagen",
+      "rewrite": "Reescribir"
     }
   },
   "login": {
@@ -85,7 +93,11 @@
       "inputEmpty": "El contenido de búsqueda no puede estar vacío",
       "searchError": "La búsqueda falló, por favor inténtalo más tarde.",
       "networkError": "Error de red, por favor revisa tu conexión y vuelve a intentarlo.",
-      "unknownError": "Error desconocido, por favor intenta nuevamente más tarde o danos tu feedback."
+      "unknownError": "Error desconocido, por favor intenta nuevamente más tarde o danos tu feedback.",
+      "deleteSuccess": "Eliminación exitosa",
+      "unauthorized": "No autorizado",
+      "paramError": "Error de parámetro",
+      "copySuccess": "Copia exitosa"
     }
   }
 }

@@ -15,14 +15,19 @@
     "sidebar": {
       "history": "履歴",
       "noHistory": "履歴はありません",
-      "setting": "設定"
+      "setting": "設定",
+      "about": "について",
+      "options": {
+        "delete": "削除"
+      }
     },
     "setting": {
       "title": "設定",
       "system": {
         "title": "システム設定",
         "language": "言語",
-        "theme": "テーマ"
+        "theme": "テーマ",
+        "sidebar": "サイドバー"
       },
       "profile": {
         "title": "プロフィール",
@@ -38,7 +43,8 @@
     "input": {
       "placeholder": "質問を入力してください..."
     },
-    "blankAnswer": "申し訳ありません！現在この質問にはお答えできません。後で再試行してください。"
+    "blankAnswer": "申し訳ありません！現在この質問にはお答えできません。後で再試行してください。",
+    "stop": "回答を停止"
   },
   "search": {
     "step": {
@@ -58,7 +64,9 @@
       "done": "分析完了"
     },
     "search": {
-      "source": "ソース"
+      "source": "ソース",
+      "image": "画像",
+      "rewrite": "書き直し"
     }
   },
   "login": {
@@ -85,7 +93,11 @@
       "inputEmpty": "検索内容を入力してください",
       "searchError": "検索に失敗しました。後で再試行してください！",
       "networkError": "ネットワークエラーです。ネットワーク接続を確認して再試行してください！",
-      "unknownError": "不明なエラーです。後でもう一度試すか、フィードバックをお願いします。"
+      "unknownError": "不明なエラーです。後でもう一度試すか、フィードバックをお願いします。",
+      "deleteSuccess": "削除に成功しました",
+      "unauthorized": "未認証",
+      "paramError": "パラメータエラー",
+      "copySuccess": "コピーに成功しました"
     }
   }
 }

@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "title": "Knower",
+    "description": "Jua zaidi, fikia zaidi."
+  },
+  "layout": {
+    "home": {
+      "hello": "Habari, Knower mpendwa!",
+      "greet": "Je, ungependa kujifunza habari gani za kuvutia leo?",
+      "search": {
+        "placeholder": "Ingiza habari unayotaka kujua (bonyeza Enter kutuma, Shift+Enter kubadilisha mstari)",
+        "askPlaceholder": "Uliza swali la ziada kuhusu jibu la sasa"
+      }
+    },
+    "sidebar": {
+      "history": "Historia",
+      "noHistory": "Hakuna rekodi za historia",
+      "setting": "Mipangilio",
+      "about": "Kuhusu",
+      "options": {
+        "delete": "Futa"
+      }
+    },
+    "setting": {
+      "title": "Mipangilio",
+      "system": {
+        "title": "Mipangilio ya Mfumo",
+        "language": "Lugha",
+        "theme": "Mandhari",
+        "sidebar": "Upau wa kando"
+      },
+      "profile": {
+        "title": "Kituo cha Wasifu",
+        "subscribe": "Jiandikishe Knower",
+        "billing": "Malipo",
+        "login": "Ingia",
+        "logout": "Toka",
+        "upgrade": "Boresha hadi Toleo la Pro"
+      }
+    }
+  },
+  "chat": {
+    "input": {
+      "placeholder": "Ingiza swali lako..."
+    },
+    "blankAnswer": "Samahani! Hatuwezi kujibu swali hili kwa sasa, tafadhali jaribu tena baadaye.",
+    "stop": "Simamisha jibu"
+  },
+  "search": {
+    "step": {
+      "analyze": "Kuchambua swali: {query}",
+      "newChat": "Mazungumzo mapya",
+      "intent": "Nia ya mtumiaji",
+      "webSearch": "Utafutaji wa nje",
+      "answer": "Jibu swali",
+
+      "emptyQuery": "Hakuna haja ya utafutaji wa nje",
+      "emptyAnswer": "Haiwezi kuthibitisha maswali yanayohusiana",
+
+      "searchResultTitle": "Matokeo ya utafutaji",
+      "searchResult": "Taarifa {count} zinazohusiana zimepatikana",
+      "emptySearchResult": "Hakuna matokeo yanayohusiana yaliyopatikana",
+
+      "done": "Uchambuzi umekamilika"
+    },
+    "search": {
+      "source": "Chanzo",
+      "image": "Picha",
+      "rewrite": "Andika upya"
+    }
+  },
+  "login": {
+    "title": "Ingia",
+    "description": "Tafadhali ingiza anwani yako ya barua pepe kuingia kwenye akaunti yako",
+    "forgotPassword": "Umesahau nywila?",
+    "email": "Barua pepe",
+    "password": "Nywila",
+    "button": "Ingia/Jisajili",
+    "loginWithGoogle": "Ingia na Google",
+    "loginWithGithub": "Ingia na Github",
+    "toast": {
+      "invalidEmail": "Muundo batili wa barua pepe",
+      "emptyEmailOrPassword": "Barua pepe au nywila haiwezi kuwa tupu",
+      "invalidEmailOrPassword": "Barua pepe/nywila si sahihi au akaunti haipo",
+      "networkError": "Hitilafu ya mtandao, tafadhali angalia muunganisho wako na ujaribu tena!",
+      "unknownError": "Hitilafu isiyojulikana, tafadhali jaribu tena baadaye au tutumie maoni.",
+      "loginSuccess": "Umeingia kwa mafanikio, unaelekezwa kwenye ukurasa wa nyumbani...",
+      "alreadyLogin": "Tayari umeingia, unaelekezwa kwenye ukurasa wa nyumbani..."
+    }
+  },
+  "common": {
+    "toast": {
+      "inputEmpty": "Maudhui ya utafutaji hayawezi kuwa tupu",
+      "searchError": "Utafutaji umeshindwa, tafadhali jaribu tena baadaye!",
+      "networkError": "Hitilafu ya mtandao, tafadhali angalia muunganisho wako na ujaribu tena!",
+      "unknownError": "Hitilafu isiyojulikana, tafadhali jaribu tena baadaye au tutumie maoni.",
+      "deleteSuccess": "Ufutaji umefanikiwa",
+      "unauthorized": "Hauruhusiwi",
+      "paramError": "Hitilafu ya vigezo",
+      "copySuccess": "Kunakili kumefanikiwa"
+    }
+  }
+}

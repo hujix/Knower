@@ -104,6 +104,11 @@ export default defineNuxtConfig({
         file: "zh-CN.json",
       },
       {
+        code: "zh-TW",
+        name: "繁體中文",
+        file: "zh-TW.json",
+      },
+      {
         code: "en",
         name: "English",
         file: "en-US.json",
@@ -122,6 +127,31 @@ export default defineNuxtConfig({
         code: "es",
         name: "Español",
         file: "es-ES.json",
+      },
+      {
+        code: "ar",
+        name: "العربية",
+        file: "ar-EG.json",
+      },
+      {
+        code: "sw",
+        name: "Kiswahili",
+        file: "sw-KE.json",
+      },
+      {
+        code: "hi",
+        name: "हिन्दी",
+        file: "hi-IN.json",
+      },
+      {
+        code: "th",
+        name: "ไทย",
+        file: "th-TH.json",
+      },
+      {
+        code: "vi",
+        name: "Tiếng Việt",
+        file: "vi-VN.json",
       },
     ],
   },

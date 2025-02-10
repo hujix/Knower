@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import type { Database } from "~/types/supabase.type";
-import { Monitor, Moon, Sun } from "lucide-vue-next";
+import { Moon, Sun } from "lucide-vue-next";
 
 const { locale, locales } = useI18n();
 const user = useSupabaseUser();
@@ -19,10 +19,6 @@ const themes = reactive([
     value: "dark",
     icon: Moon,
   },
-  {
-    value: "system",
-    icon: Monitor,
-  },
 ]);
 
 async function logout() {
@@ -37,7 +33,7 @@ async function logout() {
 
 <template>
   <div class="mx-auto px-4 lg:px-0 max-w-3xl">
-    <div class="bg-gradient-to-t from-gray-100 to-transparent rounded-2xl p-5">
+    <div class="rounded-2xl p-5">
       <div class="flex mt-20 flex-row gap-2 items-center">
         <template v-if="user">
           <img
