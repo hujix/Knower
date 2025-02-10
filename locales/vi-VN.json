@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "title": "Knower",
+    "description": "Biết nhiều hơn, đạt được nhiều hơn."
+  },
+  "layout": {
+    "home": {
+      "hello": "Xin chào, Knower thân mến!",
+      "greet": "Hôm nay bạn muốn tìm hiểu thông tin thú vị gì?",
+      "search": {
+        "placeholder": "Nhập thông tin bạn muốn tìm hiểu (nhấn Enter để gửi, Shift+Enter để xuống dòng)",
+        "askPlaceholder": "Đặt câu hỏi thêm về câu trả lời hiện tại"
+      }
+    },
+    "sidebar": {
+      "history": "Lịch sử",
+      "noHistory": "Không có lịch sử",
+      "setting": "Cài đặt",
+      "about": "Giới thiệu",
+      "options": {
+        "delete": "Xóa"
+      }
+    },
+    "setting": {
+      "title": "Cài đặt",
+      "system": {
+        "title": "Cài đặt hệ thống",
+        "language": "Ngôn ngữ",
+        "theme": "Giao diện",
+        "sidebar": "Thanh bên"
+      },
+      "profile": {
+        "title": "Trung tâm hồ sơ",
+        "subscribe": "Đăng ký Knower",
+        "billing": "Thanh toán",
+        "login": "Đăng nhập",
+        "logout": "Đăng xuất",
+        "upgrade": "Nâng cấp lên phiên bản Pro"
+      }
+    }
+  },
+  "chat": {
+    "input": {
+      "placeholder": "Nhập câu hỏi của bạn..."
+    },
+    "blankAnswer": "Xin lỗi! Chúng tôi không thể trả lời câu hỏi này ngay bây giờ, vui lòng thử lại sau.",
+    "stop": "Dừng trả lời"
+  },
+  "search": {
+    "step": {
+      "analyze": "Đang phân tích câu hỏi: {query}",
+      "newChat": "Cuộc trò chuyện mới",
+      "intent": "Ý định người dùng",
+      "webSearch": "Tìm kiếm bên ngoài",
+      "answer": "Trả lời câu hỏi",
+
+      "emptyQuery": "Không cần tìm kiếm bên ngoài",
+      "emptyAnswer": "Không thể xác nhận câu hỏi liên quan",
+
+      "searchResultTitle": "Kết quả tìm kiếm",
+      "searchResult": "Tìm thấy {count} thông tin liên quan",
+      "emptySearchResult": "Không tìm thấy kết quả liên quan",
+
+      "done": "Phân tích hoàn tất"
+    },
+    "search": {
+      "source": "Nguồn",
+      "image": "Hình ảnh",
+      "rewrite": "Viết lại"
+    }
+  },
+  "login": {
+    "title": "Đăng nhập",
+    "description": "Vui lòng nhập địa chỉ email của bạn để đăng nhập vào tài khoản",
+    "forgotPassword": "Quên mật khẩu?",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "button": "Đăng nhập/Đăng ký",
+    "loginWithGoogle": "Đăng nhập bằng Google",
+    "loginWithGithub": "Đăng nhập bằng Github",
+    "toast": {
+      "invalidEmail": "Định dạng email không hợp lệ",
+      "emptyEmailOrPassword": "Email hoặc mật khẩu không được để trống",
+      "invalidEmailOrPassword": "Email/mật khẩu không chính xác hoặc tài khoản không tồn tại",
+      "networkError": "Lỗi mạng, vui lòng kiểm tra kết nối của bạn và thử lại!",
+      "unknownError": "Lỗi không xác định, vui lòng thử lại sau hoặc gửi phản hồi cho chúng tôi.",
+      "loginSuccess": "Đăng nhập thành công, đang chuyển hướng đến trang chủ...",
+      "alreadyLogin": "Bạn đã đăng nhập, đang chuyển hướng đến trang chủ..."
+    }
+  },
+  "common": {
+    "toast": {
+      "inputEmpty": "Nội dung tìm kiếm không được để trống",
+      "searchError": "Tìm kiếm thất bại, vui lòng thử lại sau!",
+      "networkError": "Lỗi mạng, vui lòng kiểm tra kết nối của bạn và thử lại!",
+      "unknownError": "Lỗi không xác định, vui lòng thử lại sau hoặc gửi phản hồi cho chúng tôi.",
+      "deleteSuccess": "Xóa thành công",
+      "unauthorized": "Không được phép",
+      "paramError": "Lỗi tham số",
+      "copySuccess": "Sao chép thành công"
+    }
+  }
+}

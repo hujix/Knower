@@ -15,14 +15,19 @@
     "sidebar": {
       "history": "History",
       "noHistory": "No history records",
-      "setting": "Settings"
+      "setting": "Settings",
+      "about": "About",
+      "options": {
+        "delete": "Delete"
+      }
     },
     "setting": {
       "title": "Settings",
       "system": {
         "title": "System Settings",
         "language": "Language",
-        "theme": "Theme"
+        "theme": "Theme",
+        "sidebar": "Sidebar"
       },
       "profile": {
         "title": "Profile Center",
@@ -38,7 +43,8 @@
     "input": {
       "placeholder": "Enter your question..."
     },
-    "blankAnswer": "Sorry! We cannot answer this question at the moment, please try again later."
+    "blankAnswer": "Sorry! We cannot answer this question at the moment, please try again later.",
+    "stop": "Stop answering"
   },
   "search": {
     "step": {
@@ -58,7 +64,9 @@
       "done": "Analysis complete"
     },
     "search": {
-      "source": "Source"
+      "source": "Source",
+      "image": "Image",
+      "rewrite": "Rewrite"
     }
   },
   "login": {
@@ -85,7 +93,11 @@
       "inputEmpty": "Search content cannot be empty",
       "searchError": "Search failed, please try again later!",
       "networkError": "Network error, please check your connection and try again!",
-      "unknownError": "Unknown error, please try again later or report to us."
+      "unknownError": "Unknown error, please try again later or report to us.",
+      "deleteSuccess": "Delete successful",
+      "unauthorized": "Unauthorized",
+      "paramError": "Parameter error",
+      "copySuccess": "Copy successful"
     }
   }
 }

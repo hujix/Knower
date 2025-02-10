@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "title": "知客",
+    "description": "知更多，成就更多。"
+  },
+  "layout": {
+    "home": {
+      "hello": "你好啊！親愛的知客",
+      "greet": "這次是想要了解什麼有意思的資訊呢？",
+      "search": {
+        "placeholder": "請輸入您想要了解的內容（按Enter鍵發送，Shift+Enter鍵換行）",
+        "askPlaceholder": "對當前的回答進行追問"
+      }
+    },
+    "sidebar": {
+      "history": "歷史",
+      "noHistory": "暫無歷史記錄",
+      "setting": "設置",
+      "about": "關於",
+      "options": {
+        "delete": "刪除"
+      }
+    },
+    "setting": {
+      "title": "設置",
+      "system": {
+        "title": "系統設置",
+        "language": "語言",
+        "theme": "主題",
+        "sidebar": "側邊欄"
+      },
+      "profile": {
+        "title": "個人中心",
+        "subscribe": "訂閱知客",
+        "billing": "賬單",
+        "login": "登錄",
+        "logout": "退出登錄",
+        "upgrade": "升級到專業版"
+      }
+    }
+  },
+  "chat": {
+    "input": {
+      "placeholder": "輸入問題..."
+    },
+    "blankAnswer": "很抱歉！暫時無法回答這個問題，請稍後再試。",
+    "stop": "停止回答"
+  },
+  "search": {
+    "step": {
+      "analyze": "分析問題：{query}",
+      "newChat": "新對話",
+      "intent": "用戶意圖",
+      "webSearch": "外部搜索",
+      "answer": "回答問題",
+
+      "emptyQuery": "無需外部搜索",
+      "emptyAnswer": "無法進一步確認相關問題",
+
+      "searchResultTitle": "搜索結果",
+      "searchResult": "搜索到 {count} 個相關資訊",
+      "emptySearchResult": "未搜索到相關的結果",
+
+      "done": "分析完成"
+    },
+    "search": {
+      "source": "來源",
+      "image": "圖片",
+      "rewrite": "改寫"
+    }
+  },
+  "login": {
+    "title": "登錄",
+    "description": "請輸入您的電子郵件地址以登錄您的賬戶",
+    "forgotPassword": "忘記密碼？",
+    "email": "郵箱",
+    "password": "密碼",
+    "button": "登錄/註冊",
+    "loginWithGoogle": "使用 Google 登錄",
+    "loginWithGithub": "使用 Github 登錄",
+    "toast": {
+      "invalidEmail": "郵箱格式錯誤",
+      "emptyEmailOrPassword": "郵箱或密碼不能為空",
+      "invalidEmailOrPassword": "郵箱/密碼錯誤或賬號不存在",
+      "networkError": "網絡錯誤，請檢查網絡後重試！",
+      "unknownError": "未知錯誤，請稍後重試或向我們反饋。",
+      "loginSuccess": "登錄成功，正在跳轉到主頁...",
+      "alreadyLogin": "您已登錄，正在跳轉到主頁..."
+    }
+  },
+  "common": {
+    "toast": {
+      "inputEmpty": "搜索內容不能為空",
+      "searchError": "搜索失敗，請稍後重試！",
+      "networkError": "網絡錯誤，請檢查網絡後重試！",
+      "unknownError": "未知錯誤，請稍後重試或向我們反饋。",
+      "deleteSuccess": "刪除成功",
+      "unauthorized": "未授權",
+      "paramError": "參數錯誤",
+      "copySuccess": "複製成功"
+    }
+  }
+}
