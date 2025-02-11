@@ -19,6 +19,7 @@ const props = withDefaults(
 const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
+const localePath = useLocalePath();
 
 const chatStore = useChatStore();
 
@@ -71,7 +72,7 @@ async function handleSubmit(event: Event) {
     await chatStore.chat(conversationId ?? null, trimmedQuery, (cid: string) => {
       if (!conversationId) {
         router.push({
-          path: `/search/${cid}`,
+          path: localePath(`/search/${cid}`),
           query: {
             query: trimmedQuery,
             from: "home",

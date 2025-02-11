@@ -197,13 +197,14 @@ async function deleteConversation(cid: string) {
                 <span class="truncate text-xs">{{ user.email }}</span>
               </div>
             </SidebarMenuButton>
-
-            <LoginBar v-else>
-              <SidebarMenuButton :tooltip="$t('layout.setting.profile.login')">
-                <User class="size-4" />
-                <span>{{ $t("layout.setting.profile.login") }}</span>
-              </SidebarMenuButton>
-            </LoginBar>
+            <SidebarMenuButton
+              v-else
+              :tooltip="$t('layout.setting.profile.login')"
+              @click="$router.push(localePath('/login'))"
+            >
+              <User class="size-4" />
+              <span>{{ $t("layout.setting.profile.login") }}</span>
+            </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
