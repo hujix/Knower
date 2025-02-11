@@ -142,7 +142,10 @@ export default defineEventHandler(async (event: H3Event) => {
       content: JSON.stringify(checkResult.questions),
     });
 
-    if (checkResult.urls.length > 0 && searchResultItems.length === 0) {
+    if (
+      (checkResult.urls.length > 0 || checkResult.queries.length > 0) &&
+      searchResultItems.length === 0
+    ) {
       sendSSEMessage(writer, MessageType.ERROR, {
         cid,
         mid,
