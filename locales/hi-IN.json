@@ -97,7 +97,8 @@
       "deleteSuccess": "सफलतापूर्वक हटा दिया गया",
       "unauthorized": "अनधिकृत",
       "paramError": "पैरामीटर त्रुटि",
-      "copySuccess": "कॉपी सफल"
+      "copySuccess": "कॉपी सफल",
+      "loginRequired": "जारी रखने के लिए लॉगिन आवश्यक है!"
     }
   }
 }

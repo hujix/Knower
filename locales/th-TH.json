@@ -97,7 +97,8 @@
       "deleteSuccess": "ลบสำเร็จ",
       "unauthorized": "ไม่ได้รับอนุญาต",
       "paramError": "ข้อผิดพลาดพารามิเตอร์",
-      "copySuccess": "คัดลอกสำเร็จ"
+      "copySuccess": "คัดลอกสำเร็จ",
+      "loginRequired": "ต้องเข้าสู่ระบบเพื่อดำเนินการต่อ!"
     }
   }
 }

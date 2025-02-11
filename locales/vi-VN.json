@@ -97,7 +97,8 @@
       "deleteSuccess": "Xóa thành công",
       "unauthorized": "Không được phép",
       "paramError": "Lỗi tham số",
-      "copySuccess": "Sao chép thành công"
+      "copySuccess": "Sao chép thành công",
+      "loginRequired": "Cần đăng nhập để tiếp tục!"
     }
   }
 }

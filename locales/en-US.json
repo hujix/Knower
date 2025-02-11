@@ -97,7 +97,8 @@
       "deleteSuccess": "Delete successful",
       "unauthorized": "Unauthorized",
       "paramError": "Parameter error",
-      "copySuccess": "Copy successful"
+      "copySuccess": "Copy successful",
+      "loginRequired": "Login required to continue!"
     }
   }
 }

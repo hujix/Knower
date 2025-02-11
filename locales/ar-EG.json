@@ -97,7 +97,8 @@
       "deleteSuccess": "تم الحذف بنجاح",
       "unauthorized": "غير مصرح",
       "paramError": "خطأ في المعلمات",
-      "copySuccess": "تم النسخ بنجاح"
+      "copySuccess": "تم النسخ بنجاح",
+      "loginRequired": "يجب تسجيل الدخول للمتابعة!"
     }
   }
 }

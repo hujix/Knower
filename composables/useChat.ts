@@ -1,7 +1,5 @@
 import type { ChatParams, ChatResponse } from "~/types/chat.type";
 
-import { toast } from "vue-sonner";
-
 export function useChat() {
   const sendChatMessage = async (params: ChatParams, signal?: AbortSignal) => {
     try {
@@ -15,16 +13,6 @@ export function useChat() {
         body: JSON.stringify(params),
         signal,
       });
-
-      if (!response.ok) {
-        if (response.status === 401) {
-          toast.error("Please login to continue");
-        } else {
-          toast.error("Something went wrong");
-        }
-        return;
-      }
-
       return response.body?.getReader();
     } catch (error) {
       console.error("Error sending chat message:", error);
@@ -45,7 +33,6 @@ export function useChat() {
 
     const processBuffer = (): string => {
       const lines = buffer.split("\n");
-
       for (let i = 0; i < lines.length; i++) {
         const line = lines[i].trim();
         if (!line || !line.startsWith("data: ")) {

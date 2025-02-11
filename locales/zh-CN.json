@@ -93,6 +93,7 @@
       "inputEmpty": "搜索内容不能为空",
       "searchError": "搜索失败，请稍后重试！",
       "networkError": "网络错误，请检查网络后重试！",
+      "loginRequired": "登录后才能继续对话！",
       "unknownError": "未知错误，请稍后重试或向我们反馈。",
       "deleteSuccess": "删除成功",
       "unauthorized": "未授权",

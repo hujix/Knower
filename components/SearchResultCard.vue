@@ -30,7 +30,7 @@ defineProps({
     <div class="flex flex-row justify-between items-center">
       <div class="flex flex-row gap-2 items-center">
         <img
-          :src="`https://favicon.cccyun.cc/${result.link}`"
+          :src="`https://icon.horse/icon/${getDomain(result.link)}`"
           alt="favicon"
           class="size-4 rounded-md"
         />
