@@ -174,6 +174,9 @@ export const useChatStore = defineStore(
           } else if (error.includes("login required for continued conversation")) {
             toast.error(t("common.toast.loginRequired"));
             router.push(localePath("/login"));
+          } else if (error.includes("no search results found")) {
+            toast.error(t("common.toast.searchError"));
+            router.push(localePath("/"));
           } else {
             toast.error(t("common.toast.searchError"));
           }
