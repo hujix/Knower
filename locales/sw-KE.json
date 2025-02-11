@@ -97,7 +97,8 @@
       "deleteSuccess": "Ufutaji umefanikiwa",
       "unauthorized": "Hauruhusiwi",
       "paramError": "Hitilafu ya vigezo",
-      "copySuccess": "Kunakili kumefanikiwa"
+      "copySuccess": "Kunakili kumefanikiwa",
+      "loginRequired": "Unahitaji kuingia ili kuendelea!"
     }
   }
 }

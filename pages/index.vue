@@ -32,7 +32,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="mx-auto mt-[40%] md:mt-[20%] max-w-3xl">
+  <div class="mx-auto mt-[40%] md:mt-[15%] max-w-3xl">
     <div class="mb-4 md:mb-8 text-center">
       <div class="flex flex-row items-center justify-center gap-2">
         <h1 class="mb-2 text-3xl md:text-4xl font-bold">

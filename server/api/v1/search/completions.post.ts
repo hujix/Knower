@@ -21,28 +21,6 @@ const { getCheckPrompt } = usePrompt();
 
 export default defineEventHandler(async (event: H3Event) => {
   const body: ChatParams = await readBody<ChatParams>(event);
-  // 验证输入
-  if (body.query.trim().length === 0) {
-    return {
-      code: 400,
-      message: "Bad Request: query cannot be empty",
-    };
-  }
-
-  // 验证用户登录状态
-  // const user = await serverSupabaseUser(event).catch(() => null);
-  // if (body.messages.length > 0 && !user) {
-  //   return {
-  //     code: 401,
-  //     message: "Login required for continued conversation",
-  //   };
-  // }
-
-  // 初始化会话信息
-  const isNewConversation = !body.cid;
-  const cid = body.cid || generateId();
-  const mid = generateId();
-  const parentId = body.messages.length > 0 ? body.messages[body.messages.length - 1].mid : cid;
 
   // 设置 SSE 响应头
   setResponseHeaders(event, {
@@ -53,10 +31,41 @@ export default defineEventHandler(async (event: H3Event) => {
 
   const writer = event.node.res;
 
+  // 初始化会话信息
+  const isNewConversation = !body.cid;
+  const cid = body.cid || generateId();
+  const mid = generateId();
+  const parentId = body.messages.length > 0 ? body.messages[body.messages.length - 1].mid : cid;
+
   // 监听客户端断开连接
   event.node.req.on("close", () => {
     llmProvider.abort();
   });
+
+  // 验证输入
+  if (body.query.trim().length === 0) {
+    sendSSEMessage(writer, MessageType.ERROR, {
+      cid,
+      mid,
+      parentId,
+      content: "Bad Request: query cannot be empty",
+    });
+    writer.end();
+    return;
+  }
+
+  // 验证用户登录状态
+  const user = await serverSupabaseUser(event).catch(() => null);
+  if (body.messages.length > 0 && !user) {
+    sendSSEMessage(writer, MessageType.ERROR, {
+      cid,
+      mid,
+      parentId,
+      content: "Login required for continued conversation",
+    });
+    writer.end();
+    return;
+  }
 
   // 发送连接消息
   sendSSEMessage(writer, MessageType.CONNECT, { cid, mid, parentId });
@@ -133,7 +142,10 @@ export default defineEventHandler(async (event: H3Event) => {
       content: JSON.stringify(checkResult.questions),
     });
 
-    if (checkResult.urls.length > 0 && searchResultItems.length === 0) {
+    if (
+      (checkResult.urls.length > 0 || checkResult.queries.length > 0) &&
+      searchResultItems.length === 0
+    ) {
       sendSSEMessage(writer, MessageType.ERROR, {
         cid,
         mid,
@@ -171,7 +183,7 @@ export default defineEventHandler(async (event: H3Event) => {
       sendSSEMessage(writer, MessageType.DONE, { cid, mid, parentId, content: title });
     }
     try {
-      if (await serverSupabaseUser(event)) {
+      if (user !== null) {
         const supabase = await serverSupabaseClient<Database>(event);
         if (isNewConversation) {
           await supabase.from("conversations").insert({
@@ -189,7 +201,7 @@ export default defineEventHandler(async (event: H3Event) => {
         });
       }
     } catch (error) {
-      console.error("User not logged in or error saving conversation", error);
+      console.error("Saving conversation has error:", error);
     }
 
     writer.end();

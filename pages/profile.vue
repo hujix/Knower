@@ -50,7 +50,11 @@ async function logout() {
             </span>
           </div>
         </template>
-        <Button v-else class="text-xl mx-auto w-28 font-bold">
+        <Button
+          v-else
+          class="text-xl mx-auto w-28 font-bold"
+          @click="$router.push(localePath('/login'))"
+        >
           {{ $t("layout.setting.profile.login") }}
         </Button>
       </div>

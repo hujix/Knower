@@ -97,7 +97,8 @@
       "deleteSuccess": "刪除成功",
       "unauthorized": "未授權",
       "paramError": "參數錯誤",
-      "copySuccess": "複製成功"
+      "copySuccess": "複製成功",
+      "loginRequired": "需要登錄才能繼續操作！"
     }
   }
 }

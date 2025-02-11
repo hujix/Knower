@@ -97,7 +97,8 @@
       "deleteSuccess": "Eliminación exitosa",
       "unauthorized": "No autorizado",
       "paramError": "Error de parámetro",
-      "copySuccess": "Copia exitosa"
+      "copySuccess": "Copia exitosa",
+      "loginRequired": "¡Se requiere iniciar sesión para continuar!"
     }
   }
 }

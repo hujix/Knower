@@ -6,6 +6,7 @@ import type {
   SearchResult,
 } from "~/types/chat.type";
 import { defineStore } from "pinia";
+import { toast } from "vue-sonner";
 import { parse, stringify } from "zipson";
 import { useChat } from "~/composables/useChat";
 import { MessageType } from "~/types/chat.type";
@@ -21,6 +22,8 @@ export const useChatStore = defineStore(
     const abortController = ref<AbortController | null>(null);
 
     const { locale } = useI18n();
+    const router = useRouter();
+    const localePath = useLocalePath();
 
     // 添加计算属性来缓存排序后的会话列表
     const sortedConversations = computed(() =>
@@ -163,8 +166,21 @@ export const useChatStore = defineStore(
           }
         },
 
-        [MessageType.ERROR]: () => {
+        [MessageType.ERROR]: (response) => {
           // 处理错误
+          const error = response.content.toLocaleLowerCase();
+          if (error.includes("query cannot be empty")) {
+            toast.error(t("common.toast.inputEmpty"));
+          } else if (error.includes("login required for continued conversation")) {
+            toast.error(t("common.toast.loginRequired"));
+            router.push(localePath("/login"));
+          } else if (error.includes("no search results found")) {
+            toast.error(t("common.toast.searchError"));
+            router.push(localePath("/"));
+          } else {
+            toast.error(t("common.toast.searchError"));
+          }
+          chatLoading.value = false;
         },
 
         [MessageType.DONE]: (response) => {

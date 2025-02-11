@@ -97,7 +97,8 @@
       "deleteSuccess": "削除に成功しました",
       "unauthorized": "未認証",
       "paramError": "パラメータエラー",
-      "copySuccess": "コピーに成功しました"
+      "copySuccess": "コピーに成功しました",
+      "loginRequired": "続行するにはログインが必要です！"
     }
   }
 }
