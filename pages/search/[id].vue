@@ -4,7 +4,9 @@ import { toast } from "vue-sonner";
 
 const route = useRoute();
 const router = useRouter();
-const conversationId = route.params.id as string;
+const conversationId = computed(() => {
+  return route.params.id as string;
+});
 
 const chatStore = useChatStore();
 
@@ -13,7 +15,7 @@ const { t } = useI18n();
 const localPath = useLocalePath();
 
 useSeoMeta({
-  title: `${chatStore.conversations[conversationId]?.title ?? t("search.step.newChat")} - Knower`,
+  title: `${chatStore.conversations[conversationId.value]?.title ?? t("search.step.newChat")} - Knower`,
 });
 
 // 监听路由变化，终止当前对话
@@ -26,10 +28,10 @@ router.beforeEach((to, from, next) => {
 
 // 用于显示的消息列表，会跟随 store 更新
 const storeMessages = computed(() => {
-  if (!conversationId || !chatStore.conversations[conversationId]) {
+  if (!conversationId.value || !chatStore.conversations[conversationId.value]) {
     return [];
   }
-  return chatStore.conversations[conversationId].messages as Message[];
+  return chatStore.conversations[conversationId.value].messages as Message[];
 });
 
 // 用于加载和临时存储 API 返回的消息
@@ -59,9 +61,9 @@ onMounted(async () => {
   }
   // 如果是从首页来的，且store中已有数据，直接使用store中的数据，不需要重新请求API
   if (
-    conversationId &&
-    chatStore.conversations[conversationId] &&
-    chatStore.conversations[conversationId].messages.length > 0
+    conversationId.value &&
+    chatStore.conversations[conversationId.value] &&
+    chatStore.conversations[conversationId.value].messages.length > 0
   ) {
     // 使用 nextTick 确保在数据渲染后执行滚动
     nextTick(() => {
@@ -71,13 +73,13 @@ onMounted(async () => {
   }
 
   try {
-    if (!conversationId) {
+    if (!conversationId.value) {
       navigateTo({
         path: localPath("/"),
       });
     }
 
-    const response = await $fetch(`/api/v1/search/conversation/${conversationId}`, {
+    const response = await $fetch(`/api/v1/search/conversation/${conversationId.value}`, {
       method: "GET",
       key: conversationId,
       timeout: 10000,
