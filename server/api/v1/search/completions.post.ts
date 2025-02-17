@@ -55,16 +55,19 @@ export default defineEventHandler(async (event: H3Event) => {
   }
 
   // 验证用户登录状态
-  const user = await serverSupabaseUser(event).catch(() => null);
-  if (body.messages.length > 0 && !user) {
-    sendSSEMessage(writer, MessageType.ERROR, {
-      cid,
-      mid,
-      parentId,
-      content: "Login required for continued conversation",
-    });
-    writer.end();
-    return;
+  if (body.messages.length > 0) {
+    // 验证用户登录状态
+    const user = await serverSupabaseUser(event).catch(() => null);
+    if (user === null) {
+      sendSSEMessage(writer, MessageType.ERROR, {
+        cid,
+        mid,
+        parentId,
+        content: "Login required for continued conversation",
+      });
+      writer.end();
+      return;
+    }
   }
 
   // 发送连接消息
@@ -183,7 +186,7 @@ export default defineEventHandler(async (event: H3Event) => {
       sendSSEMessage(writer, MessageType.DONE, { cid, mid, parentId, content: title });
     }
     try {
-      if (user !== null) {
+      if ((await serverSupabaseUser(event).catch(() => null)) !== null) {
         const supabase = await serverSupabaseClient<Database>(event);
         if (isNewConversation) {
           await supabase.from("conversations").insert({
