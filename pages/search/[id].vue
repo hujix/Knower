@@ -14,8 +14,12 @@ const { t } = useI18n();
 
 const localPath = useLocalePath();
 
+const conversationTitle = computed(() => {
+  return chatStore.conversations[conversationId.value]?.title ?? t("search.step.newChat");
+});
+
 useSeoMeta({
-  title: `${chatStore.conversations[conversationId.value]?.title ?? t("search.step.newChat")} - Knower`,
+  title: `${conversationTitle.value} - Knower`,
 });
 
 // 监听路由变化，终止当前对话
@@ -46,13 +50,12 @@ const messages = computed(() => {
  * 定义滚动方法
  */
 function scrollToBottom() {
-  // 添加一个小延时确保 DOM 完全渲染
-  setTimeout(() => {
+  nextTick(() => {
     window.scrollTo({
       top: document.documentElement.scrollHeight,
       behavior: "smooth",
     });
-  }, 100);
+  });
 }
 
 onMounted(async () => {
@@ -66,9 +69,7 @@ onMounted(async () => {
     chatStore.conversations[conversationId.value].messages.length > 0
   ) {
     // 使用 nextTick 确保在数据渲染后执行滚动
-    nextTick(() => {
-      scrollToBottom();
-    });
+    scrollToBottom();
     return;
   }
 
