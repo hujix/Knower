@@ -132,7 +132,7 @@ onMounted(async () => {
 
 <template>
   <div class="px-4 lg:px-0">
-    <template v-if="messages.length === 0">
+    <template v-if="messages.length > 0">
       <div class="flex flex-col gap-40 mb-6">
         <AnswerCard
           v-for="(message, index) in messages"
