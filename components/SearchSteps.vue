@@ -50,7 +50,10 @@ onBeforeUnmount(() => {
           {{ $t("search.step.done") }}
         </span>
       </div>
-      <LifeBuoy v-if="chatLoading" class="animate-spin flex-none size-4 text-muted-foreground" />
+      <LifeBuoy
+        v-if="chatLoading && last"
+        class="animate-spin flex-none size-4 text-muted-foreground"
+      />
       <CheckCheck v-else class="size-4 text-primary flex-none" />
     </CollapsibleTrigger>
     <CollapsibleContent class="p-1">
