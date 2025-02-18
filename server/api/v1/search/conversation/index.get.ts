@@ -3,8 +3,8 @@ import { serverSupabaseClient, serverSupabaseUser } from "#supabase/server";
 
 export default defineEventHandler(async (event) => {
   try {
-    const user = await serverSupabaseUser(event);
-    if (!user) {
+    const user = await serverSupabaseUser(event).catch(() => null);
+    if (user === null) {
       return {
         code: 401,
         message: "Unauthorized",
@@ -22,7 +22,7 @@ export default defineEventHandler(async (event) => {
     const { data, error } = await supabase
       .from("conversations")
       .select("cid,title,create_at,update_at")
-      // .eq("uid", user.id)
+      .eq("uid", user.id)
       .order("update_at", { ascending: false })
       .range(offset, offset + page_size - 1);
 

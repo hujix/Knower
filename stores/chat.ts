@@ -2,6 +2,7 @@ import type {
   ChatParams,
   ChatResponse,
   Conversation,
+  ConversationResponse,
   Message,
   SearchResult,
 } from "~/types/chat.type";
@@ -202,38 +203,20 @@ export const useChatStore = defineStore(
       }
     }
 
-    async function updateConversation(
-      cid: string,
-      messages: {
-        cid: string;
-        mid: string;
-        query: string;
-        answer: string;
-        parentId: string;
-        created_at: string;
-      }[]
-    ) {
-      let conversation = conversations.value[cid];
-      if (!conversation) {
-        conversation = {
-          cid,
-          title: t("search.step.newChat"),
-          messages: [],
-          create_at: new Date().toISOString(),
-          update_at: new Date().toISOString(),
-        };
-        conversations.value[cid] = conversation;
-      }
-
-      conversation.messages = messages.map(message => ({
-        mid: message.mid,
-        query: message.query,
-        answer: message.answer,
-        parentId: message.parentId,
-        searchResults: [],
+    async function updateConversation(conversation: ConversationResponse) {
+      const messages = conversation.messages.map(message => ({
+        ...message,
         steps: [],
+        searchResults: [],
       }));
-      conversation.update_at = messages[messages.length - 1].created_at;
+
+      conversations.value[conversation.cid] = {
+        cid: conversation.cid,
+        title: conversation.title,
+        create_at: conversation.create_at,
+        update_at: conversation.update_at,
+        messages,
+      };
     }
 
     async function deleteConversation(cid: string) {

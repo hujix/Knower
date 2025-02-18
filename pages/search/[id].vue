@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Message } from "~/types/chat.type";
+import type { ApiResponse, ConversationResponse, Message } from "~/types/chat.type";
 import { toast } from "vue-sonner";
 
 const route = useRoute();
@@ -78,40 +78,54 @@ onMounted(async () => {
       navigateTo({
         path: localPath("/"),
       });
+      return;
     }
 
-    const response = await $fetch(`/api/v1/search/conversation/${conversationId.value}`, {
-      method: "GET",
-      key: conversationId,
-      timeout: 10000,
-    });
+    const { csrf, headerName } = useCsrf();
+    const { data, error } = await useFetch<ApiResponse<ConversationResponse>>(
+      `/api/v1/search/conversation/${conversationId.value}`,
+      {
+        method: "GET",
+        timeout: 10000,
+        key: conversationId.value,
+        headers: {
+          [headerName]: csrf,
+        },
+      }
+    );
 
-    if (response.code === 200) {
-      apiMessages.value = response.data.map(msg => ({
-        ...msg,
+    if (error.value) {
+      throw error.value;
+    }
+
+    if (!data.value) {
+      throw new Error(t("common.toast.networkError"));
+    }
+
+    const { code, msg, data: resultItem } = data.value;
+
+    if (code !== 200 || resultItem === null) {
+      throw new Error(msg || t("common.toast.networkError"));
+    }
+
+    if (resultItem.owner) {
+      chatStore.updateConversation(resultItem);
+    } else {
+      apiMessages.value = resultItem.messages.map(message => ({
+        ...message,
         steps: [],
         searchResults: [],
       }));
-    } else if (response.code === 400) {
-      toast.error(t("common.toast.paramError"));
-    } else if (response.code === 401) {
-      toast.error(t("common.toast.unauthorized"));
-    } else {
-      toast.error(t("common.toast.unknownError"));
     }
-
-    if (apiMessages.value.length === 0) {
-      toast.error(t("common.toast.searchError"));
+  } catch (err) {
+    console.error("Failed to fetch conversation:", err);
+    toast.error(err instanceof Error ? err.message : t("common.toast.networkError"));
+    // 如果获取失败且本地没有数据，跳转到首页
+    if (!chatStore.conversations[conversationId.value]) {
       navigateTo({
         path: localPath("/"),
       });
     }
-  } catch (error) {
-    console.error("Failed to load conversation:", error);
-    toast.error(t("common.toast.networkError"));
-    navigateTo({
-      path: localPath("/"),
-    });
   }
 });
 </script>
@@ -119,7 +133,7 @@ onMounted(async () => {
 <template>
   <div class="px-4 lg:px-0">
     <template v-if="messages.length > 0">
-      <div class="flex flex-col gap-24 mb-6">
+      <div class="flex flex-col gap-40 mb-6">
         <AnswerCard
           v-for="(message, index) in messages"
           :key="message.mid"
@@ -132,24 +146,25 @@ onMounted(async () => {
       </div>
     </template>
     <ClientOnly v-else>
-      <div class="flex flex-col gap-2">
-        <Skeleton class="h-8 w-96" />
-        <div class="flex flex-row gap-2">
-          <Skeleton class="h-5 w-[250px]" />
-          <Skeleton class="h-5 w-80" />
-          <Skeleton class="h-5 w-96" />
+      <div class="flex md:grid md:gap-3 md:grid-cols-3 gap-2">
+        <div class="md:col-span-2 w-full flex flex-col gap-2">
+          <Skeleton class="h-8 w-full" />
+          <div class="flex flex-row gap-2">
+            <Skeleton class="h-6 w-[250px]" />
+            <Skeleton class="h-6 w-80" />
+            <Skeleton class="h-6 w-96" />
+          </div>
+          <div class="flex flex-row gap-2">
+            <Skeleton class="h-6 w-2/3" />
+            <Skeleton class="h-6 w-1/3" />
+          </div>
+          <Skeleton class="h-6 w-[280px]" />
+          <div class="md:hidden grid grid-cols-2 mt-4 gap-4">
+            <Skeleton class="h-16" />
+            <Skeleton class="h-16" />
+          </div>
         </div>
-        <div class="flex flex-row gap-2">
-          <Skeleton class="h-5 w-2/3" />
-          <Skeleton class="h-5 w-1/3" />
-        </div>
-        <Skeleton class="h-5 w-[280px]" />
-        <div class="grid grid-cols-4 gap-2">
-          <Skeleton class="h-20 w-full" />
-          <Skeleton class="h-20 w-full" />
-          <Skeleton class="h-20 w-full" />
-          <Skeleton class="h-20 w-full" />
-        </div>
+        <Skeleton class="h-64 w-full" />
       </div>
     </ClientOnly>
   </div>
