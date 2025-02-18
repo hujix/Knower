@@ -1,6 +1,6 @@
 import type { H3Event } from "h3";
 import type { Database } from "~/types/supabase.type";
-import { serverSupabaseClient } from "#supabase/server";
+import { serverSupabaseClient, serverSupabaseUser } from "#supabase/server";
 
 export default defineEventHandler(async (event: H3Event) => {
   const { cid } = getRouterParams(event);
@@ -8,30 +8,52 @@ export default defineEventHandler(async (event: H3Event) => {
     return {
       code: 400,
       message: "Bad Request: cid cannot be empty",
-      data: [],
+      data: null,
     };
   }
 
   const supabase = await serverSupabaseClient<Database>(event);
-  const { data: messages, error } = await supabase
+
+  const { data, error } = await supabase
+    .from("conversations")
+    .select("cid,title,uid,create_at,update_at")
+    .eq("cid", cid)
+    .single();
+
+  if (data === null) {
+    return {
+      code: 404,
+      message: "Not Found.",
+      data: null,
+    };
+  } else if (error) {
+    console.error(`Search conversation error : ${error}`);
+    return {
+      code: 500,
+      message: "Internal Server Error.",
+      data: null,
+    };
+  }
+
+  const { data: messages } = await supabase
     .from("messages")
     .select("cid,mid,query,answer,parentId,created_at")
     .eq("cid", cid);
 
-  if (error) {
-    console.error(error);
-    return {
-      code: 500,
-      message: "Internal Server Error",
-      data: [],
-    };
-  }
+  const user = await serverSupabaseUser(event).catch(() => null);
 
   if (!messages || messages.length === 0) {
     return {
       code: 200,
       message: "OK",
-      data: [],
+      data: {
+        cid: data.cid,
+        title: data.title,
+        owner: data.uid === user?.id,
+        create_at: data.create_at,
+        update_at: data.update_at,
+        messages: [],
+      },
     };
   }
 
@@ -69,6 +91,13 @@ export default defineEventHandler(async (event: H3Event) => {
   return {
     code: 200,
     message: "OK",
-    data: sortedMessages,
+    data: {
+      cid: data.cid,
+      title: data.title,
+      owner: data.uid === user?.id,
+      create_at: data.create_at,
+      update_at: data.update_at,
+      messages: sortedMessages,
+    },
   };
 });

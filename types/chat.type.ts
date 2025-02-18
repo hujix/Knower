@@ -25,10 +25,19 @@ export interface SearchResult {
   text: string;
 }
 
-export interface ApiResponse {
+export interface ConversationResponse {
+  cid: string;
+  title: string;
+  messages: Message[];
+  owner: boolean;
+  create_at: string;
+  update_at: string;
+}
+
+export interface ApiResponse<T> {
   code: number;
   msg: string;
-  data: SearchResult[];
+  data: T;
 }
 
 export interface SearchStep {
