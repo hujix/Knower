@@ -16,16 +16,24 @@ const chatStore = useChatStore();
 const route = useRoute();
 const { chatLoading } = storeToRefs(chatStore);
 
-const conversationId = route.params.id as string;
+const conversationId = computed(() => route.params.id as string);
 
 const shouldShowReferences = computed(() => {
-  const conversation = chatStore.conversations[conversationId];
+  const conversation = chatStore.conversations[conversationId.value];
   const messages = conversation.messages as Message[];
 
   if (props.message.mid !== messages[messages.length - 1].mid) {
     return true;
   }
   return !chatLoading.value;
+});
+
+const images = computed(() => {
+  const images: string[] = [];
+  props.message.searchResults.forEach((result) => {
+    images.push(...result.images);
+  });
+  return images;
 });
 
 const isMobile = useMediaQuery("(max-width: 768px)");
@@ -98,10 +106,26 @@ onBeforeUnmount(() => {
                 {{ $t("search.search.image") }}
               </h4>
             </AccordionTrigger>
-            <AccordionContent class="px-2">
-              <div class="border text-center py-4 border-dashed rounded-lg text-muted-foreground">
-                Empty
+            <AccordionContent class="px-3">
+              <div v-if="images.length > 0" class="h-[calc(100vh-330px)] flex flex-col gap-2">
+                <img :src="images[0]" class="rounded-md shadow-md" referrerpolicy="no-referrer" />
+                <div class="grid grid-cols-2 gap-2">
+                  <img
+                    v-for="(image, idx) in images.slice(1, 5)"
+                    :key="idx"
+                    :src="image"
+                    class="rounded-md shadow-md"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
               </div>
+              <template v-else>
+                <div
+                  class="border text-center mx-2 py-4 border-dashed rounded-lg text-muted-foreground"
+                >
+                  {{ chatLoading ? "Loading..." : "Empty" }}
+                </div>
+              </template>
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="source">
