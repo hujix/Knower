@@ -14,14 +14,6 @@ const { t } = useI18n();
 
 const localPath = useLocalePath();
 
-const conversationTitle = computed(() => {
-  return chatStore.conversations[conversationId.value]?.title ?? t("search.step.newChat");
-});
-
-useSeoMeta({
-  title: `${conversationTitle.value} - Knower`,
-});
-
 // 监听路由变化，终止当前对话
 router.beforeEach((to, from, next) => {
   if (chatStore.chatLoading && !from.name?.toString().startsWith("index")) {

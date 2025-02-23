@@ -34,6 +34,15 @@ const conversationTitle = computed(() => {
   return chatStore.conversations[conversationId.value]?.title ?? t("search.step.newChat");
 });
 
+watch(conversationTitle, () => {
+  useSeoMeta({
+    title:
+      conversationTitle.value.length > 0 ?
+        `${conversationTitle.value} - ${t("meta.title")}` :
+          t("meta.title"),
+  });
+});
+
 async function deleteConversation(cid: string) {
   if (user.value) {
     const { data, error } = await useCsrfFetch(`/api/v1/search/conversation/${cid}`, {

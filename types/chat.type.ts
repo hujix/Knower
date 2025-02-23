@@ -23,6 +23,7 @@ export interface SearchResult {
   link: string;
   date: string;
   text: string;
+  images: string[];
 }
 
 export interface ConversationResponse {
