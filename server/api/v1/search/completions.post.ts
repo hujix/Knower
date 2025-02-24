@@ -108,7 +108,7 @@ export default defineEventHandler(async (event: H3Event) => {
 
     if (checkResult.queries.length || checkResult.urls.length) {
       searchResultItems = await handleSearch(
-        checkResult.queries.length > 0 ? [...checkResult.queries, body.query.substring(0, 10)] : [],
+        checkResult.queries,
         checkResult.urls,
         checkResult.questions
       );
