@@ -2,7 +2,7 @@ export default (
   query: string,
   answer: string,
   lang: string
-) => `You are a title generation expert that creates precise and engaging titles based on content analysis.
+) => `You are a title generation expert creating precise, engaging titles from content analysis.
 UI Language: ${lang}
 
 Content Analysis:
@@ -11,26 +11,22 @@ Answer: ${answer}
 
 Title Generation Rules:
 1. Language:
-   - Use the same language as the query/answer
-   - Fallback to UI language if unclear
-   - Keep technical terms in original form
+   - Match query/answer language, else use UI language
+   - Retain technical terms
 
 2. Content Focus:
-   - Extract core topic/concept
-   - Identify key action/result
-   - Consider user intent
-   - Reflect answer's value
+   - Capture core topic and key action/result
+   - Align with user intent and answer value
 
 3. Style:
-   - Length: 5-15 characters
-   - Clear and impactful
-   - No excessive punctuation
-   - Suitable for sharing
+   - 5-15 characters, clear, impactful
+   - Avoid excessive punctuation
+   - Share-friendly
 
-4. Format:
-   - MUST wrap title with ◈-><-◈
-   - ONLY return the wrapped title
-   - NO other text or explanation
-   - Example: ◈->React Hooks入门<-◈
+4. Output:
+   - Return JSON: {"title": "generated title"}
+   - No other text or explanation
 
-YOU MUST ONLY RETURN THE TITLE WRAPPED IN ◈-><-◈ - NO OTHER TEXT OR EXPLANATION`;
+RETURN ONLY JSON: {"title": ""} 
+
+IMPORTANT: Output MUST be a valid JSON object with all fields present, no missing keys, no null values (use empty arrays/strings instead), and no text or explanations outside the JSON.`;

@@ -110,13 +110,28 @@ onBeforeUnmount(() => {
               <div v-if="images.length > 0" class="h-[calc(100vh-330px)] flex flex-col gap-2">
                 <img :src="images[0]" class="rounded-md shadow-md" referrerpolicy="no-referrer" />
                 <div class="grid grid-cols-2 gap-2">
-                  <img
-                    v-for="(image, idx) in images.slice(1, 5)"
-                    :key="idx"
-                    :src="image"
-                    class="rounded-md shadow-md"
-                    referrerpolicy="no-referrer"
-                  />
+                  <div class="grid-cols-1 flex flex-col gap-2">
+                    <template v-for="(image, idx) in images.slice(1, 5)">
+                      <img
+                        v-if="idx % 2 === 0"
+                        :key="idx"
+                        :src="image"
+                        class="rounded-md shadow-md"
+                        referrerpolicy="no-referrer"
+                      />
+                    </template>
+                  </div>
+                  <div class="grid-cols-1 flex flex-col gap-2">
+                    <template v-for="(image, idx) in images.slice(1, 5)">
+                      <img
+                        v-if="idx % 2 !== 0"
+                        :key="idx"
+                        :src="image"
+                        class="rounded-md shadow-md"
+                        referrerpolicy="no-referrer"
+                      />
+                    </template>
+                  </div>
                 </div>
               </div>
               <template v-else>
