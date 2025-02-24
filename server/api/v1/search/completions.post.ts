@@ -6,9 +6,9 @@ import type { Database } from "~/types/supabase.type";
 import { serverSupabaseClient, serverSupabaseUser } from "#supabase/server";
 import { createLLMProvider } from "~/server/llm";
 import { usePrompt } from "~/server/prompts";
-import { IntentType, ResponseMode, SituationType } from "~/server/types/model.type";
 
 import formatMessages, {
+  handleJsonResult,
   handleSearch,
   handleTitleGeneration,
   sendSSEMessage,
@@ -76,34 +76,16 @@ export default defineEventHandler(async (event: H3Event) => {
   try {
     // 分析用户输入
     const checkResponse = await llmProvider.generate(getCheckPrompt(body));
-    let checkResult: CheckResult | null = null;
-    try {
-      checkResult = JSON.parse(checkResponse.content) as CheckResult;
-    } catch (error) {
-      console.error("Error parsing check result, Start match ", error);
-      const match = checkResponse.content.match(/\{[\s\S]*\}/);
-      if (match) {
-        try {
-          checkResult = JSON.parse(match[0]) as CheckResult;
-        } catch (error) {
-          console.error("Error parsing check result:", error);
-        }
-      }
-    }
+    const checkResult: CheckResult | null = handleJsonResult<CheckResult>(checkResponse.content);
     if (checkResult === null) {
-      checkResult = {
-        intent: {
-          type: IntentType.CHAT,
-          description: "",
-          context: {
-            situation: SituationType.CASUAL,
-            mode: ResponseMode.STANDARD,
-          },
-        },
-        questions: [body.query],
-        urls: [],
-        queries: [],
-      };
+      sendSSEMessage(writer, MessageType.ERROR, {
+        cid,
+        mid,
+        parentId,
+        content: "Check user input error",
+      });
+      writer.end();
+      return;
     }
 
     // 发送意图和查询

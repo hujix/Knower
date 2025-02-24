@@ -6,6 +6,7 @@ import type {
   MessageType,
 } from "@/types/chat.type";
 
+import type { LLMProvider } from "../llm/base";
 import type { CheckResult } from "../types/model.type";
 import type { SearchResult } from "~/types/chat.type";
 import { usePrompt } from "../prompts";
@@ -108,20 +109,39 @@ export async function handleSearch(
   }
 }
 
-export async function handleTitleGeneration(llmProvider: any, params: ChatParams, answer: string) {
+export function handleJsonResult<T>(text: string): T | null {
+  try {
+    return JSON.parse(text) as T;
+  } catch (error) {
+    console.error("Error parsing check result, Start match ", error);
+    const match = text.match(/\{[\s\S]*\}/);
+    if (match) {
+      try {
+        return JSON.parse(match[0]) as T;
+      } catch (error) {
+        console.error("Error parsing check result:", error);
+      }
+    }
+  }
+  return null;
+}
+
+export async function handleTitleGeneration(
+  llmProvider: LLMProvider,
+  params: ChatParams,
+  answer: string
+) {
   const { getTitleGenPrompt } = usePrompt();
   try {
     const titleGenResponse = await llmProvider.generate(getTitleGenPrompt(params, answer));
-    const content = titleGenResponse.content;
-
-    // Extract title content using the new format ◈->title<-◈
-    const match = content.match(/◈->(.+?)<-◈/);
-    if (match && match[1]) {
-      return match[1].trim();
+    const result = handleJsonResult<{ title: string }>(titleGenResponse.content) as {
+      title: string;
+    };
+    if (result === null) {
+      console.error(`Parse title error : ${titleGenResponse}`);
+      return "Untitled";
     }
-
-    // Fallback: if no match found, return the original content
-    return content.trim();
+    return result.title;
   } catch (error) {
     console.error("Error generating title:", error);
     return "Untitled";
