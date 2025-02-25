@@ -50,8 +50,8 @@ ANALYSIS RULES:
      * CHAT: follow-ups
 
 6. Search Queries:
-   - Search if: needs external data (facts, tech, trends)
-   - Skip if: command, self-contained, or history suffices
+   - Search if: needs external data (facts, tech, trends) AND not a pure URL or URL analysis
+   - Skip if: command, self-contained, history suffices, or input is pure URL/URL analysis
    - Rules:
      * Use query’s main subject as [Core]
      * Each: [Core] + [Aspect], 2-3 words
