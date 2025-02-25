@@ -32,8 +32,8 @@ importers:
         specifier: ^11.11.1
         version: 11.11.1
       lucide-vue-next:
-        specifier: ^0.475.0
-        version: 0.475.0(vue@3.5.13(typescript@5.7.3))
+        specifier: ^0.476.0
+        version: 0.476.0(vue@3.5.13(typescript@5.7.3))
       markdown-it:
         specifier: ^14.1.0
         version: 14.1.0
@@ -44,8 +44,8 @@ importers:
         specifier: ^2.1.5
         version: 2.1.5(magicast@0.3.5)(rollup@4.29.1)
       ollama:
-        specifier: ^0.5.13
-        version: 0.5.13
+        specifier: ^0.5.14
+        version: 0.5.14
       openai:
         specifier: ^4.85.4
         version: 4.85.4(ws@8.18.0)
@@ -5952,10 +5952,10 @@ packages:
         integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==,
       }
 
-  lucide-vue-next@0.475.0:
+  lucide-vue-next@0.476.0:
     resolution:
       {
-        integrity: sha512-xzotVZV7en58Gm3b60YHlxX2YGlFWSN4D5VMMhU/rC9D/pkeRqve21TPMJdHQsdqFdoRthnaB2HrzL0PQXdNeA==,
+        integrity: sha512-deFzs+/sAcGAEzEKFK+5dPHWg5lUl4eYrRbtdpzNYVxoBLIoGLB5yvx9VwbplJRiGWhPduYr4ZmLqAYgy8UY5A==,
       }
     peerDependencies:
       vue: ">=3.0.1"
@@ -6717,10 +6717,10 @@ packages:
         integrity: sha512-FlDryZAahJmEF3VR3w1KogSEdWX3WhA5GPakFx4J81kEAiHyLMpdLLElS8n8dfNadMgAne/MywcvmogzscVt4g==,
       }
 
-  ollama@0.5.13:
+  ollama@0.5.14:
     resolution:
       {
-        integrity: sha512-qK3eE2GjMYjCiTknEJfAHjbUzUqgVtf9qtzjxWrkwBZgBG7kOB6Z4+Ov4fbvDjmKKHv+rpuTsWFg4jZvVjNBtQ==,
+        integrity: sha512-pvOuEYa2WkkAumxzJP0RdEYHkbZ64AYyyUszXVX7ruLvk5L+EiO2G71da2GqEQ4IAk4j6eLoUbGk5arzFT1wJA==,
       }
 
   on-finished@2.4.1:
@@ -9531,7 +9531,7 @@ snapshots:
       "@eslint-community/eslint-plugin-eslint-comments": 4.4.1(eslint@9.21.0(jiti@2.4.2))
       "@eslint/markdown": 6.2.2
       "@stylistic/eslint-plugin": 3.1.0(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3)
-      "@typescript-eslint/eslint-plugin": 8.23.0(@typescript-eslint/parser@8.23.0(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3))(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3)
+      "@typescript-eslint/eslint-plugin": 8.23.0(@typescript-eslint/parser@8.24.1(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3))(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3)
       "@typescript-eslint/parser": 8.23.0(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3)
       "@vitest/eslint-plugin": 1.1.25(@typescript-eslint/utils@8.24.1(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3))(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3)
       eslint: 9.21.0(jiti@2.4.2)
@@ -11217,10 +11217,10 @@ snapshots:
     dependencies:
       "@types/node": 22.13.5
 
-  "@typescript-eslint/eslint-plugin@8.23.0(@typescript-eslint/parser@8.23.0(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3))(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3)":
+  "@typescript-eslint/eslint-plugin@8.23.0(@typescript-eslint/parser@8.24.1(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3))(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3)":
     dependencies:
       "@eslint-community/regexpp": 4.12.1
-      "@typescript-eslint/parser": 8.23.0(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3)
+      "@typescript-eslint/parser": 8.24.1(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3)
       "@typescript-eslint/scope-manager": 8.23.0
       "@typescript-eslint/type-utils": 8.23.0(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3)
       "@typescript-eslint/utils": 8.23.0(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3)
@@ -12623,7 +12623,7 @@ snapshots:
     dependencies:
       eslint: 9.21.0(jiti@2.4.2)
     optionalDependencies:
-      "@typescript-eslint/eslint-plugin": 8.23.0(@typescript-eslint/parser@8.23.0(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3))(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3)
+      "@typescript-eslint/eslint-plugin": 8.23.0(@typescript-eslint/parser@8.24.1(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3))(eslint@9.21.0(jiti@2.4.2))(typescript@5.7.3)
 
   eslint-plugin-vue@9.32.0(eslint@9.21.0(jiti@2.4.2)):
     dependencies:
@@ -13554,7 +13554,7 @@ snapshots:
     dependencies:
       yallist: 3.1.1
 
-  lucide-vue-next@0.475.0(vue@3.5.13(typescript@5.7.3)):
+  lucide-vue-next@0.476.0(vue@3.5.13(typescript@5.7.3)):
     dependencies:
       vue: 3.5.13(typescript@5.7.3)
 
@@ -14325,7 +14325,7 @@ snapshots:
 
   ohash@1.1.4: {}
 
-  ollama@0.5.13:
+  ollama@0.5.14:
     dependencies:
       whatwg-fetch: 3.6.20
 

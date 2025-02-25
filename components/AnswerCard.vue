@@ -106,34 +106,23 @@ onBeforeUnmount(() => {
                 {{ $t("search.search.image") }}
               </h4>
             </AccordionTrigger>
-            <AccordionContent class="px-3">
-              <div v-if="images.length > 0" class="h-[calc(100vh-330px)] flex flex-col gap-2">
-                <img :src="images[0]" class="rounded-md shadow-md" referrerpolicy="no-referrer" />
-                <div class="grid grid-cols-2 gap-2">
-                  <div class="grid-cols-1 flex flex-col gap-2">
-                    <template v-for="(image, idx) in images.slice(1, 5)">
-                      <img
-                        v-if="idx % 2 === 0"
-                        :key="idx"
-                        :src="image"
-                        class="rounded-md shadow-md"
-                        referrerpolicy="no-referrer"
-                      />
-                    </template>
-                  </div>
-                  <div class="grid-cols-1 flex flex-col gap-2">
-                    <template v-for="(image, idx) in images.slice(1, 5)">
-                      <img
-                        v-if="idx % 2 !== 0"
-                        :key="idx"
-                        :src="image"
-                        class="rounded-md shadow-md"
-                        referrerpolicy="no-referrer"
-                      />
-                    </template>
-                  </div>
+            <AccordionContent>
+              <ScrollArea v-if="images.length > 0" class="h-[calc(100vh-280px)] px-3">
+                <img
+                  :src="images[0]"
+                  class="rounded-md shadow-md mb-2"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="columns-2">
+                  <img
+                    v-for="(image, idx) in images.slice(1)"
+                    :key="idx"
+                    :src="image"
+                    class="rounded-md w-full mb-2"
+                    referrerpolicy="no-referrer"
+                  />
                 </div>
-              </div>
+              </ScrollArea>
               <template v-else>
                 <div
                   class="border text-center mx-2 py-4 border-dashed rounded-lg text-muted-foreground"
@@ -153,7 +142,7 @@ onBeforeUnmount(() => {
             <AccordionContent>
               <ScrollArea
                 v-if="message.searchResults.length > 0"
-                class="h-[calc(100vh-330px)] px-3"
+                class="h-[calc(100vh-280px)] px-3"
               >
                 <SearchResultCard
                   v-for="(result, idx) in message.searchResults"
