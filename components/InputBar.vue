@@ -152,7 +152,7 @@ async function handleSubmit(event: Event) {
           size="icon"
           :variant="chatLoading ? 'destructive' : query.trim().length > 0 ? 'default' : 'outline'"
           class="rounded-xl"
-          :disabled="query.trim().length === 0"
+          :disabled="chatLoading || query.trim().length === 0"
           @click.prevent="chatLoading ? chatStore.abortChat() : handleSubmit($event)"
         >
           <ArrowRight v-if="!chatLoading" class="size-5" />
