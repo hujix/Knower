@@ -75,7 +75,7 @@ onBeforeUnmount(() => {
                 v-if="
                   [MessageType.CHUNK, MessageType.INTENT, MessageType.SEARCH].includes(step.type)
                 "
-                class="text-muted-foreground text-nowrap"
+                class="text-muted-foreground text-wrap"
                 variant="secondary"
               >
                 {{ step.content }}
