@@ -55,7 +55,7 @@ export interface Intent {
   /** 上下文信息：场景和响应模式 */
   context: IntentContext;
   /** 时间限制：搜索结果的时间范围（天数），0表示不限制 */
-  timeLimit?: number;
+  timeLimit: number;
 }
 
 export interface CheckResult {

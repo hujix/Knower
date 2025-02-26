@@ -75,7 +75,7 @@ export default defineEventHandler(async (event: H3Event) => {
 
   try {
     // 分析用户输入
-    const checkResponse = await llmProvider.generate(getCheckPrompt(body));
+    const checkResponse = await llmProvider.generate(getCheckPrompt(body), 1200, 0.5);
     const checkResult: CheckResult | null = handleJsonResult<CheckResult>(checkResponse.content);
     if (checkResult === null) {
       sendSSEMessage(writer, MessageType.ERROR, {
@@ -110,7 +110,8 @@ export default defineEventHandler(async (event: H3Event) => {
       searchResultItems = await handleSearch(
         checkResult.queries,
         checkResult.urls,
-        checkResult.questions
+        checkResult.questions,
+        checkResult.intent.timeLimit
       );
       sendSSEMessage(writer, MessageType.SEARCH, {
         cid,

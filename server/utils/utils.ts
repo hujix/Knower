@@ -85,7 +85,8 @@ export function sendSSEMessage(
 export async function handleSearch(
   queries: string[],
   urls: string[],
-  questions: string[]
+  questions: string[],
+  timeLimit: number
 ): Promise<SearchResult[]> {
   const config = useRuntimeConfig();
   try {
@@ -95,7 +96,7 @@ export async function handleSearch(
       headers: {
         Authorization: config.private.apiToken,
       },
-      body: { urls, queries, questions },
+      body: { urls, queries, questions, timeLimit },
     });
 
     if (response.code !== 200) {
@@ -133,7 +134,7 @@ export async function handleTitleGeneration(
 ) {
   const { getTitleGenPrompt } = usePrompt();
   try {
-    const titleGenResponse = await llmProvider.generate(getTitleGenPrompt(params, answer));
+    const titleGenResponse = await llmProvider.generate(getTitleGenPrompt(params, answer), 600);
     const result = handleJsonResult<{ title: string }>(titleGenResponse.content) as {
       title: string;
     };
