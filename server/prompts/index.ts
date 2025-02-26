@@ -31,7 +31,7 @@ export function usePrompt() {
     // 处理搜索结果作为上下文
     searchResult.forEach((result, index) => {
       contextParts.push(
-        `[#${index + 1}#] 标题: ${result.title}\n链接：${result.link}\n时间：${result.date}\n内容：${result.text}\n---\n`
+        `[[${index + 1}]] 标题: ${result.title}\n时间：${result.date}\n内容：${result.text}\n---\n`
       );
     });
 

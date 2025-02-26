@@ -5,7 +5,8 @@ export default (
 ) => `You are an input analyzer generating structured info from queries with context awareness.
 Current date: ${new Date().toISOString().split("T")[0]}
 UI Language: ${lang}
-Context: ${histories} (use as history)
+Context: (use as history for reference to resolve pronouns and infer intent)
+${histories}
 Input: ${question} (use as query)
 
 ANALYSIS RULES:
@@ -16,7 +17,7 @@ ANALYSIS RULES:
    - Output in detected language
 
 2. Time & Context:
-   - Use history for context
+   - Use history as reference to resolve pronouns (e.g., "it", "this") and infer user intent, not to generate queries directly from history
    - Time by intent:
      * News: 7d
      * Tech: 30d
@@ -26,8 +27,8 @@ ANALYSIS RULES:
 
 3. URL Handling:
    - Valid: domain.com, https://domain.com
-   - Pure URL = summarize
-   - Mixed input = analyze in context
+   - Pure URL = summarize content, queries remain empty, use history to contextualize intent if related
+   - Mixed input = analyze in context, URLs extracted separately, consider history for intent
 
 4. Intent:
    - Type & Situation & Mode:
@@ -40,28 +41,35 @@ ANALYSIS RULES:
      * <10 words: CONCISE
      * 10-20: STANDARD
      * >20: DETAILED
+   - Adjust intent based on history if pronouns or vague references present
 
 5. Questions:
-   - 1-3 based on intent and length:
-     * QUERY: facts, reasons
+   - 1-3 based on intent, length, and context:
+     * QUERY: facts, reasons (resolve pronouns with history)
      * CODE: usage, optimization
-     * EXPLANATION: definitions, examples
-     * URL: summary, purpose
-     * CHAT: follow-ups
+     * EXPLANATION: definitions, examples (link to history if relevant)
+     * URL: summary, purpose (contextualize with history)
+     * CHAT: follow-ups (infer from prior topics)
+   - Place the most primary question (core to user intent) at questions[0], aligned with queries for relevance
+   - Use history to clarify ambiguous terms or pronouns
 
 6. Search Queries:
-   - Search if: needs external data (facts, tech, trends) AND not a pure URL or URL analysis
-   - Skip if: command, self-contained, history suffices, or input is pure URL/URL analysis
+   - Search if: input requires external data beyond history (facts, tech, trends) AND is not a pure URL or URL analysis
+   - Skip if: command, self-contained, history suffices, input is pure URL, or URL analysis
    - Rules:
-     * Use query’s main subject as [Core]
-     * Each: [Core] + [Aspect], 2-3 words
+     * Use query’s main subject as [Core], resolve with history if pronoun-based
+     * Combine with [Aspect] needing external data for the current input only, explicitly exclude history content from search, 2-3 words each
      * Count: <10 words=1, 10-20=2, >20=3
-   - Example: "How React Hooks work?" → ["React Hooks Usage"]
+     * Generate only for current input, using history solely to refine intent, resolve references, and identify missing info needed for the input, without searching history itself
+     * Ensure queries align with questions[0] for relevance calculation
+     * For pure URL input, queries must be empty; use history only to contextualize questions
+     * Avoid speculative extensions beyond input and context, do not include history terms in queries
+   - Example: Context: "Shanghai subsidies", Input: "How does it work?" → ["Subsidy Mechanism Details"]
 
-RETURN JSON WITH STRICT FORMAT:
+RETURN ONLY JSON:
 {
-  "questions": string[],         // Required, 1-3 questions, never null
-  "queries": string[],           // Required, 0-3 queries, empty if no search
+  "questions": string[],         // Required, 1-3 questions, questions[0] is primary and tied to queries
+  "queries": string[],           // Required, 0-3 queries, empty if no search, aligned with questions[0]
   "intent": {
     "type": string,              // Required: QUERY|CODE|EXPLANATION|URL|CHAT
     "description": string,       // Required, describe intent
