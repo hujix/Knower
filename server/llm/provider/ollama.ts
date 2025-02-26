@@ -11,13 +11,13 @@ export class OllamaProvider extends LLMProvider {
     this.client = new Ollama({ host: config.baseUrl });
   }
 
-  async generate(prompt: string) {
+  async generate(prompt: string, max_tokens?: number, temperature?: number) {
     const response = await this.client.generate({
       model: this.config.generateModel,
       prompt,
       options: {
-        temperature: this.config.temperature,
-        num_predict: this.config.maxTokens,
+        temperature: temperature || this.config.temperature,
+        num_predict: max_tokens || this.config.maxTokens,
       },
     });
 

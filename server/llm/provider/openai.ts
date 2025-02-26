@@ -38,14 +38,18 @@ export class OpenAIProvider extends LLMProvider {
     });
   }
 
-  async generate(prompt: string): Promise<GenerateResult> {
+  async generate(
+    prompt: string,
+    max_tokens?: number,
+    temperature?: number
+  ): Promise<GenerateResult> {
     this.client.apiKey = this.keyManager.getRandomKey(this.config.apiKeys || []);
     const completion = await this.client.completions.create(
       {
         model: this.config.generateModel,
         prompt,
-        temperature: this.config.temperature,
-        max_tokens: this.config.maxTokens,
+        temperature: temperature || this.config.temperature,
+        max_tokens: max_tokens || this.config.maxTokens,
       },
       {
         signal: this.abortController?.signal,

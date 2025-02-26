@@ -10,7 +10,11 @@ export abstract class LLMProvider {
     this.abortController = new AbortController();
   }
 
-  abstract generate(prompt: string): Promise<GenerateResult>;
+  abstract generate(
+    prompt: string,
+    max_tokens?: number,
+    temperature?: number
+  ): Promise<GenerateResult>;
   abstract chat(messages: ChatMessage[]): AsyncGenerator<ChatResult, void, unknown>;
 
   abort() {
