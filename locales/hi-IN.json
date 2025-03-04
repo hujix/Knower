@@ -66,7 +66,8 @@
     "search": {
       "source": "स्रोत",
       "image": "छवि",
-      "rewrite": "पुनर्लेखन"
+      "rewrite": "पुनर्लेखन",
+      "copy": "कॉपी"
     }
   },
   "login": {

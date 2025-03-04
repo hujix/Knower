@@ -66,7 +66,8 @@
     "search": {
       "source": "출처",
       "image": "이미지",
-      "rewrite": "다시 쓰기"
+      "rewrite": "다시 쓰기",
+      "copy": "복사"
     }
   },
   "login": {

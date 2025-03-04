@@ -66,7 +66,8 @@
     "search": {
       "source": "Chanzo",
       "image": "Picha",
-      "rewrite": "Andika upya"
+      "rewrite": "Andika upya",
+      "copy": "Nakili"
     }
   },
   "login": {

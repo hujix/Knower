@@ -2,7 +2,8 @@
 import type { Message } from "~/types/chat.type";
 import { useMediaQuery } from "@vueuse/core";
 
-import { ChevronsUpDown, GripVertical, Image, Link } from "lucide-vue-next";
+import { ChevronsUpDown, Copy, GripVertical, Image, Link, RotateCw } from "lucide-vue-next";
+import { toast } from "vue-sonner";
 
 const props = defineProps<{
   message: Message;
@@ -10,6 +11,8 @@ const props = defineProps<{
 }>();
 
 const { render } = useMarkdown();
+
+const { t } = useI18n();
 
 const chatStore = useChatStore();
 
@@ -75,6 +78,11 @@ const displayCount = computed(() => {
 onBeforeUnmount(() => {
   openStates.value.delete(props.message.mid);
 });
+
+function copyAnswer() {
+  navigator.clipboard.writeText(props.message.answer);
+  toast.success(t("common.toast.copySuccess"));
+}
 </script>
 
 <template>
@@ -93,18 +101,28 @@ onBeforeUnmount(() => {
           :last="last"
           class="mb-2"
         />
-        <article
-          v-if="message.answer"
-          class="prose whitespace-normal prose-img:mx-auto prose-img:my-0 prose-img:rounded-md prose-stone max-w-full dark:prose-invert"
-          v-html="render(message.answer)"
-        />
-        <div v-else-if="!message.answer && !chatStore.chatLoading">
-          {{ $t("chat.blankAnswer") }}
-        </div>
-        <div v-else class="flex flex-col gap-2">
-          <Skeleton class="h-4 w-[250px]" />
-          <Skeleton class="h-4 w-[200px]" />
-          <Skeleton class="h-4 w-[280px]" />
+        <div class="group">
+          <article
+            v-if="message.answer"
+            class="prose whitespace-normal prose-img:mx-auto prose-img:my-0 prose-img:rounded-md prose-stone max-w-full dark:prose-invert"
+            v-html="render(message.answer)"
+          />
+          <div v-else-if="!message.answer && !chatStore.chatLoading">
+            {{ $t("chat.blankAnswer") }}
+          </div>
+          <div v-else class="flex flex-col gap-2">
+            <Skeleton class="h-4 w-[250px]" />
+            <Skeleton class="h-4 w-[200px]" />
+            <Skeleton class="h-4 w-[280px]" />
+          </div>
+          <div class="flex flex-row gap-2 justify-end group-hover:opacity-100 opacity-0 duration-500">
+            <Button variant="ghost" size="icon" :title="$t('search.search.copy')" class="size-6" @click="copyAnswer">
+              <Copy class="size-4" />
+            </Button>
+            <Button v-if="last" variant="ghost" size="icon" :title="$t('search.search.rewrite')" disabled class="size-6">
+              <RotateCw class="size-4" />
+            </Button>
+          </div>
         </div>
       </div>
       <div class="hidden rounded-lg md:block min-h-80 md:col-span-1 border h-fit sticky top-12">
