@@ -28,11 +28,21 @@ const shouldShowReferences = computed(() => {
   return !chatLoading.value;
 });
 
+const selectValue = ref("image");
+
+function setSelectValue(value: string) {
+  selectValue.value = value;
+}
+
 const images = computed(() => {
   const images: string[] = [];
   props.message.searchResults.forEach((result) => {
     images.push(...result.images);
   });
+
+  if (props.message.searchResults.length > 0 && images.length === 0) {
+    setSelectValue("source");
+  }
   return images;
 });
 
@@ -98,9 +108,9 @@ onBeforeUnmount(() => {
         </div>
       </div>
       <div class="hidden rounded-lg md:block min-h-80 md:col-span-1 border h-fit sticky top-12">
-        <Accordion type="single" collapsible default-value="source">
+        <Accordion type="single" collapsible default-value="image" :model-value="selectValue">
           <AccordionItem value="image">
-            <AccordionTrigger class="py-0 px-2">
+            <AccordionTrigger class="py-0 px-2" @click="selectValue = 'image'">
               <h4 class="text-md font-semibold flex items-center p-2 gap-2">
                 <Image class="size-3" />
                 {{ $t("search.search.image") }}
@@ -133,7 +143,7 @@ onBeforeUnmount(() => {
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="source">
-            <AccordionTrigger class="py-0 px-2">
+            <AccordionTrigger class="py-0 px-2" @click="selectValue = 'source'">
               <h4 class="text-md font-semibold flex items-center p-2 gap-2">
                 <Link class="size-3" />
                 {{ $t("search.search.source") }}
