@@ -83,6 +83,7 @@ export function sendSSEMessage(
 
 // 将处理函数拆分为更小的函数
 export async function handleSearch(
+  query: string,
   queries: string[],
   urls: string[],
   questions: string[],
@@ -90,13 +91,16 @@ export async function handleSearch(
 ): Promise<SearchResult[]> {
   const config = useRuntimeConfig();
   try {
+    if (!query.toLocaleLowerCase().includes("http") && query.length < 25) {
+      questions.unshift(query);
+    }
     const response = await $fetch<ApiResponse<SearchResult[]>>("/api/v1/search", {
       baseURL: config.private.apiBaseUrl,
       method: "POST",
       headers: {
         Authorization: config.private.apiToken,
       },
-      body: { urls, queries, questions, timeLimit },
+      body: { urls, queries, questions: questions.slice(0, 4), timeLimit },
     });
 
     if (response.code !== 200) {
