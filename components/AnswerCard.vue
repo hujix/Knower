@@ -115,11 +115,26 @@ function copyAnswer() {
             <Skeleton class="h-4 w-[200px]" />
             <Skeleton class="h-4 w-[280px]" />
           </div>
-          <div class="flex flex-row gap-2 justify-end group-hover:opacity-100 opacity-0 duration-500">
-            <Button variant="ghost" size="icon" :title="$t('search.search.copy')" class="size-6" @click="copyAnswer">
+          <div
+            class="flex flex-row gap-2 justify-end group-hover:opacity-100 opacity-0 duration-500"
+          >
+            <Button
+              variant="ghost"
+              size="icon"
+              :title="$t('search.search.copy')"
+              class="size-6"
+              @click="copyAnswer"
+            >
               <Copy class="size-4" />
             </Button>
-            <Button v-if="last" variant="ghost" size="icon" :title="$t('search.search.rewrite')" disabled class="size-6">
+            <Button
+              v-if="last"
+              variant="ghost"
+              size="icon"
+              :title="$t('search.search.rewrite')"
+              disabled
+              class="size-6"
+            >
               <RotateCw class="size-4" />
             </Button>
           </div>

@@ -29,7 +29,7 @@ export class OllamaProvider extends LLMProvider {
     };
   }
 
-  async *chat(messages: ChatMessage[]): AsyncGenerator<ChatResult, void, unknown> {
+  async* chat(messages: ChatMessage[]): AsyncGenerator<ChatResult, void, unknown> {
     const response = await this.client.chat({
       model: this.config.chatModel,
       messages,

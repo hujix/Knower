@@ -63,7 +63,7 @@ export class OpenAIProvider extends LLMProvider {
     };
   }
 
-  async *chat(messages: ChatMessage[]): AsyncGenerator<ChatResult, void, unknown> {
+  async* chat(messages: ChatMessage[]): AsyncGenerator<ChatResult, void, unknown> {
     this.client.apiKey = this.keyManager.getRandomKey(this.config.apiKeys || []);
     const completion = await this.client.chat.completions.create(
       {
