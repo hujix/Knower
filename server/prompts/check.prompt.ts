@@ -27,7 +27,13 @@ ANALYSIS RULES:
 
 3. URL Handling:
    - Valid: domain.com, https://domain.com
-   - Pure URL = summarize content, queries remain empty, use history to contextualize intent if related
+   - Pure URL (input contains only URL):
+     * Set queries to empty array []
+     * Set intent.type to "URL"
+     * Set intent.description to "Understanding and summarizing URL content"
+     * Set intent.context.situation to "LEARNING"
+     * Set intent.context.mode to "DETAILED"
+     * Set intent.timeLimit to 0
    - Mixed input = analyze in context, URLs extracted separately, consider history for intent
 
 4. Intent:
@@ -57,7 +63,7 @@ ANALYSIS RULES:
    - Search if: input requires external data beyond history (facts, tech, trends) AND is not a pure URL or URL analysis
    - Skip if: command, self-contained, history suffices, input is pure URL, or URL analysis
    - Rules:
-     * Use query’s main subject as [Core], resolve with history if pronoun-based
+     * Use query's main subject as [Core], resolve with history if pronoun-based
      * Combine with [Aspect] needing external data for the current input only, explicitly exclude history content from search, 2-3 words each
      * Count: <10 words=1, 10-20=2, >20=3
      * Generate only for current input, using history solely to refine intent, resolve references, and identify missing info needed for the input, without searching history itself
