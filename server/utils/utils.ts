@@ -91,8 +91,9 @@ export async function handleSearch(
 ): Promise<SearchResult[]> {
   const config = useRuntimeConfig();
   try {
+    const currentQuestions = JSON.parse(JSON.stringify(questions)) as string[];
     if (!query.toLocaleLowerCase().includes("http") && query.length < 25) {
-      questions.unshift(query);
+      currentQuestions.unshift(query);
     }
     const response = await $fetch<ApiResponse<SearchResult[]>>("/api/v1/search", {
       baseURL: config.private.apiBaseUrl,
@@ -100,7 +101,7 @@ export async function handleSearch(
       headers: {
         Authorization: config.private.apiToken,
       },
-      body: { urls, queries, questions: questions.slice(0, 4), timeLimit },
+      body: { urls, queries, questions: currentQuestions.slice(0, 4), timeLimit },
     });
 
     if (response.code !== 200) {

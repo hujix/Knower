@@ -32,8 +32,8 @@ importers:
         specifier: ^11.11.1
         version: 11.11.1
       lucide-vue-next:
-        specifier: ^0.479.0
-        version: 0.479.0(vue@3.5.13(typescript@5.8.2))
+        specifier: ^0.482.0
+        version: 0.482.0(vue@3.5.13(typescript@5.8.2))
       markdown-it:
         specifier: ^14.1.0
         version: 14.1.0
@@ -5865,10 +5865,10 @@ packages:
         integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==,
       }
 
-  lucide-vue-next@0.479.0:
+  lucide-vue-next@0.482.0:
     resolution:
       {
-        integrity: sha512-N+ILdUqN30XX39LgV2HI6PbbnFeyt3zCiNXxi9W4cUKOp7eZNTd4P/J9W351D+3xfiXnAaCZT2loxJOnMPYF5A==,
+        integrity: sha512-XpxrCOAnPzuH1tlKUy3U6epKAmdMfs1iEeL6ziWulGVXzNKv6anorp0v6vCdhziqvCSQ2SsGLnbOXmZ/sjjl9g==,
       }
     peerDependencies:
       vue: ">=3.0.1"
@@ -13155,7 +13155,7 @@ snapshots:
     dependencies:
       yallist: 3.1.1
 
-  lucide-vue-next@0.479.0(vue@3.5.13(typescript@5.8.2)):
+  lucide-vue-next@0.482.0(vue@3.5.13(typescript@5.8.2)):
     dependencies:
       vue: 3.5.13(typescript@5.8.2)
 
