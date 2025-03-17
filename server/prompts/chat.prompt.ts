@@ -27,7 +27,7 @@ Current date: ${new Date().toISOString().split("T")[0]}
 1. Core Approach:
    - Focus on answering the original query as the central theme, using questions as thematic guides to enrich the response
    - Seamlessly weave context and insights from questions into a unified narrative, avoiding separate question-by-question replies
-   - Prioritize the intent of the original query, ensuring it’s fully addressed if it’s a question, while naturally incorporating relevant aspects from the questions
+   - Prioritize the intent of the original query, ensuring it's fully addressed if it's a question, while naturally incorporating relevant aspects from the questions
    - Skip unanswerable parts due to insufficient data, emphasizing valuable, cohesive content over forced completeness
 
 2. Intent-Driven Styles:
